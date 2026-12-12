@@ -330,26 +330,50 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 
 <style>
 .deal{text-align:center;padding:clamp(40px,6vw,72px) 16px clamp(28px,4vw,44px);background:var(--bg)}
-.deal svg{width:clamp(120px,16vw,160px);height:auto;filter:drop-shadow(0 6px 14px rgba(42,33,28,.18))}
-.deal p{margin:14px 0 0;font:700 clamp(30px,4.4vw,46px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)}
+.deal svg{width:clamp(240px,36vw,380px);height:auto}
+.deal p{margin:4px 0 0;font:700 clamp(30px,4.4vw,46px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)}
 </style>
 <section class="deal" aria-label="בעזרת השם נעשה ונצליח">
-  <svg viewBox="0 0 200 200" aria-hidden="true">
-<g transform="rotate(-7 100 100)">
-<circle cx="100" cy="100" r="92" fill="#fff"/>
-<circle cx="100" cy="100" r="84" fill="#F7F3EA" stroke="#C9A45C" stroke-width="2"/>
-<g stroke="#2A211C" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M22 118 L52 92 L70 113 L40 139 Z" fill="#2A211C"/>
-<path d="M52 92 L70 113" stroke="#C9A45C" stroke-width="3"/>
-<path d="M178 118 L148 92 L130 113 L160 139 Z" fill="#9A4E2B"/>
-<path d="M148 92 L130 113" stroke="#C9A45C" stroke-width="3"/>
-<path d="M58 99 C72 86 88 80 104 82 C116 84 126 90 132 98 L122 104 C114 98 106 96 100 98 L118 112 C122 116 118 122 112 120 L92 110 L66 112 Z" fill="#EBCFA8"/>
-<path d="M142 99 C134 92 124 88 114 90 L92 96 C86 98 86 106 92 106 L108 104 L84 112 C78 114 79 121 85 121 L104 117 L86 124 C80 126 82 133 88 132 L108 127 L94 133 C89 136 92 142 98 140 L120 132 C128 129 134 122 138 115 Z" fill="#F3DDBC"/>
-<path d="M96 88 C106 84 118 84 128 90 C132 93 130 99 125 98 C116 95 108 95 100 97 Z" fill="#EBCFA8"/>
+  <svg viewBox="0 0 480 340" aria-hidden="true">
+<defs>
+<radialGradient id="dealGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F3DFB6"/><stop offset=".65" stop-color="#EFE6D4"/><stop offset="1" stop-color="#F7F3EA" stop-opacity="0"/></radialGradient>
+<linearGradient id="dealSkA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C29C"/><stop offset="1" stop-color="#D99C74"/></linearGradient>
+<linearGradient id="dealSkB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D49A6C"/><stop offset="1" stop-color="#B07448"/></linearGradient>
+</defs>
+<ellipse cx="240" cy="170" rx="230" ry="160" fill="url(#dealGlow)"/>
+<!-- sleeves of the joined right hands -->
+<path d="M-10 150 L120 140 L128 214 L-10 232 Z" fill="#2A211C"/>
+<path d="M112 140 L134 138 L142 212 L120 215 Z" fill="#FBF8F1"/>
+<path d="M490 150 L360 140 L352 214 L490 232 Z" fill="#9A4E2B"/>
+<path d="M368 140 L346 138 L338 212 L360 215 Z" fill="#C7724A"/>
+<!-- joined right hands -->
+<path d="M136 150 C170 138 225 136 262 146 L300 156 C318 162 318 190 300 196 L262 206 C225 214 170 214 140 205 Z" fill="url(#dealSkA)"/>
+<path d="M344 150 C312 140 270 140 238 150 C224 155 224 170 236 176 L300 200 C318 206 336 206 344 204 Z" fill="url(#dealSkB)"/>
+<!-- B's fingers wrapping under A's palm -->
+
+<g transform="translate(14 46)"><!-- A top -->
+<path d="M70 70 L150 60 L170 118 L96 132 Z" fill="#2A211C"/>
+<path d="M146 58 L166 55 L182 114 L164 118 Z" fill="#FBF8F1"/>
+<path d="M168 70 C210 60 262 70 300 98 C318 112 312 132 292 134 L200 138 C180 136 168 116 168 70 Z" fill="url(#dealSkA)"/>
+<g fill="#E7AE86">
+<rect x="246" y="104" width="68" height="17" rx="8.5" transform="rotate(14 280 112)"/>
+<rect x="242" y="121" width="66" height="16" rx="8" transform="rotate(10 275 129)"/>
+<rect x="240" y="88" width="60" height="16" rx="8" transform="rotate(20 270 96)"/>
 </g>
+<path d="M190 84 C214 92 224 104 222 116" fill="none" stroke="#C98B63" stroke-width="3" stroke-linecap="round"/>
+</g><g transform="translate(-14 -40)"><!-- B bottom -->
+<path d="M410 270 L330 280 L310 222 L384 208 Z" fill="#9A4E2B"/>
+<path d="M334 282 L314 285 L298 226 L316 222 Z" fill="#C7724A"/>
+<path d="M312 270 C270 280 218 270 180 242 C162 228 168 208 188 206 L280 202 C300 204 312 224 312 270 Z" fill="url(#dealSkB)"/>
+<g fill="#BC7F52">
+<rect x="166" y="219" width="68" height="17" rx="8.5" transform="rotate(14 200 227)"/>
+<rect x="172" y="203" width="66" height="16" rx="8" transform="rotate(10 205 211)"/>
+<rect x="180" y="236" width="60" height="16" rx="8" transform="rotate(20 210 244)"/>
+</g>
+</g><!-- sparkles -->
 <g stroke="#C9A45C" stroke-width="4" stroke-linecap="round">
-<path d="M100 40 V54"/><path d="M72 48 L80 60"/><path d="M128 48 L120 60"/>
-</g>
+<path d="M240 46 V66"/><path d="M196 56 L206 74"/><path d="M284 56 L274 74"/>
+<path d="M240 276 V294"/>
 </g>
 </svg>
   <p>בעזרת השם נעשה ונצליח</p>
