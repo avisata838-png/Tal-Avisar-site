@@ -118,6 +118,11 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .num span{font-size:15px;color:var(--soft)}
 .nums .src{font-size:13px;color:#B8A98E;margin:22px 0 0}
 @media(max-width:820px){.nums .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nums .proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start}
+.nums .proof figure{margin:0}
+.nums .proof img{display:block;width:100%;height:auto;border-radius:18px;border:3px solid var(--gold);background:#fff;cursor:zoom-in}
+.nums .proof figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:var(--paper)}
+@media(max-width:720px){.nums .proof{grid-template-columns:1fr}}
 </style>
 <section class="band nums" aria-label="נתוני חשיפה"><div class="in">
   <span class="kick">התוצאות במספרים</span>
@@ -127,6 +132,10 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <div class="num"><b>465,267</b><span>אנשים שונים ראו את המודעות</span></div>
     <div class="num"><b>$5,676</b><span>השקעתי מכיסי בפרסום ממומן</span></div>
     <div class="num"><b>$10–20</b><span>ליום, קמפיין לכל נכס</span></div>
+  </div>
+  <div class="proof">
+    <figure><img src="img/ad-day.jpg" width="560" height="717" alt="צילום מסך של מודעה ממומנת בפייסבוק: 10 דולר ליום למשך 26 ימים, מטורגטת לבאר יעקב והסביבה" loading="lazy"><figcaption>מה שאני מוציא כל יום על כל נכס אצלי בממומן שמטורגט לאזור המכירה</figcaption></figure>
+    <figure><img src="img/ad-reach.jpg" width="640" height="811" alt="צילום מסך של סקירת חשבון הפרסום בפייסבוק: תפוצה 465,267 ו-1,284,670 חשיפות, בזכוכית מגדלת" loading="lazy"><figcaption>תקציב חודשי של ממון בפייסבוק</figcaption></figure>
   </div>
   <p class="src">הנתונים מחשבון הפרסום שלי בפייסבוק.</p>
 </div></section>
@@ -362,7 +371,7 @@ props.forEach((p,k)=>{const g=document.getElementById('g'+k),c=document.getEleme
 document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById('g'+b.dataset.g);g.scrollBy({left:-b.dataset.d*g.clientWidth,behavior:'smooth'})}));
 document.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.s);s.scrollBy({left:-b.dataset.d*s.clientWidth*.8,behavior:'smooth'})}));
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.querySelectorAll('.strip figure img,.letter img,.gal img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
+document.querySelectorAll('.strip figure img,.letter img,.gal img,.proof img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
 lb.addEventListener('click',()=>{lb.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
 const f=document.getElementById('f');
