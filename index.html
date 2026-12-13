@@ -68,7 +68,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <svg width="27" height="38" viewBox="0 0 100 140" aria-hidden="true"><path d="M6 134V50a44 44 0 0 1 88 0v84Z" fill="none" stroke="#C9A45C" stroke-width="7"/><g aria-hidden="true"><rect x="18" y="36" width="28" height="94" fill="#2A211C"/><rect x="24" y="44" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="44" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="55" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="55" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="66" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="66" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="77" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="77" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="88" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="88" width="5" height="6" fill="#F7F3EA"/><path d="M42 92 L64 72 L86 92" fill="none" stroke="#2A211C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 88 V130 H80 V88 L64 76 Z" fill="#2A211C"/><rect x="58" y="108" width="12" height="22" rx="6" fill="#F7F3EA"/><rect x="59" y="92" width="10" height="9" fill="#F7F3EA"/></g></svg>
     <span><b>אבישר נכסים</b><small>בהובלת טל אבישר</small></span>
   </a>
-  <nav class="nav"><a href="#sold">נמכר</a><a href="#reviews">המלצות</a><a href="#areas">אזורים</a><a href="#services">שירותים</a><a href="#listings">נכסים</a><a href="#method">למוכרים</a><a href="#valuation">הערכת שווי</a><a href="#about">עליי</a><a href="#contact">צור קשר</a></nav>
+  <nav class="nav"><a href="#marketing">שיווק 360°</a><a href="#sold">נמכר</a><a href="#reviews">המלצות</a><a href="#areas">אזורים</a><a href="#services">שירותים</a><a href="#listings">נכסים</a><a href="#method">למוכרים</a><a href="#valuation">הערכת שווי</a><a href="#about">עליי</a><a href="#contact">צור קשר</a></nav>
   <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
 </div></header>
 
@@ -124,9 +124,31 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .nums .proof figcaption{margin-top:12px;font-size:16px;line-height:1.5;color:var(--paper)}
 @media(max-width:720px){.nums .proof{grid-template-columns:1fr}}
 </style>
-<section class="band nums" aria-label="נתוני חשיפה"><div class="in">
-  <span class="kick">התוצאות במספרים</span>
+<style>
+.m360{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:36px}
+.m360 .c{background:rgba(251,248,242,.06);border:1px solid rgba(201,164,92,.45);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.m360 .ph{aspect-ratio:4/3;background:#3A2E27;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m360 .ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
+.m360 .ph svg{width:44%;height:auto}
+.m360 .tx{padding:18px 18px 22px}
+.m360 h3{font-size:23px;color:var(--paper)}
+.m360 p{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--soft)}
+.nums .sub2{font:500 clamp(24px,3vw,32px)/1.2 'Frank Ruhl Libre',serif;color:var(--paper);margin-top:clamp(48px,6vw,72px)}
+.badge360{display:inline-block;margin-top:14px;padding:6px 14px;border:1px solid var(--gold);border-radius:999px;color:#E9CF8F;font:500 16px Heebo,sans-serif}
+@media(max-width:980px){.m360{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.m360{grid-template-columns:1fr}}
+</style>
+<section class="band nums" id="marketing" aria-label="מעטפה שיווקית ונתוני חשיפה"><div class="in">
+  <span class="kick">מעטפה שיווקית של 360°</span>
   <h2>כך הנכס שלכם מגיע לקונים.</h2>
+  <span class="badge360">כל ערוץ שיש, בשביל הנכס שלכם</span>
+  <div class="m360">
+    <div class="c"><div class="ph"><img src="img/flyers.jpg" alt="פלאיירים ״למכירה״ בכל תיבות הדואר בלובי של בניין" loading="lazy"></div><div class="tx"><h3>פלאיירים</h3><p>פלאייר ״למכירה״ בכל תיבת דואר בבניין ובשכונה, כי הקונה הבא גר לפעמים ממש ליד.</p></div></div>
+    <div class="c"><div class="ph"><img src="img/bb6.jpg" alt="שלט חוצות של נכס למכירה בצומת" loading="lazy" style="object-position:50% 25%"></div><div class="tx"><h3>שלטי חוצות עם הנכס שלכם</h3><p>הנכס שלכם על שלט בצמתים מרכזיים, מואר ביום ובלילה.</p></div></div>
+    <div class="c"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#C9A45C" stroke-width="4"/><circle cx="50" cy="50" r="26" fill="none" stroke="#C9A45C" stroke-width="4"/><circle cx="50" cy="50" r="11" fill="#E9CF8F"/><path d="M50 50 L84 16" stroke="#F7F3EA" stroke-width="4" stroke-linecap="round"/><path d="M76 14 L86 14 L86 24" fill="none" stroke="#F7F3EA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="tx"><h3>קמפיינים ממוקדי קונים</h3><p>קמפיינים ממומנים בגוגל ובפייסבוק, שמכוונים לאנשים שמחפשים דירה באזור הנכס.</p></div></div>
+    <div class="c"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="28" r="11" fill="#E9CF8F"/><circle cx="22" cy="62" r="9" fill="#C9A45C"/><circle cx="78" cy="62" r="9" fill="#C9A45C"/><circle cx="50" cy="80" r="9" fill="#C9A45C"/><path d="M50 39 L50 71 M43 35 L27 55 M57 35 L73 55 M30 64 L70 64" stroke="#F7F3EA" stroke-width="3" stroke-linecap="round"/></svg></div><div class="tx"><h3>100% שיתוף עם המתווכים</h3><p>שיתוף מלא עם כל המתווכים באזור, כולל הקפצת הנכס בכל הקבוצות הרלוונטיות.</p></div></div>
+  </div>
+  <div class="sub2">התוצאות במספרים</div>
   <div class="grid">
     <div class="num"><b>1,284,670</b><span>חשיפות למודעות הנכסים שלי</span></div>
     <div class="num"><b>465,267</b><span>אנשים שונים ראו את המודעות</span></div>
@@ -266,6 +288,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   <span class="kick">למוכרים</span>
   <h2>מוכרים דירה? ככה אני משווק אותה</h2>
   <p class="lead">יותר חשיפה מביאה יותר קונים, ויותר קונים מביאים מחיר טוב יותר בזמן קצר יותר.</p>
+  <div style="margin-top:32px;display:flex;justify-content:center"><figure style="margin:0;width:min(100%,360px)"><video controls playsinline preload="none" poster="img/p8.jpg" src="vid/v8.mp4" style="width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:14px;box-shadow:0 0 0 1px var(--gold)"></video><figcaption style="margin-top:10px;text-align:center;color:var(--mut);font-size:15px">למה לבחור מתווך? בדקה אחת</figcaption></figure></div>
   <div class="steps">
     <div class="step"><i>1</i><h3>הערכת מחיר</h3><p>בודקים יחד עסקאות שנסגרו באזור וקובעים מחיר שמושך קונים.</p></div>
     <div class="step"><i>2</i><h3>מודעות ממומנות</h3><p>קמפיין ממומן בפייסבוק לכל נכס, כל יום, לקהל שמחפש באזור.</p></div>
@@ -281,6 +304,11 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <figure><img src="img/bb2.jpg" alt="שלט חוצות: 4 חדרים ברחוב שפירא, קומה 18" loading="lazy"><figcaption>4 חדרים, רחוב שפירא</figcaption></figure>
     <figure><img src="img/bb3.jpg" alt="שלט חוצות מואר בלילה: קוטג׳ למכירה" loading="lazy"><figcaption>מואר גם בלילה</figcaption></figure>
     <figure><img src="img/bb4.jpg" alt="שלט חוצות: 3.5 חדרים בארנונה" loading="lazy"><figcaption>3.5 חדרים בארנונה</figcaption></figure>
+    <figure><img src="img/bb6.jpg" alt="שלט חוצות: 5 חדרים בצמרות, באר יעקב" loading="lazy"><figcaption>5 חדרים בצמרות</figcaption></figure>
+    <figure><img src="img/bb7.jpg" alt="שלט חוצות: 4 חדרים ברחוב שוהם" loading="lazy"><figcaption>4 חדרים, רחוב שוהם</figcaption></figure>
+    <figure><img src="img/bb8.jpg" alt="שלט חוצות: 4 חדרים ברחוב שא נס" loading="lazy"><figcaption>4 חדרים, רחוב שא נס</figcaption></figure>
+    <figure><img src="img/bb9.jpg" alt="שלט חוצות: 5 חדרים ברחוב שפירא, קומה 15, בניין חדש" loading="lazy"><figcaption>5 חדרים, רחוב שפירא</figcaption></figure>
+    <figure><img src="img/bb10.jpg" alt="שלט חוצות מואר בלילה: 3 חדרים" loading="lazy"><figcaption>3 חדרים, מואר בלילה</figcaption></figure>
     <figure style="cursor:auto"><video controls playsinline preload="none" poster="img/p4.jpg" src="vid/v4.mp4" style="height:clamp(300px,42vw,440px);display:block;background:#000"></video></figure>
   </div>
 </div></section>
@@ -427,7 +455,7 @@ props.forEach((p,k)=>{const g=document.getElementById('g'+k),c=document.getEleme
 document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById('g'+b.dataset.g);g.scrollBy({left:-b.dataset.d*g.clientWidth,behavior:'smooth'})}));
 document.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.s);s.scrollBy({left:-b.dataset.d*s.clientWidth*.8,behavior:'smooth'})}));
 const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
-document.querySelectorAll('.strip figure img,.letter img,.gal img,.proof img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
+document.querySelectorAll('.strip figure img,.letter img,.gal img,.proof img,.m360 img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
 lb.addEventListener('click',()=>{lb.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
 const f=document.getElementById('f');
