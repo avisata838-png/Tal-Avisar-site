@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Builds a page for every property in nechasim/nechasim.json.
+
+Each page has photos, details, ready WhatsApp text, and buttons that send
+the photos and text to a client in WhatsApp.
+
+New property: add its photos to img/, add an entry to nechasim/nechasim.json,
+then run: python3 tools/build_nechasim.py
+"""
+import html, json, re, urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITE = "https://talavisar.co.il"
+PHONE = "050-2299882"
+WA = "972502299882"
+LICENSE = "3185016"
+
+props = json.loads((ROOT / "nechasim/nechasim.json").read_text(encoding="utf-8"))
+index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+# Same Google Analytics and Meta pixel tracking as the home page.
+tracking = re.search(r'<script async src="https://www.googletagmanager.*?</noscript>', index_html, re.S).group(0)
+esc = html.escape
+
+
+def url_of(p):
+    return f"{SITE}/nechasim/{p['slug']}/"
+
+
+def wa_text(p):
+    word = {"למכירה": "למכירה", "להשכרה": "להשכרה", "נמכר": "(נמכרה)"}.get(p["status"], p["status"])
+    lines = ["בס״ד", "", f"🏡 *{p['title']} {word}*", f"📍 {p['place']}", p["hook"], ""]
+    lines += [f"✅ {s}" for s in p["specs"]]
+    lines += ["", f"💰 {p['price']}", "", "כל התמונות והפרטים:", url_of(p), "",
+              f"לתיאום ביקור: טל אבישר {PHONE}", f"אבישר נכסים · רישיון תיווך {LICENSE}", "בעזרת השם נעשה ונצליח"]
+    return "\n".join(lines)
+
+
+CSS = """
+:root{--bg:#F7F3EA;--paper:#FBF8F2;--ink:#2A211C;--mut:#5E574C;--gold:#C9A45C;--goldt:#7A5C26;--terra:#9A4E2B;--sand:#EFE6D4;--line:#E4D9C3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif}
+h1,h2,h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;line-height:1.15;margin:0}
+a{color:inherit}.in{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.bsd{padding:6px 0 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;font:700 22px 'Frank Ruhl Libre',serif}.top small{color:var(--mut);font-size:14px}
+.st{display:inline-block;background:var(--terra);color:var(--paper);font:500 14px Heebo,sans-serif;padding:3px 12px;margin-top:22px}
+.st.sold{background:var(--ink)}
+h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-top:4px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;scrollbar-width:thin}
+.gal img{flex:0 0 min(100%,640px);height:clamp(260px,52vw,460px);object-fit:cover;scroll-snap-align:start;background:var(--sand);display:block}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.specs li{background:var(--paper);border:1px solid var(--line);padding:6px 14px}
+.price{font:700 24px 'Frank Ruhl Libre',serif;margin-top:20px}.about{max-width:62ch;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.r{background:var(--terra);color:var(--paper)}.btn.o{background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
+.btn.g{background:#25d366;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.share{margin:40px 0;padding:24px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.share pre{white-space:pre-wrap;font:15px/1.6 Heebo,sans-serif;background:var(--bg);padding:16px;margin:14px 0 0;max-height:320px;overflow:auto}
+#msg{min-height:1.5em;color:var(--goldt);font-weight:500;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:26px}
+.card{background:var(--paper);border:1px solid var(--line)}.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card .bd{padding:18px}.card h3{font-size:24px}
+.deal{text-align:center;padding:40px 16px 20px}.deal p{margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif}
+.ft{padding:20px 0 90px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+"""
+
+SHARE_JS = """
+const T=document.getElementById('t').textContent, msg=document.getElementById('msg');
+const say=s=>msg.textContent=s;
+async function copy(){try{await navigator.clipboard.writeText(T);return true}catch(e){return false}}
+document.getElementById('cp').onclick=async()=>say(await copy()?'הטקסט הועתק. אפשר להדביק אותו בכל צ׳אט.':'לא הצלחתי להעתיק. סמנו את הטקסט והעתיקו ידנית.');
+document.getElementById('wl').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(T)};
+document.getElementById('wp').onclick=async()=>{
+  say('מכין את התמונות…');
+  try{
+    const files=await Promise.all(IMGS.map(async(u,i)=>{const b=await (await fetch(u)).blob();return new File([b],'nechas-'+(i+1)+'.jpg',{type:'image/jpeg'})}));
+    if(navigator.canShare&&navigator.canShare({files})){
+      await copy();
+      say('בחרו וואטסאפ ואת הלקוח. הטקסט גם הועתק, אם הוא לא מופיע ליד התמונות פשוט הדביקו אותו.');
+      await navigator.share({files,text:T});
+    }else{say('הדפדפן הזה לא שולח תמונות. שולח קישור עם תצוגה מקדימה במקום.');location.href='https://wa.me/?text='+encodeURIComponent(T)}
+  }catch(e){if(e.name!=='AbortError')say('משהו לא עבד. נסו "שלח קישור בוואטסאפ".');else say('')}
+};
+"""
+
+
+def page(title, desc, og_img, canon, body, extra_js=""):
+    return f"""<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+{tracking}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:url" content="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אבישר נכסים">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{og_img}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+</head>
+<body>
+<div class="in">
+<div class="bsd">בס״ד</div>
+<div class="top"><a href="/">אבישר נכסים</a><small>טל אבישר · רישיון תיווך {LICENSE}</small></div>
+{body}
+<section class="deal"><p>בעזרת השם נעשה ונצליח</p></section>
+<footer class="ft">© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך {LICENSE} · <a href="tel:{PHONE}" dir="ltr">{PHONE}</a> · <a href="/nechasim/">כל הנכסים</a></footer>
+</div>
+{extra_js}
+</body>
+</html>
+"""
+
+
+def prop_page(p):
+    imgs = [f"{SITE}/img/{f}.jpg" for f, _ in p["images"]]
+    sold = p["status"] == "נמכר"
+    ask = urllib.parse.quote(f"היי טל, אשמח לפרטים על {p['title']} ב{p['area']}")
+    body = f"""
+<span class="st{' sold' if sold else ''}">{esc(p['status'])}</span>
+<h1>{esc(p['title'])}</h1>
+<div class="loc">{esc(p['place'])}</div>
+<div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(p["title"])}: {esc(a)}">' for f, a in p['images'])}</div>
+<div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
+<ul class="specs">{''.join(f'<li>{esc(s)}</li>' for s in p['specs'])}</ul>
+<div class="price">{esc(p['price'])}</div>
+<p class="about">{esc(p['about'])}</p>
+<div class="row"><a class="btn r" href="https://wa.me/{WA}?text={ask}">לתיאום ביקור בוואטסאפ</a><a class="btn o" href="tel:{PHONE}">התקשרו: {PHONE}</a></div>
+<section class="share">
+<h2 style="font-size:26px">שליחת הנכס בוואטסאפ</h2>
+<div class="row" style="margin-top:14px">
+<button class="btn g" id="wp" type="button">שלח בוואטסאפ עם התמונות</button>
+<button class="btn o" id="wl" type="button">שלח קישור בוואטסאפ</button>
+<button class="btn o" id="cp" type="button">העתק טקסט</button>
+</div>
+<div id="msg" aria-live="polite"></div>
+<pre id="t">{esc(wa_text(p))}</pre>
+</section>"""
+    desc = f"{p['title']} {p['status']} ב{p['area']}. " + ", ".join(p["specs"][:4]) + "."
+    js = f"<script>const IMGS={json.dumps(imgs)};{SHARE_JS}</script>"
+    return page(f"{p['title']} {p['status']}, {p['area']} | אבישר נכסים", desc, imgs[0], url_of(p), body, js)
+
+
+def index_page():
+    cards = "".join(f"""<article class="card"><a href="{p['slug']}/"><img src="/img/{p['images'][0][0]}.jpg" alt="{esc(p['title'])}"></a>
+<div class="bd"><span class="st" style="margin:0{';background:var(--ink)' if p['status']=='נמכר' else ''}">{esc(p['status'])}</span><h3 style="margin-top:8px">{esc(p['title'])}</h3><div class="loc">{esc(p['place'])}</div>
+<div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">תמונות, פרטים ושליחה</a></div></div></article>""" for p in props)
+    body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">כל נכס עם תמונות, פרטים וטקסט מוכן לשליחה בוואטסאפ.</p><div class="cards">{cards}</div>"""
+    return page("הנכסים של אבישר נכסים | טל אבישר", "נכסים למכירה ולהשכרה בראשון לציון ובבאר יעקב, אבישר נכסים.",
+                f"{SITE}/img/{props[0]['images'][0][0]}.jpg", f"{SITE}/nechasim/", body)
+
+
+for p in props:
+    d = ROOT / "nechasim" / p["slug"]
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "index.html").write_text(prop_page(p), encoding="utf-8")
+    (d / "whatsapp.txt").write_text(wa_text(p), encoding="utf-8")
+(ROOT / "nechasim/index.html").write_text(index_page(), encoding="utf-8")
+
+# Keep the sitemap in step with the property pages.
+sm = ROOT / "sitemap.xml"
+s = re.sub(r"\s*<url><loc>https://talavisar.co.il/nechasim/[^<]*</loc></url>", "", sm.read_text(encoding="utf-8"))
+add = "".join(f"\n  <url><loc>{u}</loc></url>" for u in [f"{SITE}/nechasim/"] + [url_of(p) for p in props])
+sm.write_text(s.replace("\n</urlset>", add + "\n</urlset>"), encoding="utf-8")
+print("built", len(props), "property pages")

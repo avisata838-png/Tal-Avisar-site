@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
+// Meta pixel: page views and leads for Facebook and Instagram ads.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2255076168779518');fbq('track','PageView');
+// Count every WhatsApp and phone click as a lead, with the page it came from.
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
+  if(!kind)return;
+  gtag('event','generate_lead',{method:kind,page_path:location.pathname});
+  fbq('track','Contact',{method:kind});
+},true);
+// The contact form on the home page also opens WhatsApp: count its submit too.
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='f'){gtag('event','generate_lead',{method:'form',page_path:location.pathname});fbq('track','Lead');}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דירת 4 חדרים חדשה למכירה, תלמים, באר יעקב | אבישר נכסים</title>
+<meta name="description" content="דירת 4 חדרים חדשה למכירה בתלמים, באר יעקב. 108 מ״ר בנוי, מרפסת שמש 12 מ״ר, 3 כיווני אוויר, 2 חניות נפרדות.">
+<link rel="canonical" href="https://talavisar.co.il/nechasim/talmim-4/">
+<meta property="og:url" content="https://talavisar.co.il/nechasim/talmim-4/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אבישר נכסים">
+<meta property="og:title" content="דירת 4 חדרים חדשה למכירה, תלמים, באר יעקב | אבישר נכסים">
+<meta property="og:description" content="דירת 4 חדרים חדשה למכירה בתלמים, באר יעקב. 108 מ״ר בנוי, מרפסת שמש 12 מ״ר, 3 כיווני אוויר, 2 חניות נפרדות.">
+<meta property="og:image" content="https://talavisar.co.il/img/a4-1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F3EA;--paper:#FBF8F2;--ink:#2A211C;--mut:#5E574C;--gold:#C9A45C;--goldt:#7A5C26;--terra:#9A4E2B;--sand:#EFE6D4;--line:#E4D9C3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif}
+h1,h2,h3{font-family:'Frank Ruhl Libre',serif;font-weight:500;line-height:1.15;margin:0}
+a{color:inherit}.in{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+.bsd{padding:6px 0 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.top a{text-decoration:none;font:700 22px 'Frank Ruhl Libre',serif}.top small{color:var(--mut);font-size:14px}
+.st{display:inline-block;background:var(--terra);color:var(--paper);font:500 14px Heebo,sans-serif;padding:3px 12px;margin-top:22px}
+.st.sold{background:var(--ink)}
+h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-top:4px}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;scrollbar-width:thin}
+.gal img{flex:0 0 min(100%,640px);height:clamp(260px,52vw,460px);object-fit:cover;scroll-snap-align:start;background:var(--sand);display:block}
+.hint{font-size:14px;color:var(--mut);margin-top:6px}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.specs li{background:var(--paper);border:1px solid var(--line);padding:6px 14px}
+.price{font:700 24px 'Frank Ruhl Libre',serif;margin-top:20px}.about{max-width:62ch;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.r{background:var(--terra);color:var(--paper)}.btn.o{background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:var(--ink)}
+.btn.g{background:#25d366;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.share{margin:40px 0;padding:24px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold)}
+.share pre{white-space:pre-wrap;font:15px/1.6 Heebo,sans-serif;background:var(--bg);padding:16px;margin:14px 0 0;max-height:320px;overflow:auto}
+#msg{min-height:1.5em;color:var(--goldt);font-weight:500;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;margin-top:26px}
+.card{background:var(--paper);border:1px solid var(--line)}.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card .bd{padding:18px}.card h3{font-size:24px}
+.deal{text-align:center;padding:40px 16px 20px}.deal p{margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif}
+.ft{padding:20px 0 90px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="in">
+<div class="bsd">בס״ד</div>
+<div class="top"><a href="/">אבישר נכסים</a><small>טל אבישר · רישיון תיווך 3185016</small></div>
+
+<span class="st">למכירה</span>
+<h1>דירת 4 חדרים חדשה</h1>
+<div class="loc">רחוב הגיטרה, שכונת תלמים, באר יעקב</div>
+<div class="gal"><img src="/img/a4-1.jpg" alt="דירת 4 חדרים חדשה: סלון"><img src="/img/a4-2.jpg" alt="דירת 4 חדרים חדשה: יציאה למרפסת השמש"><img src="/img/a4-3.jpg" alt="דירת 4 חדרים חדשה: מטבח"><img src="/img/a4-4.jpg" alt="דירת 4 חדרים חדשה: פינת כניסה מעוצבת"></div>
+<div class="hint">החליקו לתמונות נוספות (4 תמונות)</div>
+<ul class="specs"><li>108 מ״ר בנוי</li><li>מרפסת שמש 12 מ״ר</li><li>3 כיווני אוויר</li><li>2 חניות נפרדות</li><li>מול הפארק</li><li>בניין בן שנה</li></ul>
+<div class="price">מחיר שיווק אטרקטיבי</div>
+<p class="about">דירה מרווחת עם 3 כיווני אוויר ומרפסת שמש, בבניין בן שנה מול הפארק. שתי חניות נפרדות ומקום לכל המשפחה.</p>
+<div class="row"><a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%93%D7%99%D7%A8%D7%AA%204%20%D7%97%D7%93%D7%A8%D7%99%D7%9D%20%D7%97%D7%93%D7%A9%D7%94%20%D7%91%D7%AA%D7%9C%D7%9E%D7%99%D7%9D%2C%20%D7%91%D7%90%D7%A8%20%D7%99%D7%A2%D7%A7%D7%91">לתיאום ביקור בוואטסאפ</a><a class="btn o" href="tel:050-2299882">התקשרו: 050-2299882</a></div>
+<section class="share">
+<h2 style="font-size:26px">שליחת הנכס בוואטסאפ</h2>
+<div class="row" style="margin-top:14px">
+<button class="btn g" id="wp" type="button">שלח בוואטסאפ עם התמונות</button>
+<button class="btn o" id="wl" type="button">שלח קישור בוואטסאפ</button>
+<button class="btn o" id="cp" type="button">העתק טקסט</button>
+</div>
+<div id="msg" aria-live="polite"></div>
+<pre id="t">בס״ד
+
+🏡 *דירת 4 חדרים חדשה למכירה*
+📍 רחוב הגיטרה, שכונת תלמים, באר יעקב
+בניין בן שנה, ממש מול הפארק
+
+✅ 108 מ״ר בנוי
+✅ מרפסת שמש 12 מ״ר
+✅ 3 כיווני אוויר
+✅ 2 חניות נפרדות
+✅ מול הפארק
+✅ בניין בן שנה
+
+💰 מחיר שיווק אטרקטיבי
+
+כל התמונות והפרטים:
+https://talavisar.co.il/nechasim/talmim-4/
+
+לתיאום ביקור: טל אבישר 050-2299882
+אבישר נכסים · רישיון תיווך 3185016
+בעזרת השם נעשה ונצליח</pre>
+</section>
+<section class="deal"><p>בעזרת השם נעשה ונצליח</p></section>
+<footer class="ft">© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016 · <a href="tel:050-2299882" dir="ltr">050-2299882</a> · <a href="/nechasim/">כל הנכסים</a></footer>
+</div>
+<script>const IMGS=["https://talavisar.co.il/img/a4-1.jpg", "https://talavisar.co.il/img/a4-2.jpg", "https://talavisar.co.il/img/a4-3.jpg", "https://talavisar.co.il/img/a4-4.jpg"];
+const T=document.getElementById('t').textContent, msg=document.getElementById('msg');
+const say=s=>msg.textContent=s;
+async function copy(){try{await navigator.clipboard.writeText(T);return true}catch(e){return false}}
+document.getElementById('cp').onclick=async()=>say(await copy()?'הטקסט הועתק. אפשר להדביק אותו בכל צ׳אט.':'לא הצלחתי להעתיק. סמנו את הטקסט והעתיקו ידנית.');
+document.getElementById('wl').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent(T)};
+document.getElementById('wp').onclick=async()=>{
+  say('מכין את התמונות…');
+  try{
+    const files=await Promise.all(IMGS.map(async(u,i)=>{const b=await (await fetch(u)).blob();return new File([b],'nechas-'+(i+1)+'.jpg',{type:'image/jpeg'})}));
+    if(navigator.canShare&&navigator.canShare({files})){
+      await copy();
+      say('בחרו וואטסאפ ואת הלקוח. הטקסט גם הועתק, אם הוא לא מופיע ליד התמונות פשוט הדביקו אותו.');
+      await navigator.share({files,text:T});
+    }else{say('הדפדפן הזה לא שולח תמונות. שולח קישור עם תצוגה מקדימה במקום.');location.href='https://wa.me/?text='+encodeURIComponent(T)}
+  }catch(e){if(e.name!=='AbortError')say('משהו לא עבד. נסו "שלח קישור בוואטסאפ".');else say('')}
+};
+</script>
+</body>
+</html>
