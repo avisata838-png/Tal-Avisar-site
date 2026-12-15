@@ -27,11 +27,23 @@ def url_of(p):
     return f"{SITE}/nechasim/{p['slug']}/"
 
 
+def price_line(p):
+    return f"מחיר: {p['price']}" if p.get("price") and any(c.isdigit() for c in p["price"]) else p.get("price") or "מחיר שיווק אטרקטיבי"
+
+
+def broker_text(p):
+    """For other agents to forward to their clients: price, no details of Tal and no link."""
+    lines = ["בס״ד", "", f"🏡 *{p['title']} {p['status']}*", f"📍 {p['area']}", p["hook"], ""]
+    lines += [f"✅ {s}" for s in p["specs"]]
+    lines += ["", f"💰 {price_line(p)}"]
+    return "\n".join(lines)
+
+
 def wa_text(p):
     word = {"למכירה": "למכירה", "להשכרה": "להשכרה", "נמכר": "(נמכרה)"}.get(p["status"], p["status"])
     lines = ["בס״ד", "", f"🏡 *{p['title']} {word}*", f"📍 {p['place']}", p["hook"], ""]
     lines += [f"✅ {s}" for s in p["specs"]]
-    lines += ["", f"💰 {p['price']}", "", "כל התמונות והפרטים:", url_of(p), "",
+    lines += ["", f"💰 {price_line(p)}", "", "כל התמונות והפרטים:", url_of(p), "",
               f"לתיאום ביקור: טל אבישר {PHONE}", f"אבישר נכסים · רישיון תיווך {LICENSE}", "בעזרת השם נעשה ונצליח"]
     return "\n".join(lines)
 
@@ -134,7 +146,7 @@ def prop_page(p):
 <div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(p["title"])}: {esc(a)}">' for f, a in p['images'])}</div>
 <div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
 <ul class="specs">{''.join(f'<li>{esc(s)}</li>' for s in p['specs'])}</ul>
-<div class="price">{esc(p['price'])}</div>
+<div class="price">{esc(price_line(p))}</div>
 <p class="about">{esc(p['about'])}</p>
 <div class="row"><a class="btn r" href="https://wa.me/{WA}?text={ask}">לתיאום ביקור בוואטסאפ</a><a class="btn o" href="tel:{PHONE}">התקשרו: {PHONE}</a></div>
 <section class="share">
@@ -152,10 +164,49 @@ def prop_page(p):
     return page(f"{p['title']} {p['status']}, {p['area']} | אבישר נכסים", desc, imgs[0], url_of(p), body, js)
 
 
+def broker_page(p):
+    imgs = [f"{SITE}/img/{f}.jpg" for f, _ in p["images"]]
+    t = broker_text(p)
+    return f"""<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{esc(p['title'])} {esc(p['status'])}, {esc(p['area'])}</title>
+<meta property="og:title" content="{esc(p['title'])} {esc(p['status'])}, {esc(p['area'])}">
+<meta property="og:description" content="{esc(', '.join(p['specs'][:4]))}">
+<meta property="og:image" content="{imgs[0]}">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><div class="in">
+<div class="bsd">בס״ד</div>
+<div class="share" style="margin-top:14px;border-top-color:var(--terra)"><b>גרסה למתווכים:</b> מחיר, תמונות ופרטי הנכס, בלי פרטי קשר. אפשר להעביר ללקוחות כמו שזה.</div>
+<span class="st">{esc(p['status'])}</span>
+<h1>{esc(p['title'])}</h1>
+<div class="loc">{esc(p['area'])}</div>
+<div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(a)}">' for f, a in p['images'])}</div>
+<div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
+<ul class="specs">{''.join(f'<li>{esc(x)}</li>' for x in p['specs'])}</ul>
+<div class="price">{esc(price_line(p))}</div>
+<section class="share">
+<h2 style="font-size:26px">שליחה למתווך</h2>
+<div class="row" style="margin-top:14px">
+<button class="btn g" id="wp" type="button">שלח בוואטסאפ עם התמונות</button>
+<button class="btn o" id="wl" type="button">שלח טקסט בלבד</button>
+<button class="btn o" id="cp" type="button">העתק טקסט</button>
+</div>
+<div id="msg" aria-live="polite"></div>
+<pre id="t">{esc(t)}</pre>
+</section>
+<section class="deal"><p>בעזרת השם נעשה ונצליח</p></section>
+</div>
+<script>const IMGS={json.dumps(imgs)};{SHARE_JS}</script>
+</body></html>
+"""
+
+
 def index_page():
     cards = "".join(f"""<article class="card"><a href="{p['slug']}/"><img src="/img/{p['images'][0][0]}.jpg" alt="{esc(p['title'])}"></a>
 <div class="bd"><span class="st" style="margin:0{';background:var(--ink)' if p['status']=='נמכר' else ''}">{esc(p['status'])}</span><h3 style="margin-top:8px">{esc(p['title'])}</h3><div class="loc">{esc(p['place'])}</div>
-<div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">תמונות, פרטים ושליחה</a></div></div></article>""" for p in props)
+<div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">גרסה ללקוחות</a><a class="btn o" href="{p['slug']}/m/">גרסה למתווכים</a></div></div></article>""" for p in props)
     body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">כל נכס עם תמונות, פרטים וטקסט מוכן לשליחה בוואטסאפ.</p><div class="cards">{cards}</div>"""
     return page("הנכסים של אבישר נכסים | טל אבישר", "נכסים למכירה ולהשכרה בראשון לציון ובבאר יעקב, אבישר נכסים.",
                 f"{SITE}/img/{props[0]['images'][0][0]}.jpg", f"{SITE}/nechasim/", body)
@@ -166,6 +217,9 @@ for p in props:
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(prop_page(p), encoding="utf-8")
     (d / "whatsapp.txt").write_text(wa_text(p), encoding="utf-8")
+    (d / "m").mkdir(exist_ok=True)
+    (d / "m" / "index.html").write_text(broker_page(p), encoding="utf-8")
+    (d / "m" / "whatsapp.txt").write_text(broker_text(p), encoding="utf-8")
 (ROOT / "nechasim/index.html").write_text(index_page(), encoding="utf-8")
 
 # Keep the sitemap in step with the property pages.
