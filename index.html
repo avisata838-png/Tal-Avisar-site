@@ -102,7 +102,9 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .hero .txt{padding-bottom:clamp(48px,7vw,104px)}
 .brand{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
 .brand svg{width:clamp(54px,7vw,84px);height:auto;flex:none}
-.hero h1{font-size:clamp(50px,7.6vw,92px);line-height:1}
+.hero .bn{font:500 clamp(40px,5vw,64px)/1 'Frank Ruhl Libre',serif}
+.hero .sell{font:500 clamp(20px,2.2vw,26px)/1.4 'Frank Ruhl Libre',serif;margin:12px 0 0;color:var(--ink)}
+.hero h1{font-size:clamp(32px,4.4vw,54px);line-height:1.12}
 .hero .by{font:500 clamp(18px,2vw,22px)/1.3 Heebo,sans-serif;color:var(--goldt);margin-top:10px}
 .hero .sub{font:500 clamp(24px,3vw,34px)/1.3 'Frank Ruhl Libre',serif;margin:0}
 .hero p{color:var(--mut);max-width:50ch;margin:18px 0 0}
@@ -117,17 +119,18 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .pic{display:flex;justify-content:center;align-items:flex-end;padding-top:24px}
 .arch{width:min(100%,430px);aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 12px var(--paper),0 0 0 13px var(--gold)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-@media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.arch{width:min(100%,340px)}}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.arch{width:min(100%,340px)}.hero .brand,.hero .rule,.hero .sub.buy,.hero .slog{display:none}.hero .cta{margin-top:22px}}
 </style>
 <section class="band hero" id="top"><div class="in">
   <div class="txt">
     <span class="kick">תיווך נדל״ן בראשון לציון ובבאר יעקב</span>
     <div class="brand">
       <svg viewBox="0 0 100 140" aria-hidden="true"><path d="M6 134V50a44 44 0 0 1 88 0v84Z" fill="none" stroke="#C9A45C" stroke-width="5"/><g aria-hidden="true"><rect x="18" y="36" width="28" height="94" fill="#2A211C"/><rect x="24" y="44" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="44" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="55" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="55" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="66" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="66" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="77" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="77" width="5" height="6" fill="#F7F3EA"/><rect x="24" y="88" width="5" height="6" fill="#F7F3EA"/><rect x="35" y="88" width="5" height="6" fill="#F7F3EA"/><path d="M42 92 L64 72 L86 92" fill="none" stroke="#2A211C" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 88 V130 H80 V88 L64 76 Z" fill="#2A211C"/><rect x="58" y="108" width="12" height="22" rx="6" fill="#F7F3EA"/><rect x="59" y="92" width="10" height="9" fill="#F7F3EA"/></g></svg>
-      <div><h1>אבישר נכסים</h1><div class="by">בהובלת טל אבישר</div></div>
+      <div><div class="bn">אבישר נכסים</div><div class="by">בהובלת טל אבישר</div></div>
     </div>
     <div class="rule"></div>
-    <div class="sub">מוכרים דירה? מקסימום מחיר, במינימום זמן.</div>
+    <h1>מוכרים דירה בראשון לציון או בבאר יעקב?</h1>
+    <div class="sell">אני מביא קונים לנכס שלכם: פרסום ממומן על חשבוני, שלטי חוצות ושיתוף מלא עם המתווכים באזור.</div>
     <div class="sub buy">מחפשים את הנכסים הכי אטרקטיביים בראשון לציון ובבאר יעקב? דברו איתי, אני מחזיק אצלי רק נכסים אטרקטיביים!</div>
     <p>מכירה, קנייה והשכרה של דירות בראשון לציון ובבאר יעקב. שיווק מלא לנכס שלכם וליווי אישי ממני, מהשיחה הראשונה ועד המפתח.</p>
     <div class="slog">בונים עתיד: טל אבישר. הבית שלך לנדל״ן.</div>
@@ -153,10 +156,66 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 <section class="band vd" id="video" aria-label="סרטונים: למה למכור איתי ומה הלקוחות אומרים"><div class="in">
   <span class="kick">בדקה אחת</span>
   <h2>למה למכור איתי, ומה הלקוחות אומרים</h2>
-  <p class="lead">קודם תשמעו ממני איך אני משיג לכם מקסימום מחיר במינימום זמן. אחר כך תשמעו את זה מהלקוחות.</p>
+  <p class="lead">קודם תשמעו ממני איך אני מביא לנכס שלכם קונים רציניים ומחיר נכון. אחר כך תשמעו את זה מהלקוחות.</p>
   <div class="vd2">
     <figure><video controls playsinline preload="metadata" poster="img/why.jpg" src="vid/why.mp4"></video><figcaption>למה לבחור בי כמתווך<span>איך אני מוכר את הנכס שלכם מהר ובמחיר הנכון. רוצים לשמוע עוד לקוחות? צפו ב״לקוחות ממליצים״</span></figcaption></figure>
     <figure><video controls playsinline preload="metadata" poster="img/clients.jpg" src="vid/clients.mp4"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
+  </div>
+</div></section>
+<style>
+.val{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.val .top{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,5vw,72px);align-items:center}
+.val .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 10px var(--paper),0 0 0 11px var(--gold);max-width:360px}
+.val .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.val h2 small{display:block;font:500 clamp(18px,2vw,22px)/1.45 Heebo,sans-serif;color:var(--mut);margin-top:12px}
+.val .offer{margin-top:26px;padding:20px 22px;background:var(--sand);border-inline-start:4px solid var(--gold)}
+.val .offer b{display:block;font:500 clamp(24px,2.8vw,32px)/1.25 'Frank Ruhl Libre',serif;color:var(--ink)}
+.val .offer span{display:block;margin-top:6px;color:var(--mut)}
+.val .cta{margin-top:20px}
+.scale{margin-top:clamp(40px,6vw,64px);display:grid;gap:14px;max-width:920px;margin-inline:auto}
+.scale h3{font-size:clamp(24px,3vw,32px);text-align:center;margin-bottom:8px}
+.lvl{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.6fr);align-items:stretch;border:1px solid var(--line);background:#fff}
+.lvl .tag{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 20px;color:var(--paper);font:700 clamp(22px,2.6vw,30px)/1.1 'Frank Ruhl Libre',serif}
+.lvl .tag small{font:500 15px/1.3 Heebo,sans-serif;opacity:.92}
+.lvl .say{padding:18px 22px;display:flex;flex-direction:column;justify-content:center}
+.lvl .say b{font-size:19px}
+.lvl .say p{margin:4px 0 0;color:var(--mut)}
+.lvl.hi .tag{background:var(--terra)}
+.lvl.ok{border:2px solid var(--gold);box-shadow:0 10px 26px rgba(122,92,38,.16)}
+.lvl.ok .tag{background:var(--gold);color:var(--esp)}
+.lvl.lo .tag{background:var(--esp)}
+.disc{font-size:14px;color:var(--mut);text-align:center;margin:6px auto 0;max-width:62ch}
+.scale .arrow{display:flex;justify-content:center;color:var(--goldt);font-size:14px}
+@media(max-width:780px){.val .top{grid-template-columns:1fr}.val .ph{display:none}.lvl{grid-template-columns:1fr}}
+</style>
+<section class="band val" id="valuation"><div class="in">
+  <div class="top">
+    <div class="ph"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים" loading="lazy"></div>
+    <div>
+      <span class="kick">הערכת שווי ללא עלות</span>
+      <h2>הבעיה הנפוצה של רוב בעלי הנכסים: תמחור לא נכון של הנכס
+        <small>מחיר לא נכון פוגע בסופו של דבר גם במחיר שתקבלו על הדירה וגם בזמן שייקח למכור אותה.</small></h2>
+      <div class="offer"><b>הערכת שווי לנכס ללא עלות. התקשרו עוד היום.</b>
+        <span>או השאירו פרטים כאן באתר או בוואטסאפ <a href="https://wa.me/972502299882" dir="ltr">050-2299882</a></span></div>
+      <div class="cta">
+        <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי בוואטסאפ</a>
+        <a class="btn o" href="tel:+972502299882" dir="ltr">050-2299882</a>
+        <a class="btn o" href="#contact" onclick="document.getElementById('k').selectedIndex=0">השאירו פרטים באתר</a>
+      </div>
+    </div>
+  </div>
+  <div class="scale" role="group" aria-label="מה קורה כשהמחיר גבוה מדי, נכון או נמוך מדי">
+    <h3>מה המחיר עושה למכירה שלכם</h3>
+    <div class="lvl hi"><div class="tag">100 אלף ₪<small>מעל מחיר השוק</small></div>
+      <div class="say"><b>מחכים לטלפון שלא מגיע</b><p>הקונים משווים ומדלגים. הנכס נשאר בשוק חודשים, ובסוף מורידים מחיר בכל מקרה.</p></div></div>
+    <div class="arrow" aria-hidden="true">▼</div>
+    <div class="lvl ok"><div class="tag">המחיר הנכון<small>בדיוק במחיר השוק</small></div>
+      <div class="say"><b>קונים מתקשרים, והנכס נמכר במחיר שהשוק נותן</b><p>הנכס מושך קונים רציניים, נוצרת תחרות, והעסקה נסגרת בזמן קצר.</p></div></div>
+    <div class="arrow" aria-hidden="true">▼</div>
+    <div class="lvl lo"><div class="tag">100 אלף ₪<small>מתחת למחיר השוק</small></div>
+      <div class="say"><b>הפסד של כסף</b><p>הדירה נמכרת מהר, אבל 100 אלף שקל נשארים על השולחן.</p></div></div>
+    <p class="lead" style="text-align:center;margin-inline:auto">התקשרו אליי, נבדוק יחד את המחיר הנכון לנכס שלכם, נשווק אותו נכון ונמכור כמה שיותר מהר.</p>
+    <p class="disc">הערכת השווי היא הערכת מחיר שוק של מתווך, על סמך עסקאות שנסגרו באזור. היא אינה שומת שמאי מקרקעין.</p>
   </div>
 </div></section>
 <style>
@@ -169,8 +228,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .q p{margin:0;font:500 20px/1.5 'Frank Ruhl Libre',serif}.q .who{margin-top:14px;font-size:15px;color:var(--mut);font-weight:500}
 .letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:var(--paper);padding:24px;margin-top:24px}
 .letter img{width:100%;border:1px solid var(--line);cursor:zoom-in}
-@media(max-width:820px){.vids{grid-template-columns:1fr 1fr}.qs,.letter{grid-template-columns:1fr}}
-@media(max-width:520px){.vids{grid-template-columns:1fr}}
+@media(max-width:820px){.vids{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px}.vids figure{flex:0 0 min(62%,260px);scroll-snap-align:start}.qs,.letter{grid-template-columns:1fr}}
 </style>
 <section class="band rv" id="reviews"><div class="in">
   <span class="kick">המלצות</span>
@@ -242,7 +300,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   </div>
   <div class="proof">
     <figure><img src="img/ad-day.jpg" width="560" height="717" alt="צילום מסך של מודעה ממומנת בפייסבוק: 10 דולר ליום למשך 26 ימים, מטורגטת לבאר יעקב והסביבה" loading="lazy"><figcaption>מה שאני מוציא כל יום על כל נכס אצלי בממומן שמטורגט לאזור המכירה</figcaption></figure>
-    <figure><img src="img/ad-reach.jpg" width="640" height="891" alt="צילום מסך של סקירת חשבון הפרסום בפייסבוק: תפוצה 465,267 ו-1,284,670 חשיפות, בזכוכית מגדלת" loading="lazy"><figcaption>תקציב חודשי של ממומן בפייסבוק</figcaption></figure>
+    <figure><img src="img/ad-reach.jpg" width="640" height="891" alt="צילום מסך של סקירת חשבון הפרסום בפייסבוק: תפוצה 465,267 ו-1,284,670 חשיפות, בזכוכית מגדלת" loading="lazy"><figcaption>סיכום חשבון הפרסום שלי בפייסבוק: תפוצה וחשיפות</figcaption></figure>
   </div>
   <p class="src">הנתונים מחשבון הפרסום שלי בפייסבוק.</p>
 </div></section>
@@ -318,7 +376,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   <h2>אני לא לוקח כל נכס. אני לוקח רק יהלומים.</h2>
   <p class="lead">אני בורר בקפידה כל נכס שאני משווק. ככה כל הכוח השיווקי שלי הולך לנכסים החמים ביותר בשוק, וקונים יודעים שמה שמגיע ממני שווה את הזמן שלהם.</p>
   <div class="gemg">
-    <article class="gem"><h3>רק במחיר נכון לשוק</h3><p>נכס שמבקשים עליו 200 אלף ₪ מעל מחיר השוק לא מושך קונים ונתקע על המדף. נכסים כאלה אני לא לוקח לשיווק.</p></article>
+    <article class="gem"><h3>רק במחיר נכון לשוק</h3><p>נכס שמבקשים עליו הרבה מעל מחיר השוק לא מושך קונים ונתקע על המדף. נכסים כאלה אני לא לוקח לשיווק.</p></article>
     <article class="gem"><h3>למוכרים: מקסימום תמורה אמיתית</h3><p>אני בודק איתכם את העסקאות שנסגרו באזור, ויחד קובעים מחיר שמביא קונים רציניים ואת התמורה הכי גבוהה שהשוק נותן.</p></article>
     <article class="gem"><h3>לקונים: רק נכסים חמים</h3><p>מי שפונה אליי מקבל רק נכסים שבאמת שווים את המחיר שלהם, בלי לבזבז זמן על נכסים מנופחים.</p></article>
   </div>
@@ -386,60 +444,6 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   </div>
 </div></section>
 
-<style>
-.val{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.val .top{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,5vw,72px);align-items:center}
-.val .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 10px var(--paper),0 0 0 11px var(--gold);max-width:360px}
-.val .ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.val h2 small{display:block;font:500 clamp(18px,2vw,22px)/1.45 Heebo,sans-serif;color:var(--mut);margin-top:12px}
-.val .offer{margin-top:26px;padding:20px 22px;background:var(--sand);border-inline-start:4px solid var(--gold)}
-.val .offer b{display:block;font:500 clamp(24px,2.8vw,32px)/1.25 'Frank Ruhl Libre',serif;color:var(--ink)}
-.val .offer span{display:block;margin-top:6px;color:var(--mut)}
-.val .cta{margin-top:20px}
-.scale{margin-top:clamp(40px,6vw,64px);display:grid;gap:14px;max-width:920px;margin-inline:auto}
-.scale h3{font-size:clamp(24px,3vw,32px);text-align:center;margin-bottom:8px}
-.lvl{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(0,1.6fr);align-items:stretch;border:1px solid var(--line);background:#fff}
-.lvl .tag{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 20px;color:var(--paper);font:700 clamp(22px,2.6vw,30px)/1.1 'Frank Ruhl Libre',serif}
-.lvl .tag small{font:500 15px/1.3 Heebo,sans-serif;opacity:.92}
-.lvl .say{padding:18px 22px;display:flex;flex-direction:column;justify-content:center}
-.lvl .say b{font-size:19px}
-.lvl .say p{margin:4px 0 0;color:var(--mut)}
-.lvl.hi .tag{background:var(--terra)}
-.lvl.ok{border:2px solid var(--gold);box-shadow:0 10px 26px rgba(122,92,38,.16)}
-.lvl.ok .tag{background:var(--gold);color:var(--esp)}
-.lvl.lo .tag{background:var(--esp)}
-.scale .arrow{display:flex;justify-content:center;color:var(--goldt);font-size:14px}
-@media(max-width:780px){.val .top{grid-template-columns:1fr}.val .ph{max-width:300px}.lvl{grid-template-columns:1fr}}
-</style>
-<section class="band val" id="valuation"><div class="in">
-  <div class="top">
-    <div class="ph"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים" loading="lazy"></div>
-    <div>
-      <span class="kick">הערכת שווי ללא עלות</span>
-      <h2>הבעיה הנפוצה של רוב בעלי הנכסים: תמחור לא נכון של הנכס
-        <small>מחיר לא נכון פוגע בסופו של דבר גם במחיר שתקבלו על הדירה וגם בזמן שייקח למכור אותה.</small></h2>
-      <div class="offer"><b>הערכת שווי לנכס ללא עלות. התקשרו עוד היום.</b>
-        <span>או השאירו פרטים כאן באתר או בוואטסאפ <a href="https://wa.me/972502299882" dir="ltr">050-2299882</a></span></div>
-      <div class="cta">
-        <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי בוואטסאפ</a>
-        <a class="btn o" href="tel:+972502299882" dir="ltr">050-2299882</a>
-        <a class="btn o" href="#contact" onclick="document.getElementById('k').selectedIndex=0">השאירו פרטים באתר</a>
-      </div>
-    </div>
-  </div>
-  <div class="scale" role="group" aria-label="מה קורה כשהמחיר גבוה מדי, נכון או נמוך מדי">
-    <h3>מה המחיר עושה למכירה שלכם</h3>
-    <div class="lvl hi"><div class="tag">100 אלף ₪<small>מעל מחיר השוק</small></div>
-      <div class="say"><b>מחכים לטלפון שלא מגיע</b><p>הקונים משווים ומדלגים. הנכס נשאר בשוק חודשים, ובסוף מורידים מחיר בכל מקרה.</p></div></div>
-    <div class="arrow" aria-hidden="true">▼</div>
-    <div class="lvl ok"><div class="tag">המחיר הנכון<small>בדיוק במחיר השוק</small></div>
-      <div class="say"><b>קונים מתקשרים, ומוכרים מהר במחיר הכי טוב</b><p>הנכס מושך קונים רציניים, נוצרת תחרות, והעסקה נסגרת בזמן קצר.</p></div></div>
-    <div class="arrow" aria-hidden="true">▼</div>
-    <div class="lvl lo"><div class="tag">100 אלף ₪<small>מתחת למחיר השוק</small></div>
-      <div class="say"><b>הפסד של כסף</b><p>הדירה נמכרת מהר, אבל 100 אלף שקל נשארים על השולחן.</p></div></div>
-    <p class="lead" style="text-align:center;margin-inline:auto">התקשרו אליי, נבדוק יחד את המחיר הנכון לנכס שלכם, נשווק אותו נכון ונמכור כמה שיותר מהר.</p>
-  </div>
-</div></section>
 
 <style>
 .ab .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -488,8 +492,9 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
     <label>טלפון<input id="p" type="tel" required autocomplete="tel" dir="ltr"></label>
     <label>מה מעניין אתכם?<select id="k"><option value="בהערכת שווי לנכס">הערכת שווי לנכס</option><option>למכור דירה</option><option>לקנות דירה</option><option>להשכיר דירה</option><option>לשכור דירה</option></select></label>
     <label>עיר<select id="c"><option>ראשון לציון</option><option>באר יעקב</option><option>אחר</option></select></label>
-    <label>הערות<textarea id="m" rows="3"></textarea></label>
-    <button class="btn r" type="submit">שליחה בוואטסאפ</button>
+    <label>כתובת הנכס ומספר חדרים (לא חובה)<input id="a" autocomplete="street-address" placeholder="לדוגמה: רחוב הרצל 10, 4 חדרים"></label>
+    <label>הערות<textarea id="m" rows="3" placeholder="קומה, מרפסת, חניה, מתי תרצו למכור"></textarea></label>
+    <button class="btn r" type="submit" id="sb">קבלו הערכת שווי בוואטסאפ</button>
     <p class="note" id="msg">הלחיצה פותחת וואטסאפ עם ההודעה מוכנה. רק לשלוח.</p>
   </form>
 </div></section>
@@ -510,6 +515,11 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 .ft{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .ft .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 .fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.mbar{display:none}
+@media(max-width:860px){.fab{display:none}body{padding-bottom:68px}
+.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--esp);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
+.mbar a.w{background:#1E8E4E}}
 </style>
 <footer class="ft"><div class="in">
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
@@ -518,6 +528,7 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 </div></footer>
 <a class="fab" href="https://wa.me/972502299882" aria-label="וואטסאפ לטל"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
+<nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
 <div id="lb" hidden style="position:fixed;inset:0;z-index:20;background:rgba(42,33,28,.94);display:grid;place-items:center;padding:16px;cursor:zoom-out"><img style="max-width:100%;max-height:100%" alt=""></div>
 <script>
 {
@@ -534,10 +545,11 @@ const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.querySelectorAll('.strip figure img,.letter img,.gal img,.proof img,.m360 img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
 lb.addEventListener('click',()=>{lb.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
-const f=document.getElementById('f');
+const f=document.getElementById('f'),ks=document.getElementById('k'),sb=document.getElementById('sb');
+ks.addEventListener('change',()=>{sb.textContent=ks.selectedIndex===0?'קבלו הערכת שווי בוואטסאפ':'שליחה בוואטסאפ'});
 f.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const txt=`היי טל, אני ${v('n')} (${v('p')}). מעוניין/ת ${v('k')} ב${v('c')}.${v('m')?' '+v('m'):''}`;
+ const txt=`היי טל, אני ${v('n')} (${v('p')}). מעוניין/ת ${v('k')} ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('m')?' '+v('m'):''}`;
  document.getElementById('msg').textContent='פותח וואטסאפ… אם לא נפתח, התקשרו: 050-2299882';
  location.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);
 });
