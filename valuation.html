@@ -2,6 +2,27 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
+// Meta pixel: page views and leads for Facebook and Instagram ads.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2255076168779518');fbq('track','PageView');
+// Count every WhatsApp and phone click as a lead, with the page it came from.
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
+  if(!kind)return;
+  gtag('event','generate_lead',{method:kind,page_path:location.pathname});
+  fbq('track','Contact',{method:kind});
+},true);
+// The contact form on the home page also opens WhatsApp: count its submit too.
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='f'){gtag('event','generate_lead',{method:'form',page_path:location.pathname});fbq('track','Lead');}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>הערכת שווי לנכס ללא עלות | אבישר נכסים, טל אבישר</title>
 <meta name="description" content="הערכת שווי לנכס ללא עלות בראשון לציון ובבאר יעקב. תמחור לא נכון פוגע במחיר ובזמן המכירה. התקשרו לטל אבישר: 050-2299882.">
@@ -175,11 +196,13 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 <style>
 .deal{text-align:center;padding:clamp(40px,6vw,72px) 16px clamp(28px,4vw,44px);background:var(--bg)}
 .deal img{display:block;width:min(100%,620px);height:auto;margin:0 auto;border-radius:22px;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(42,33,28,.18)}
+.deal .banner{margin-top:28px;border-radius:16px}
 .deal p{margin:22px 0 0;font:700 clamp(30px,4.4vw,46px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)}
 </style>
 <section class="deal" aria-label="בעזרת השם נעשה ונצליח">
   <img src="img/handshake.jpg" width="1400" height="1050" alt="שתי ידיים לוחצות שתי ידיים מעל חוזים חתומים, אחרי עסקה" loading="lazy">
   <p>בעזרת השם נעשה ונצליח</p>
+  <img class="banner" src="img/am-israel.jpg" width="1400" height="711" alt="שלט: בשם ה׳ נעשה ונצליח ובאהבה ננצח! עם לב בצבעי דגל ישראל ועם ישראל חי" loading="lazy">
 </section>
 
 <style>

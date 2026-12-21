@@ -2,6 +2,27 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
+// Meta pixel: page views and leads for Facebook and Instagram ads.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2255076168779518');fbq('track','PageView');
+// Count every WhatsApp and phone click as a lead, with the page it came from.
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
+  if(!kind)return;
+  gtag('event','generate_lead',{method:kind,page_path:location.pathname});
+  fbq('track','Contact',{method:kind});
+},true);
+// The contact form on the home page also opens WhatsApp: count its submit too.
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='f'){gtag('event','generate_lead',{method:'form',page_path:location.pathname});fbq('track','Lead');}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>אבישר נכסים | טל אבישר, מתווך נדל״ן בראשון לציון ובבאר יעקב</title>
 <meta name="claude:search" content="אתר תדמית בעברית למשרד תיווך נדל״ן קטן ועצמאי: לוגו של קשת פתח בית ובתוכה ציור של בניין ובית, צבעי שמנת, אספרסו וזהב. כולל נתוני חשיפה, גלריית עסקאות שנמכרו, סרטוני והמלצות לקוחות, אזורי שירות, נכסים למכירה, שלטי חוצות, עמוד אודות וטופס יצירת קשר בוואטסאפ. דף נחיתה של מתווך ואתר עסקי מקומי.">
@@ -16,7 +37,7 @@
 <meta property="og:title" content="אבישר נכסים | בהובלת טל אבישר">
 <meta property="og:description" content="מכירה, קנייה והשכרה של דירות בראשון לציון ובבאר יעקב. בונים עתיד: טל אבישר. הבית שלך לנדל״ן.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"RealEstateAgent","name":"אבישר נכסים","alternateName":["AVISAR PROPERTIES","טל אבישר - מתווך נדל״ן"],"url":"https://talavisar.co.il/","image":"https://talavisar.co.il/tal.jpg","telephone":"+972-50-2299882","email":"avisata838@gmail.com","areaServed":["ראשון לציון","באר יעקב"],"knowsLanguage":"he","slogan":"בונים עתיד: טל אבישר. הבית שלך לנדל״ן.","founder":{"@type":"Person","name":"טל אבישר"},"description":"אבישר נכסים, בהובלת טל אבישר: מכירה, קנייה והשכרה בראשון לציון ובבאר יעקב. רישיון תיווך 3185016."}
+{"@context":"https://schema.org","@type":"RealEstateAgent","name":"אבישר נכסים","alternateName":["AVISAR PROPERTIES","טל אבישר - מתווך נדל״ן"],"url":"https://talavisar.co.il/","image":"https://talavisar.co.il/tal.jpg","telephone":"+972-50-2299882","email":"talavisarealestate@gmail.com","areaServed":["ראשון לציון","באר יעקב"],"knowsLanguage":"he","slogan":"בונים עתיד: טל אבישר. הבית שלך לנדל״ן.","founder":{"@type":"Person","name":"טל אבישר"},"description":"אבישר נכסים, בהובלת טל אבישר: מכירה, קנייה והשכרה בראשון לציון ובבאר יעקב. רישיון תיווך 3185016."}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -462,7 +483,7 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
     <p class="lead">רוצים למכור, לקנות או להשכיר בראשון לציון או בבאר יעקב? השאירו פרטים ואחזור אליכם.</p>
     <div class="lines">
       <span>טלפון: <a href="tel:+972502299882" dir="ltr">050-2299882</a></span>
-      <span>אימייל: <a href="mailto:avisata838@gmail.com">avisata838@gmail.com</a></span>
+      <span>אימייל: <a href="mailto:talavisarealestate@gmail.com">talavisarealestate@gmail.com</a></span>
       <span>אזורי שירות: ראשון לציון, באר יעקב</span>
     </div>
   </div>
@@ -481,11 +502,13 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 <style>
 .deal{text-align:center;padding:clamp(40px,6vw,72px) 16px clamp(28px,4vw,44px);background:var(--bg)}
 .deal img{display:block;width:min(100%,620px);height:auto;margin:0 auto;border-radius:22px;border:3px solid var(--gold);box-shadow:0 14px 34px rgba(42,33,28,.18)}
+.deal .banner{margin-top:28px;border-radius:16px}
 .deal p{margin:22px 0 0;font:700 clamp(30px,4.4vw,46px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)}
 </style>
 <section class="deal" aria-label="בעזרת השם נעשה ונצליח">
   <img src="img/handshake.jpg" width="1400" height="1050" alt="שתי ידיים לוחצות שתי ידיים מעל חוזים חתומים, אחרי עסקה" loading="lazy">
   <p>בעזרת השם נעשה ונצליח</p>
+  <img class="banner" src="img/am-israel.jpg" width="1400" height="711" alt="שלט: בשם ה׳ נעשה ונצליח ובאהבה ננצח! עם לב בצבעי דגל ישראל ועם ישראל חי" loading="lazy">
 </section>
 
 <style>
@@ -510,11 +533,11 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 <script>
 {
 const props=[
- {t:'דירת 3 חדרים חדשה',specs:['79 מ״ר בנוי','מרפסת שמש 12 מ״ר','קומה 5 מתוך 12','חניה אחת','מול הפארק','בניין בן שנה'],img:[['a3-1','סלון עם יציאה למרפסת'],['a3-2','מרפסת השמש והנוף'],['a3-3','לובי הבניין']]},
- {t:'דירת 4 חדרים חדשה',specs:['108 מ״ר בנוי','מרפסת שמש 12 מ״ר','3 כיווני אוויר','2 חניות נפרדות','מול הפארק','בניין בן שנה'],img:[['a4-1','סלון'],['a4-2','יציאה למרפסת השמש'],['a4-3','מטבח'],['a4-4','פינת כניסה מעוצבת']]}
+ {u:'talmim-3',t:'דירת 3 חדרים חדשה',specs:['79 מ״ר בנוי','מרפסת שמש 12 מ״ר','קומה 5 מתוך 12','חניה אחת','מול הפארק','בניין בן שנה'],img:[['a3-1','סלון עם יציאה למרפסת'],['a3-2','מרפסת השמש והנוף'],['a3-3','לובי הבניין']]},
+ {u:'talmim-4',t:'דירת 4 חדרים חדשה',specs:['108 מ״ר בנוי','מרפסת שמש 12 מ״ר','3 כיווני אוויר','2 חניות נפרדות','מול הפארק','בניין בן שנה'],img:[['a4-1','סלון'],['a4-2','יציאה למרפסת השמש'],['a4-3','מטבח'],['a4-4','פינת כניסה מעוצבת']]}
 ];
 const wa=t=>'https://wa.me/972502299882?text='+encodeURIComponent('היי טל, אשמח לפרטים על '+t+' בתלמים, באר יעקב');
-document.getElementById('props').innerHTML=props.map((p,k)=>`<article class="prop"><div class="ph"><div class="gal" id="g${k}">${p.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${p.t}: ${a}" loading="lazy">`).join('')}</div><span class="st">למכירה</span><span class="cnt" id="c${k}">1 / ${p.img.length}</span><button type="button" class="pb p" data-g="${k}" data-d="1" aria-label="תמונה קודמת">›</button><button type="button" class="pb n" data-g="${k}" data-d="-1" aria-label="תמונה הבאה">‹</button></div><div class="bd"><h3>${p.t}</h3><div class="loc">רחוב הגיטרה, שכונת תלמים, באר יעקב</div><ul class="specs">${p.specs.map(s=>`<li>${s}</li>`).join('')}</ul><a class="btn r" href="${wa(p.t)}">לפרטים בוואטסאפ</a></div></article>`).join('');
+document.getElementById('props').innerHTML=props.map((p,k)=>`<article class="prop"><div class="ph"><div class="gal" id="g${k}">${p.img.map(([f,a])=>`<img src="img/${f}.jpg" alt="${p.t}: ${a}" loading="lazy">`).join('')}</div><span class="st">למכירה</span><span class="cnt" id="c${k}">1 / ${p.img.length}</span><button type="button" class="pb p" data-g="${k}" data-d="1" aria-label="תמונה קודמת">›</button><button type="button" class="pb n" data-g="${k}" data-d="-1" aria-label="תמונה הבאה">‹</button></div><div class="bd"><h3>${p.t}</h3><div class="loc">רחוב הגיטרה, שכונת תלמים, באר יעקב</div><ul class="specs">${p.specs.map(s=>`<li>${s}</li>`).join('')}</ul><div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn r" href="${wa(p.t)}">לפרטים בוואטסאפ</a><a class="btn o" href="nechasim/${p.u}/">כל התמונות והפרטים</a></div></div></article>`).join('');
 props.forEach((p,k)=>{const g=document.getElementById('g'+k),c=document.getElementById('c'+k);g.addEventListener('scroll',()=>{c.textContent=(Math.round(Math.abs(g.scrollLeft)/g.clientWidth)+1)+' / '+p.img.length},{passive:true})});
 document.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{const g=document.getElementById('g'+b.dataset.g);g.scrollBy({left:-b.dataset.d*g.clientWidth,behavior:'smooth'})}));
 document.querySelectorAll('.arr button').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById(b.dataset.s);s.scrollBy({left:-b.dataset.d*s.clientWidth*.8,behavior:'smooth'})}));
