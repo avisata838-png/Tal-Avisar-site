@@ -103,12 +103,25 @@ details p{margin:10px 0 0;color:var(--mut)}
 </head>
 <body>
 <div class="bsd"><div class="in">בס״ד</div></div>
+<style>
+/* Phone menu */
+.mm{display:none}
+@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}.bar .in>.btn{display:none}
+.bar .mm{display:block;margin:0;margin-inline-start:auto;padding:0;border:0;background:none}
+.mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;font:500 16px Heebo,sans-serif;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);border-radius:2px}
+.mm summary::-webkit-details-marker{display:none}
+.mm summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mm nav{position:absolute;inset-inline:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 14px 28px rgba(27,51,88,.14);padding:6px max(5vw,16px) 14px}
+.mm nav a{display:block;padding:13px 0;font:500 18px Heebo,sans-serif;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.mm nav a:last-child{border:0}}
+</style>
 <header class="bar"><div class="in">
   <a class="logo" href="/" aria-label="אבישר נכסים, לעמוד הבית">
     <img class="mark" src="img/logo-mark.png" width="66" height="42" alt="">
     <span><b>אבישר נכסים</b><small>בהובלת טל אבישר</small></span>
   </a>
   <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
+  <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
 </div></header>
 
 <main>
@@ -170,9 +183,24 @@ details p{margin:10px 0 0;color:var(--mut)}
 </div></section>
 </main>
 
+<section style="text-align:center;padding:36px 16px;background:var(--bg)"><p style="margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)">בעזרת השם נעשה ונצליח</p></section>
 <footer class="ft"><div class="in">
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
   <span>נדל״ן. אנשים. תוצאות.</span>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
 </div></footer>
+<style>
+.mbar{display:none}
+@media(max-width:860px){body{padding-bottom:68px}
+.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
+.mbar a.w{background:#1E8E4E}}
+</style>
+<nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
+<script>
+{const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+</script>
 </body>
 </html>

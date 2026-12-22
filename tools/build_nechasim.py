@@ -7,7 +7,7 @@ the photos and text to a client in WhatsApp.
 New property: add its photos to img/, add an entry to nechasim/nechasim.json,
 then run: python3 tools/build_nechasim.py
 """
-import html, json, re, urllib.parse
+import datetime, html, json, re, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,7 +49,7 @@ def wa_text(p):
 
 
 CSS = """
-:root{--bg:#F7F7F4;--paper:#FFFFFF;--ink:#0B1F3A;--mut:#4A5568;--gold:#B08A3E;--goldt:#80621F;--terra:#8A6A2A;--sand:#EEF0F4;--line:#E3E6EC}
+:root{--bg:#F7F7F4;--paper:#FFFFFF;--ink:#1B3358;--mut:#4A5568;--gold:#B08A3E;--goldt:#80621F;--terra:#8A6A2A;--sand:#EEF0F4;--line:#E3E6EC}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif}
 h1,h2,h3{font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0}
@@ -120,6 +120,8 @@ def page(title, desc, og_img, canon, body, extra_js=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
 <div class="in">
@@ -127,7 +129,7 @@ def page(title, desc, og_img, canon, body, extra_js=""):
 <div class="top"><a href="/">אבישר נכסים</a><small>טל אבישר · רישיון תיווך {LICENSE}</small></div>
 {body}
 <section class="deal"><p>בעזרת השם נעשה ונצליח</p></section>
-<footer class="ft">© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך {LICENSE} · <a href="tel:{PHONE}" dir="ltr">{PHONE}</a> · <a href="/nechasim/">כל הנכסים</a></footer>
+<footer class="ft">© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך {LICENSE} · <a href="tel:{PHONE}" dir="ltr">{PHONE}</a> · <a href="/nechasim/">כל הנכסים</a> · <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/accessibility.html">נגישות</a></footer>
 </div>
 {extra_js}
 </body>
@@ -206,8 +208,8 @@ def broker_page(p):
 def index_page():
     cards = "".join(f"""<article class="card"><a href="{p['slug']}/"><img src="/img/{p['images'][0][0]}.jpg" alt="{esc(p['title'])}"></a>
 <div class="bd"><span class="st" style="margin:0{';background:var(--ink)' if p['status']=='נמכר' else ''}">{esc(p['status'])}</span><h3 style="margin-top:8px">{esc(p['title'])}</h3><div class="loc">{esc(p['place'])}</div>
-<div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">גרסה ללקוחות</a><a class="btn o" href="{p['slug']}/m/">גרסה למתווכים</a></div></div></article>""" for p in props)
-    body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">כל נכס עם תמונות, פרטים וטקסט מוכן לשליחה בוואטסאפ.</p><div class="cards">{cards}</div>"""
+<div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">לכל הפרטים</a></div></div></article>""" for p in props)
+    body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">נכסים נבחרים למכירה ולהשכרה, עם תמונות, מחיר וכל הפרטים.</p><div class="cards">{cards}</div>"""
     return page("הנכסים של אבישר נכסים | טל אבישר", "נכסים למכירה ולהשכרה בראשון לציון ובבאר יעקב, אבישר נכסים.",
                 f"{SITE}/img/{props[0]['images'][0][0]}.jpg", f"{SITE}/nechasim/", body)
 
@@ -224,7 +226,7 @@ for p in props:
 
 # Keep the sitemap in step with the property pages.
 sm = ROOT / "sitemap.xml"
-s = re.sub(r"\s*<url><loc>https://talavisar.co.il/nechasim/[^<]*</loc></url>", "", sm.read_text(encoding="utf-8"))
-add = "".join(f"\n  <url><loc>{u}</loc></url>" for u in [f"{SITE}/nechasim/"] + [url_of(p) for p in props])
+s = re.sub(r"\s*<url><loc>https://talavisar.co.il/nechasim/[^<]*</loc>(?:<lastmod>[^<]*</lastmod>)?</url>", "", sm.read_text(encoding="utf-8"))
+add = "".join(f"\n  <url><loc>{u}</loc><lastmod>{datetime.date.today()}</lastmod></url>" for u in [f"{SITE}/nechasim/"] + [url_of(p) for p in props])
 sm.write_text(s.replace("\n</urlset>", add + "\n</urlset>"), encoding="utf-8")
 print("built", len(props), "property pages")

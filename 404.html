@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
+// Meta pixel: page views and leads for Facebook and Instagram ads.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2255076168779518');fbq('track','PageView');
+// Count every WhatsApp and phone click as a lead, with the page it came from.
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
+  if(!kind)return;
+  gtag('event','generate_lead',{method:kind,page_path:location.pathname});
+  fbq('track','Contact',{method:kind});
+},true);
+// The contact form on the home page also opens WhatsApp: count its submit too.
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='f'){gtag('event','generate_lead',{method:'form',page_path:location.pathname});fbq('track','Lead');}
+},true);
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הדף לא נמצא | אבישר נכסים</title>
+<meta name="description" content="הדף שחיפשתם לא נמצא.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אבישר נכסים">
+<meta property="og:url" content="https://talavisar.co.il/404.html">
+<meta property="og:title" content="הדף לא נמצא | אבישר נכסים">
+<meta property="og:description" content="הדף שחיפשתם לא נמצא.">
+<meta property="og:image" content="https://talavisar.co.il/tal.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F7F4;--paper:#FFFFFF;--ink:#1B3358;--mut:#4A5568;--gold:#B08A3E;--goldt:#80621F;--terra:#8A6A2A;--sand:#EEF0F4;--line:#E3E6EC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.in{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.r{background:var(--terra);color:var(--paper)}.btn.r:hover{background:#6F5420}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bsd{padding:6px max(5vw,16px) 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo b{display:block;font:400 27px/1 Bellefair,'Frank Ruhl Libre',serif;letter-spacing:.06em}
+.logo small{display:block;font:400 13px/1 Heebo,sans-serif;color:var(--goldt);margin-top:6px}
+.bar .btn{margin-inline-start:auto;min-height:42px;padding:0 18px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{text-decoration:none;color:var(--goldt)}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05}
+.hero p{color:var(--mut);max-width:52ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ph{aspect-ratio:4/5;border-radius:0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 10px var(--paper),0 0 0 11px var(--gold);max-width:340px;justify-self:center}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lic{font-size:14px;color:var(--goldt);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .t{padding:18px 20px 22px}.card h3{font-size:24px}.card p{margin:8px 0 0;color:var(--mut)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px;padding:0;list-style:none}
+.steps li{background:var(--paper);border-top:2px solid var(--gold);padding:20px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font:700 30px 'Frank Ruhl Libre',serif;color:var(--goldt)}
+.steps b{display:block;font:500 20px 'Frank Ruhl Libre',serif;margin:4px 0}
+.steps span{color:var(--mut)}
+.val{background:var(--ink);color:var(--paper);text-align:center}
+.val p{color:#E3E6EC;max-width:56ch;margin:14px auto 0}.val .cta{justify-content:center}
+.val .btn.o{color:var(--paper)}
+details{background:var(--paper);border:1px solid var(--line);padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font:500 19px 'Frank Ruhl Libre',serif}
+details p{margin:10px 0 0;color:var(--mut)}
+.ft{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+.ft .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.ph{max-width:240px}}
+.mark{flex:none;height:42px;width:auto;display:block}
+.brandlogo{display:block;width:min(100%,380px);height:auto}
+</style>
+<link rel="icon" type="image/png" href="/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+</head>
+<body>
+<div class="bsd"><div class="in">בס״ד</div></div>
+<style>
+/* Phone menu */
+.mm{display:none}
+@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}.bar .in>.btn{display:none}
+.bar .mm{display:block;margin:0;margin-inline-start:auto;padding:0;border:0;background:none}
+.mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;font:500 16px Heebo,sans-serif;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);border-radius:2px}
+.mm summary::-webkit-details-marker{display:none}
+.mm summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mm nav{position:absolute;inset-inline:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 14px 28px rgba(27,51,88,.14);padding:6px max(5vw,16px) 14px}
+.mm nav a{display:block;padding:13px 0;font:500 18px Heebo,sans-serif;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.mm nav a:last-child{border:0}}
+</style>
+<header class="bar"><div class="in">
+  <a class="logo" href="/" aria-label="אבישר נכסים, לעמוד הבית">
+    <img class="mark" src="/img/logo-mark.png" width="66" height="42" alt="">
+    <span><b>אבישר נכסים</b><small>בהובלת טל אבישר</small></span>
+  </a>
+  <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
+  <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
+</div></header>
+<style>.doc{max-width:760px;margin:0 auto}.doc h1{font-size:clamp(34px,5vw,52px)}.doc h2{font-size:27px;margin:34px 0 8px}.doc p,.doc li{color:var(--mut)}.doc p{margin:10px 0}</style>
+<main class="band"><div class="doc"><h1>הדף לא נמצא</h1><div class="rule"></div>
+
+<p>ייתכן שהקישור השתנה או שהנכס כבר לא מפורסם. מכאן אפשר להמשיך:</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn r" href="/nechasim/">נכסים למכירה</a><a class="btn o" style="color:var(--ink)" href="/valuation.html">הערכת שווי ללא עלות</a><a class="btn o" style="color:var(--ink)" href="/">לדף הבית</a></p>
+</div></main>
+<section style="text-align:center;padding:36px 16px;background:var(--bg)"><p style="margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)">בעזרת השם נעשה ונצליח</p></section>
+<footer class="ft"><div class="in">
+  <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
+  <span>נדל״ן. אנשים. תוצאות.</span>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
+</div></footer>
+<style>
+.mbar{display:none}
+@media(max-width:860px){body{padding-bottom:68px}
+.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
+.mbar a.w{background:#1E8E4E}}
+</style>
+<nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
+<script>
+{const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+</script>
+</body>
+</html>

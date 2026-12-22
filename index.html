@@ -93,6 +93,18 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(min-width:861px) and (max-width:1500px){.nav{gap:4px 14px;font-size:14px}}
 .logo b{white-space:nowrap}
 </style>
+<style>
+/* Phone menu */
+.mm{display:none}
+@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}.bar .in>.btn{display:none}
+.mm{display:block;margin-inline-start:auto}
+.mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;font:500 16px Heebo,sans-serif;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);border-radius:2px}
+.mm summary::-webkit-details-marker{display:none}
+.mm summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mm nav{position:absolute;inset-inline:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 14px 28px rgba(27,51,88,.14);padding:6px max(5vw,16px) 14px}
+.mm nav a{display:block;padding:13px 0;font:500 18px Heebo,sans-serif;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.mm nav a:last-child{border:0}}
+</style>
 <header class="bar"><div class="in">
   <a class="logo" href="#top" aria-label="אבישר נכסים, לראש העמוד">
     <img class="mark" src="img/logo-mark.png" width="66" height="42" alt="">
@@ -100,6 +112,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   </a>
   <nav class="nav"><a href="#reviews">המלצות</a><a href="#valuation">הערכת שווי</a><a href="#marketing">איך אני מוכר</a><a href="#sold">נמכר</a><a href="nechasim/">נכסים למכירה</a><a href="#contact">צור קשר</a></nav>
   <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
+  <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="#marketing">איך אני מוכר</a><a href="#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="#about">עליי</a><a href="#contact">צור קשר</a></nav></details>
 </div></header>
 
 <style>
@@ -524,6 +537,7 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
     <label>הערות<textarea id="m" rows="3" placeholder="קומה, מרפסת, חניה, מתי תרצו למכור"></textarea></label>
     <button class="btn r" type="submit" id="sb">קבלו הערכת שווי בוואטסאפ</button>
     <p class="note" id="msg">הלחיצה פותחת וואטסאפ עם ההודעה מוכנה. רק לשלוח.</p>
+    <p class="note">בלחיצה על הכפתור הפרטים נשמרים אצלי, גם אם לא תשלחו את ההודעה, כדי שאוכל לחזור אליכם. מסירת הפרטים היא מרצונכם. <a href="/privacy.html">מדיניות פרטיות</a></p>
   </form>
 </div></section>
 
@@ -553,6 +567,7 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
   <span>נדל״ן. אנשים. תוצאות.</span>
   <a href="valuation.html">הערכת שווי לנכס ללא עלות</a><a href="rishon-lezion.html">מתווך בראשון לציון</a><a href="baer-yaakov.html">מתווך בבאר יעקב</a>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
 </div></footer>
 <a class="fab" href="https://wa.me/972502299882" aria-label="וואטסאפ לטל"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
@@ -585,6 +600,11 @@ f.addEventListener('submit',e=>{e.preventDefault();
  location.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);
 });
 }
+</script>
+<script>
+{const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
 </script>
 </body>
 </html>
