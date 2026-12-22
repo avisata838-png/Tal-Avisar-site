@@ -153,15 +153,29 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .pic{display:flex;justify-content:center;align-items:flex-end;padding-top:24px}
 .arch{width:min(100%,430px);aspect-ratio:4/5;border-radius:0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 12px var(--paper),0 0 0 13px var(--gold)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hv{width:min(100%,400px);margin:0 auto}
+.hvb{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--gold),0 24px 50px rgba(27,51,88,.28);background:var(--ink)}
+.hvb video{display:block;width:100%;aspect-ratio:9/16;background:var(--ink)}
+.hvc{display:flex;gap:2px}
+.hvb button{min-height:48px;border:0;cursor:pointer;font:700 17px Heebo,sans-serif}
+.hvb .snd{flex:1;background:#E9CF93;color:var(--ink)}
+.hvb .pse{padding:0 20px;background:var(--ink);color:#fff}
+.hvb button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.hv .btn{width:100%;padding:0 10px;text-align:center;justify-content:center;margin-top:16px;min-height:56px;font-size:18px}
+.side .pic{margin-top:20px}
+@media(max-width:820px){.hero{padding-top:22px}.hero .txt,.hero .side{display:contents}.t1{order:1}.hv{order:2}.t2{order:3}.side .pic{order:4;margin-top:0}.hero .t1 .kick{margin-bottom:4px}.hero .t1 .by{margin:0 0 6px;font-size:17px}.hero .in{gap:20px}}
 @media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.arch{width:min(100%,340px)}.hero .brand,.hero .rule,.hero .sub.buy,.hero .slog{display:none}.hero .cta{margin-top:22px}}
 </style>
 <section class="band hero" id="top"><div class="in">
   <div class="txt">
+   <div class="t1">
     <span class="kick">תיווך נדל״ן בראשון לציון ובבאר יעקב</span>
     <div class="brand"><img class="brandlogo" src="img/logo-full.png" width="380" height="257" alt="אבישר נכסים. נדל״ן. אנשים. תוצאות."></div>
     <div class="by">בהובלת טל אבישר</div>
     <div class="rule"></div>
     <h1>מוכרים דירה בראשון לציון או בבאר יעקב?</h1>
+   </div>
+   <div class="t2">
     <div class="sell">אני מביא קונים לנכס שלכם: פרסום ממומן על חשבוני בכל הרשתות החברתיות, בגוגל ובבינה מלאכותית, מטורגט לאזור של הדירה שלכם, שיווק אורגני בכל קבוצות הפייסבוק הרלוונטיות, שלטי חוצות ופליירים ושיתוף מלא עם המתווכים באזור.</div>
     <div class="maxx"><span>חשיפה כזאת מבטיחה דבר אחד: אין אחד שלא יראה את הנכס שלכם.</span><b>מקסימום חשיפה של הדירה = הגעה למחיר שוק מקסימלי!</b></div>
     <p>מכירה, קנייה והשכרה של דירות בראשון לציון ובבאר יעקב. שיווק מלא לנכס שלכם וליווי אישי ממני, מהשיחה הראשונה ועד המפתח.</p>
@@ -182,13 +196,21 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     </div>
     <a class="seeprops" href="#listings">לנכסים שלי למכירה עכשיו</a>
     <div class="fact"><span>טל אבישר, מתווך נדל״ן</span><span>טלפון: <b dir="ltr">050-2299882</b></span><span>רישיון תיווך: <b>3185016</b></span></div>
+   </div>
+  </div>
+  <div class="side">
+  <div class="hv">
+    <div class="hvb"><div class="hvc"><button type="button" class="snd" id="hvs">הפעילו עם קול</button><button type="button" class="pse" id="hvp" aria-label="עצירת הסרטון">עצירה</button></div><video id="hv" muted loop playsinline preload="metadata" poster="img/360.jpg" src="vid/360-valuation.mp4" aria-label="סרטון של דקה: חשיפה 360°, כל פעולות השיווק של טל אבישר"></video>
+    </div>
+    <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי ללא עלות וללא התחייבות</a>
   </div>
   <div class="pic"><div class="arch"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים" fetchpriority="high" decoding="async"></div></div>
+  </div>
 </div></section>
 <style>
 .vd{background:var(--esp);color:var(--paper)}
 .vd .kick{color:#D9BC72}.vd .lead{color:var(--soft)}
-.vd2{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:clamp(20px,4vw,56px);margin-top:36px}
+.vd2{display:grid;grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;gap:clamp(20px,4vw,56px);margin-top:36px}
 .vd2 figure{margin:0}
 .vd2 video{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:14px;box-shadow:0 0 0 1px var(--gold)}
 .vd2 figcaption{margin-top:12px;text-align:center;font-weight:500;color:var(--paper)}
@@ -198,9 +220,8 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 <section class="band vd" id="video" aria-label="סרטונים: למה למכור איתי ומה הלקוחות אומרים"><div class="in">
   <span class="kick">בדקה אחת</span>
   <h2>למה למכור איתי, ומה הלקוחות אומרים</h2>
-  <p class="lead">קודם תראו איך אני מביא לנכס שלכם קונים רציניים ומחיר נכון. אחר כך תשמעו את זה מהלקוחות.</p>
+  <p class="lead">קודם תשמעו ממני איך אני מביא לנכס שלכם קונים רציניים ומחיר נכון. אחר כך תשמעו את זה מהלקוחות.</p>
   <div class="vd2">
-    <figure><video controls playsinline preload="metadata" poster="img/360.jpg" src="vid/360-valuation.mp4"></video><figcaption>חשיפה 360°: ככה אני מוכר את הדירה שלכם<span>כל פעולות השיווק בדקה אחת, והכול על חשבוני</span></figcaption></figure>
     <figure><video controls playsinline preload="metadata" poster="img/why.jpg" src="vid/why.mp4"></video><figcaption>למה לבחור בי כמתווך<span>איך אני מוכר את הנכס שלכם מהר ובמחיר הנכון. רוצים לשמוע עוד לקוחות? צפו ב״לקוחות ממליצים״</span></figcaption></figure>
     <figure><video controls playsinline preload="metadata" poster="img/clients.jpg" src="vid/clients.mp4"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
   </div>
@@ -633,6 +654,17 @@ f.addEventListener('submit',e=>{e.preventDefault();
 {const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
 document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+</script>
+<script>
+(function(){var v=document.getElementById('hv'),s=document.getElementById('hvs'),p=document.getElementById('hvp');if(!v)return;
+function lab(){p.textContent=v.paused?'ניגון':'עצירה';p.setAttribute('aria-label',v.paused?'ניגון הסרטון':'עצירת הסרטון');s.textContent=v.muted?'הפעילו עם קול':'השתקה'}
+var held=false;
+s.onclick=function(){if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;held=false;v.play()}else{v.muted=true}lab()};
+p.onclick=function(){if(v.paused){held=false;v.play()}else{held=true;v.pause()}};
+['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,lab)});
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
+if('IntersectionObserver' in window)new IntersectionObserver(function(x){if(x[0].isIntersecting){if(!held&&!still&&!save&&v.paused&&!v.ended){var q=v.play();if(q)q.catch(function(){})}}else if(!v.paused)v.pause()},{threshold:.25}).observe(v);
+lab()})();
 </script>
 </body>
 </html>
