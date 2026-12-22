@@ -80,7 +80,6 @@ ul.ck small{display:block;color:var(--mut);font-size:15px}
     <label>סוג הנכס וחדרים<input name="r" placeholder="לדוגמה: דירת 4 חדרים"></label>
     <label>מחיר מבוקש (לא חובה)<input name="p" inputmode="numeric" placeholder="לדוגמה: 2,290,000"></label>
     <label>שם הלקוח (לא חובה)<input name="n" placeholder="לדוגמה: משפחת כהן"></label>
-    <label>תאריך תחילת השיווק<input name="d" type="date" required></label>
     <fieldset><legend>מה נכלל בנכס הזה (אפשר להוריד סימון)</legend><div id="opts"></div></fieldset>
     <div class="full"><button class="btn" type="submit">צור תוכנית</button></div>
   </form>
@@ -145,19 +144,15 @@ var ITEMS=[
 var ORDER=[0,1,2,6,4,8,3,7,5];
 var q=new URLSearchParams(location.search);
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(d){return d.toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'})}
-function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 
 if(q.get('a')){
   document.getElementById('plan').hidden=false;
   var off=(q.get('x')||'').split(',').filter(Boolean).map(Number);
-  var start=q.get('d')?new Date(q.get('d')+'T12:00:00'):new Date();
   if(q.get('n'))document.getElementById('hi').textContent='תוכנית שיווק אישית עבור '+q.get('n');
   var rows=[['כתובת',q.get('a')]];
   if(q.get('r'))rows.push(['הנכס',q.get('r')]);
   if(q.get('p'))rows.push(['מחיר מבוקש',q.get('p')+' ₪']);
-  rows.push(['תחילת השיווק',fmt(start)]);
-  document.getElementById('prop').innerHTML=rows.map(function(r){return '<div><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join('');
+    document.getElementById('prop').innerHTML=rows.map(function(r){return '<div><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join('');
   document.getElementById('items').innerHTML=ORDER.map(function(i){var it=ITEMS[i];return off.indexOf(i)>-1?'':'<li><b>'+it.t+'</b>'+(it.s?'<small>'+it.s+'</small>':'')+'</li>'}).join('');
   var has=function(i){return off.indexOf(i)<0};
   var launch=[has(0)&&'צילום וסרטון',has(1)&&'עמוד לנכס',has(2)&&'מודעות ביד2 ובמדלן',has(8)&&'הפצה לקבוצות המתווכים',has(7)&&'שלט ״למכירה״'].filter(Boolean);
@@ -171,9 +166,9 @@ if(q.get('a')){
 }else{
   var b=document.getElementById('builder');b.hidden=false;
   document.getElementById('opts').innerHTML=ORDER.map(function(i){return '<label><input type="checkbox" checked value="'+i+'"> '+ITEMS[i].t+'</label>'}).join('');
-  var f=document.getElementById('bf');f.d.valueAsDate=new Date();
+  var f=document.getElementById('bf');
   f.addEventListener('submit',function(e){e.preventDefault();
-    var p=new URLSearchParams();['a','r','p','n','d'].forEach(function(k){var v=f[k].value.trim();if(v)p.set(k,v)});
+    var p=new URLSearchParams();['a','r','p','n'].forEach(function(k){var v=f[k].value.trim();if(v)p.set(k,v)});
     var x=[].slice.call(f.querySelectorAll('#opts input')).filter(function(c){return !c.checked}).map(function(c){return c.value});
     if(x.length)p.set('x',x.join(','));
     var url=location.origin+location.pathname+'?'+p.toString();
