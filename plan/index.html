@@ -156,7 +156,7 @@ if(q.get('a')){
   var rows=[['כתובת',q.get('a')]];
   if(q.get('r'))rows.push(['הנכס',q.get('r')]);
   if(q.get('p'))rows.push(['מחיר מבוקש',q.get('p')+' ₪']);
-  rows.push(['תקופת השיווק',fmt(start)+' – '+fmt(add(start,119))]);
+  rows.push(['תחילת השיווק',fmt(start)]);
   document.getElementById('prop').innerHTML=rows.map(function(r){return '<div><b>'+r[0]+'</b><span>'+esc(r[1])+'</span></div>'}).join('');
   document.getElementById('items').innerHTML=ORDER.map(function(i){var it=ITEMS[i];return off.indexOf(i)>-1?'':'<li><b>'+it.t+'</b>'+(it.s?'<small>'+it.s+'</small>':'')+'</li>'}).join('');
   var has=function(i){return off.indexOf(i)<0};
@@ -164,8 +164,7 @@ if(q.get('a')){
   var run=[has(3)&&'פרסום ממומן',has(4)&&'פרסומים בקבוצות',has(5)&&'שלטי חוצות',has(6)&&'פליירים'].filter(Boolean);
   var tl=[
    ['השבועיים הראשונים','עולים לאוויר: '+launch.join(', ')+'.'],
-   ['במהלך 120 ימי השיווק',(run.length?run.join(', ')+'. ':'')+'דוח מצב ממני כל שבוע עד שבועיים.'],
-   ['יום 120','סיום תוכנית השיווק.']
+   ['במהלך 120 ימי השיווק',(run.length?run.join(', ')+'. ':'')+'דוח מצב ממני כל שבוע עד שבועיים.']
   ];
   document.getElementById('tl').innerHTML=tl.map(function(r){return '<div><b>'+r[0]+'</b><p>'+r[1]+'</p></div>'}).join('');
   document.title='תוכנית שיווק: '+q.get('a')+' | אבישר נכסים';
