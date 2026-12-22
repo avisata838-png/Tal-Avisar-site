@@ -209,7 +209,8 @@ def index_page():
     cards = "".join(f"""<article class="card"><a href="{p['slug']}/"><img src="/img/{p['images'][0][0]}.jpg" alt="{esc(p['title'])}"></a>
 <div class="bd"><span class="st" style="margin:0{';background:var(--ink)' if p['status']=='נמכר' else ''}">{esc(p['status'])}</span><h3 style="margin-top:8px">{esc(p['title'])}</h3><div class="loc">{esc(p['place'])}</div>
 <div class="row" style="margin-top:14px"><a class="btn r" href="{p['slug']}/">לכל הפרטים</a></div></div></article>""" for p in props)
-    body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">נכסים נבחרים למכירה ולהשכרה, עם תמונות, מחיר וכל הפרטים.</p><div class="cards">{cards}</div>"""
+    body = f"""<h1 style="margin-top:26px">הנכסים שלי</h1><p class="about">נכסים נבחרים למכירה ולהשכרה, עם תמונות, מחיר וכל הפרטים.</p><div class="cards">{cards}</div>
+<div style="margin-top:32px;padding:24px;border:1px solid var(--gold);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h2 style="font-size:24px;margin:0">לא מצאתם כאן את הנכס שלכם?</h2><p class="about" style="margin:6px 0 0">ספרו לי מה אתם מחפשים, באיזה אזור ובאיזה תקציב, ואחזור אליכם עם נכסים שמתאימים לכם, גם כאלה שעוד לא פורסמו.</p></div><a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%97%D7%A4%D7%A9%20%D7%A0%D7%9B%D7%A1%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%9E%D7%94%20%D7%99%D7%A9%20%D7%90%D7%A6%D7%9C%D7%9A">ספרו לי מה אתם מחפשים</a></div>"""
     return page("הנכסים של אבישר נכסים | טל אבישר", "נכסים למכירה ולהשכרה בראשון לציון ובבאר יעקב, אבישר נכסים.",
                 f"{SITE}/img/{props[0]['images'][0][0]}.jpg", f"{SITE}/nechasim/", body)
 
