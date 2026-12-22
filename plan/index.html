@@ -163,7 +163,7 @@ if(q.get('a')){
   var tl=[
    ['השבועיים הראשונים',fmt(start)+' – '+fmt(add(start,13)),'עולים לאוויר: '+launch.join(', ')+'.'],
    ['לאורך כל התקופה','עד '+fmt(add(start,119)),(run.length?run.join(', ')+'. ':'')+'דוח מצב ממני כל שבוע עד שבועיים.'],
-   ['יום 120',fmt(add(start,119)),'סיום התוכנית. נשב יחד על התוצאות ונחליט על ההמשך.']
+   ['יום 120',fmt(add(start,119)),'סיום תוכנית השיווק.']
   ];
   document.getElementById('tl').innerHTML=tl.map(function(r){return '<div><b>'+r[0]+'<br><small style="font-family:Heebo;font-weight:400;color:#4A5568">'+r[1]+'</small></b><p>'+r[2]+'</p></div>'}).join('');
   document.title='תוכנית שיווק: '+q.get('a')+' | אבישר נכסים';
