@@ -117,7 +117,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 
 <style>
 .hero{background:var(--paper);padding-bottom:0;border-bottom:1px solid var(--line)}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:end}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:start}
 .hero .txt{padding-bottom:clamp(48px,7vw,104px)}
 .brand{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
 .brand svg{width:clamp(64px,8vw,96px);height:auto;flex:none}
@@ -133,6 +133,9 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .buybox h3{font-size:24px;margin:0}.buybox p{margin:6px 0 0;color:var(--mut)}
 .hero .slog{margin-top:10px;font:500 16px/1.4 Heebo,sans-serif;color:var(--goldt)}
 .fith{margin-top:20px;font-weight:500;color:var(--ink)}
+.acts{list-style:none;margin:10px 0 0;padding:0;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:16px;line-height:1.4;color:var(--ink)}
+.acts li{position:relative;padding-inline-start:18px}
+.acts li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
 .fit{margin:8px 0 0;max-width:520px;border-top:1px solid var(--gold)}
 .fit div{display:grid;grid-template-columns:76px 1fr;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
 .fit dt{font:400 24px/1.2 Bellefair,'Frank Ruhl Libre',serif;color:var(--goldt)}
@@ -160,6 +163,8 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
       <div><dt>לאזור</dt><dd>מוצגת למי שמחפש דירה בסביבה שלכם</dd></div>
       <div><dt>למחיר</dt><dd>פונה לקונים שזה התקציב שלהם</dd></div>
     </dl>
+    <div class="fith">ובנוסף, בתוכנית שיווק עד 120 יום, הכול על חשבוני:</div>
+    <ul class="acts"><li>צלם מקצועי וסרטון</li><li>שלט ״למכירה״ על הדירה</li><li>מודעות ביד2 ובמדלן</li><li>עמוד לנכס באתר ובגוגל</li><li>יותר מ־300 קבוצות פייסבוק</li><li>קבוצות הוואטסאפ של המתווכים</li><li>פליירים באזור הדירה</li><li>שלטי חוצות</li></ul>
     <div class="sub buy">מחפשים את הנכסים הכי אטרקטיביים בראשון לציון ובבאר יעקב? דברו איתי, אני מחזיק אצלי רק נכסים אטרקטיביים!</div>
     <div class="cta">
       <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי ללא עלות בוואטסאפ</a>
