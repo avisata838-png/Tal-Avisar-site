@@ -39,7 +39,11 @@ document.addEventListener('submit',function(e){
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"RealEstateAgent","name":"אבישר נכסים","alternateName":["AVISAR PROPERTIES","טל אבישר - מתווך נדל״ן"],"url":"https://talavisar.co.il/","image":"https://talavisar.co.il/tal.jpg","telephone":"+972-50-2299882","email":"talavisarealestate@gmail.com","areaServed":["ראשון לציון","באר יעקב"],"knowsLanguage":"he","slogan":"בונים עתיד: טל אבישר. הבית שלך לנדל״ן.","founder":{"@type":"Person","name":"טל אבישר"},"description":"אבישר נכסים, בהובלת טל אבישר: מכירה, קנייה והשכרה בראשון לציון ובבאר יעקב. רישיון תיווך 3185016."}
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://talavisar.co.il/#agent","name":"אבישר נכסים","url":"https://talavisar.co.il/","image":"https://talavisar.co.il/tal.jpg","telephone":"+972-50-2299882","address":{"@type":"PostalAddress","addressLocality":"ראשון לציון","addressCountry":"IL"},"areaServed":[{"@type":"City","name":"ראשון לציון"},{"@type":"City","name":"באר יעקב"}],"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"רישיון תיווך במקרקעין","identifier":"3185016"},"founder":{"@id":"https://talavisar.co.il/#tal"}},{"@type":"Person","@id":"https://talavisar.co.il/#tal","name":"טל אבישר","alternateName":"Tal Avisar","jobTitle":"מתווך נדל״ן","image":"https://talavisar.co.il/tal.jpg","worksFor":{"@id":"https://talavisar.co.il/#agent"}},{"@type":"FAQPage","@id":"https://talavisar.co.il/#faq","mainEntity":[{"@type":"Question","name":"כמה עולה לי השיווק של הדירה?","acceptedAnswer":{"@type":"Answer","text":"כלום. אני משלם על כל השיווק: צלם ווידאו, שלט, פליירים, פרסום ממומן ושלטי חוצות. אתם לא משלמים דבר עד שהדירה נמכרת במחיר שאתם מוכנים לסגור עליו, ועד אז גם אני לא מקבל עמלה."}},{"@type":"Question","name":"למה זה טוב לי שאתה משלם על השיווק?","acceptedAnswer":{"@type":"Answer","text":"כי ככה לשנינו יש אותו אינטרס. כל יום שהדירה אצלי עולה לי כסף, ולכן גם אני רוצה למכור אותה במחיר הכי גבוה ובזמן הכי קצר."}},{"@type":"Question","name":"איך אתה משווק את הדירה?","acceptedAnswer":{"@type":"Answer","text":"לכל דירה יש תוכנית שיווק עד 120 יום מיום החתימה. בחודש הראשון: יד2 ומדלן, פייסבוק, אינסטגרם וטיקטוק, עמוד לנכס באתר ובגוגל, צלם ווידאו, שלט על הדירה ופרסום בקבוצות הנדל״ן של האזור. מהיום ה-31: פרסום ממומן בפייסבוק ובגוגל, פרסום פעמיים בשבוע ביותר מ-300 קבוצות ופליירים ברדיוס 5 ק״מ. מהיום ה-61: תקציב ממומן גדול יותר, שלטי חוצות ופליירים בכל העיר."}},{"@type":"Question","name":"איך קובעים מחיר נכון לדירה?","acceptedAnswer":{"@type":"Answer","text":"בודקים יחד עסקאות שנסגרו באזור ובבניינים דומים, ואת הנכסים שמתחרים בכם עכשיו. מחיר נכון מושך קונים כבר בשבועות הראשונים, ומחיר גבוה מדי משאיר את הנכס על המדף."}},{"@type":"Question","name":"הערכת השווי עולה כסף?","acceptedAnswer":{"@type":"Answer","text":"לא. הערכת שווי לנכס היא ללא עלות וללא התחייבות."}},{"@type":"Question","name":"עם מי אני מדבר לאורך הדרך?","acceptedAnswer":{"@type":"Answer","text":"איתי ישירות, טל אבישר. לא מוקד ולא נציג. שואלים, מקבלים תשובה."}}]}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* Brand: אבישר נכסים, בהובלת טל אבישר (brand guide, Dec 2026).
@@ -141,7 +145,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <a class="seeprops" href="#listings">לנכסים שלי למכירה עכשיו</a>
     <div class="fact"><span>טל אבישר, מתווך נדל״ן</span><span>טלפון: <b dir="ltr">050-2299882</b></span><span>רישיון תיווך: <b>3185016</b></span></div>
   </div>
-  <div class="pic"><div class="arch"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים"></div></div>
+  <div class="pic"><div class="arch"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים" fetchpriority="high" decoding="async"></div></div>
 </div></section>
 <style>
 .vd{background:var(--esp);color:var(--paper)}
@@ -463,6 +467,28 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <p class="sig">הנכס שלך, עם הלב שלי.</p>
     <p>טל אבישר · רישיון תיווך מס׳ 3185016</p>
   </div>
+</div></section>
+
+<style>
+.fq .in{max-width:860px}
+.fq details{border-bottom:1px solid var(--line);padding:4px 0}
+.fq details:first-of-type{border-top:1px solid var(--line);margin-top:28px}
+.fq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:500;font-size:18px;color:var(--ink)}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1;flex:none}
+.fq details[open] summary::after{content:"−"}
+.fq details p{margin:0 0 18px;color:var(--mut);max-width:70ch}
+.fq summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+<section class="band fq" id="faq"><div class="in">
+  <span class="kick">שאלות נפוצות של מוכרים</span>
+  <h2>מה חשוב לדעת לפני שמוכרים איתי</h2>
+  <details open><summary>כמה עולה לי השיווק של הדירה?</summary><p>כלום. אני משלם על כל השיווק: צלם ווידאו, שלט, פליירים, פרסום ממומן ושלטי חוצות. אתם לא משלמים דבר עד שהדירה נמכרת במחיר שאתם מוכנים לסגור עליו, ועד אז גם אני לא מקבל עמלה.</p></details>
+  <details><summary>למה זה טוב לי שאתה משלם על השיווק?</summary><p>כי ככה לשנינו יש אותו אינטרס. כל יום שהדירה אצלי עולה לי כסף, ולכן גם אני רוצה למכור אותה במחיר הכי גבוה ובזמן הכי קצר.</p></details>
+  <details><summary>איך אתה משווק את הדירה?</summary><p>לכל דירה יש תוכנית שיווק עד 120 יום מיום החתימה. בחודש הראשון: יד2 ומדלן, פייסבוק, אינסטגרם וטיקטוק, עמוד לנכס באתר ובגוגל, צלם ווידאו, שלט על הדירה ופרסום בקבוצות הנדל״ן של האזור. מהיום ה-31: פרסום ממומן בפייסבוק ובגוגל, פרסום פעמיים בשבוע ביותר מ-300 קבוצות ופליירים ברדיוס 5 ק״מ. מהיום ה-61: תקציב ממומן גדול יותר, שלטי חוצות ופליירים בכל העיר.</p></details>
+  <details><summary>איך קובעים מחיר נכון לדירה?</summary><p>בודקים יחד עסקאות שנסגרו באזור ובבניינים דומים, ואת הנכסים שמתחרים בכם עכשיו. מחיר נכון מושך קונים כבר בשבועות הראשונים, ומחיר גבוה מדי משאיר את הנכס על המדף.</p></details>
+  <details><summary>הערכת השווי עולה כסף?</summary><p>לא. הערכת שווי לנכס היא ללא עלות וללא התחייבות.</p></details>
+  <details><summary>עם מי אני מדבר לאורך הדרך?</summary><p>איתי ישירות, טל אבישר. לא מוקד ולא נציג. שואלים, מקבלים תשובה.</p></details>
 </div></section>
 
 <style>
