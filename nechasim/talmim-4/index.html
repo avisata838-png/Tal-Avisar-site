@@ -9,17 +9,26 @@ gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
 // Meta pixel: page views and leads for Facebook and Instagram ads.
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2255076168779518');fbq('track','PageView');
-// Count every WhatsApp and phone click as a lead, with the page it came from.
+// Count every WhatsApp and phone click as a lead, and say whether it came from a seller or a buyer.
+function leadType(t){t=t||'';
+  if(/הערכת שווי|למכור|להשכיר/.test(t))return 'seller';
+  if(/מחפש נכס|לפרטים על דירת|לקנות|לשכור/.test(t))return 'buyer';
+  return 'general';}
+function sendLead(method,type){
+  gtag('event','generate_lead',{method:method,lead_type:type,page_path:location.pathname});
+  gtag('event','lead_'+type,{method:method,page_path:location.pathname});
+  fbq('trackCustom',type==='seller'?'SellerLead':type==='buyer'?'BuyerLead':'GeneralLead',{method:method});}
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
   if(!kind)return;
-  gtag('event','generate_lead',{method:kind,page_path:location.pathname});
+  var txt='';try{txt=decodeURIComponent((h.split('text=')[1]||'').split('&')[0]);}catch(x){}
+  sendLead(kind,a.getAttribute('data-lead')||leadType(txt));
   fbq('track','Contact',{method:kind});
 },true);
-// The contact form on the home page also opens WhatsApp: count its submit too.
+// The contact form also opens WhatsApp: count its submit too. Without a "what interests you" field (the valuation page) it is a seller.
 document.addEventListener('submit',function(e){
-  if(e.target&&e.target.id==='f'){gtag('event','generate_lead',{method:'form',page_path:location.pathname});fbq('track','Lead');}
+  if(e.target&&e.target.id==='f'){var k=e.target.querySelector('#k');sendLead('form',k?leadType(k.value):'seller');fbq('track','Lead');}
 },true);
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
