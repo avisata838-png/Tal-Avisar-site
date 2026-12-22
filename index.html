@@ -518,6 +518,8 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
     <label>טלפון<input id="p" type="tel" required autocomplete="tel" dir="ltr"></label>
     <label>מה מעניין אתכם?<select id="k"><option value="בהערכת שווי לנכס">הערכת שווי לנכס</option><option>למכור דירה</option><option>לקנות דירה</option><option>להשכיר דירה</option><option>לשכור דירה</option></select></label>
     <label>עיר<select id="c"><option>ראשון לציון</option><option>באר יעקב</option><option>אחר</option></select></label>
+    <label>מתי זה רלוונטי?<select id="w"><option>בחודשים הקרובים</option><option>עכשיו, בהקדם</option><option>בעוד חצי שנה ויותר</option><option>רק בודק/ת כמה שווה</option></select></label>
+    <input id="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>כתובת הנכס ומספר חדרים (לא חובה)<input id="a" autocomplete="street-address" placeholder="לדוגמה: רחוב הרצל 10, 4 חדרים"></label>
     <label>הערות<textarea id="m" rows="3" placeholder="קומה, מרפסת, חניה, מתי תרצו למכור"></textarea></label>
     <button class="btn r" type="submit" id="sb">קבלו הערכת שווי בוואטסאפ</button>
@@ -571,12 +573,15 @@ const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
 document.querySelectorAll('.strip figure img,.letter img,.gal img,.proof img,.m360 img').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.hidden=false}));
 lb.addEventListener('click',()=>{lb.hidden=true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+const LEADS_URL='https://docs.google.com/forms/d/e/1FAIpQLScRyXW500G_6GjJDhBwVTP3kiYHvWU3eXidZYCEzr905GJTrA/formResponse';
 const f=document.getElementById('f'),ks=document.getElementById('k'),sb=document.getElementById('sb');
 ks.addEventListener('change',()=>{sb.textContent=ks.selectedIndex===0?'קבלו הערכת שווי בוואטסאפ':'שליחה בוואטסאפ'});
 f.addEventListener('submit',e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const txt=`היי טל, אני ${v('n')} (${v('p')}). מעוניין/ת ${v('k')} ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('m')?' '+v('m'):''}`;
+ const txt=`היי טל, אני ${v('n')} (${v('p')}). מעוניין/ת ${v('k')} ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('w')?' מתי: '+v('w')+'.':''}${v('m')?' '+v('m'):''}`;
  document.getElementById('msg').textContent='פותח וואטסאפ… אם לא נפתח, התקשרו: 050-2299882';
+ // Save the lead in Tal's Google Sheet too, so it is kept even if WhatsApp is never sent
+ if(!v('hp'))try{navigator.sendBeacon(LEADS_URL,new URLSearchParams({'entry.1071591761':v('n'),'entry.242102257':v('p'),'entry.1426262611':['מעניין: '+v('k'),'עיר: '+v('c'),'נכס: '+v('a'),'מתי: '+v('w'),'הערות: '+v('m'),'עמוד: '+location.pathname].join(' | ')}))}catch(_){}
  location.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);
 });
 }

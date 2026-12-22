@@ -191,6 +191,8 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
     <label>שם מלא<input id="n" required autocomplete="name"></label>
     <label>טלפון<input id="p" type="tel" required autocomplete="tel" dir="ltr"></label>
     <label>עיר<select id="c"><option>ראשון לציון</option><option>באר יעקב</option><option>אחר</option></select></label>
+    <label>מתי זה רלוונטי?<select id="w"><option>בחודשים הקרובים</option><option>עכשיו, בהקדם</option><option>בעוד חצי שנה ויותר</option><option>רק בודק/ת כמה שווה</option></select></label>
+    <input id="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label>כתובת הנכס ומספר חדרים<input id="a" autocomplete="street-address" placeholder="לדוגמה: רחוב הרצל 10, 4 חדרים"></label>
     <label>הערות (לא חובה)<textarea id="m" rows="3" placeholder="קומה, מרפסת, חניה, מתי תרצו למכור"></textarea></label>
     <button class="btn r" type="submit">קבלו הערכת שווי בוואטסאפ</button>
@@ -228,10 +230,13 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 <a class="fab" href="https://wa.me/972502299882" aria-label="וואטסאפ לטל"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
 <script>
+const LEADS_URL='https://docs.google.com/forms/d/e/1FAIpQLScRyXW500G_6GjJDhBwVTP3kiYHvWU3eXidZYCEzr905GJTrA/formResponse';
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const txt=`היי טל, אני ${v('n')} (${v('p')}). אשמח להערכת שווי לנכס ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('m')?' '+v('m'):''}`;
+ const txt=`היי טל, אני ${v('n')} (${v('p')}). אשמח להערכת שווי לנכס ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('w')?' מתי: '+v('w')+'.':''}${v('m')?' '+v('m'):''}`;
  document.getElementById('msg').textContent='פותח וואטסאפ… אם לא נפתח, התקשרו: 050-2299882';
+ // Save the lead in Tal's Google Sheet too, so it is kept even if WhatsApp is never sent
+ if(!v('hp'))try{navigator.sendBeacon(LEADS_URL,new URLSearchParams({'entry.1071591761':v('n'),'entry.242102257':v('p'),'entry.1426262611':['מעניין: '+'הערכת שווי','עיר: '+v('c'),'נכס: '+v('a'),'מתי: '+v('w'),'הערות: '+v('m'),'עמוד: '+location.pathname].join(' | ')}))}catch(_){}
  location.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);
 });
 </script>
