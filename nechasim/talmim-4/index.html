@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
 <script>
+// Tal's own visits and our checks are not counted. Open the site once with ?me=1 on each of Tal's devices (?me=0 undoes it).
+(function(){var q=location.search,me=false;try{if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('avisar_me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('avisar_me');me=localStorage.getItem('avisar_me')==='1';}catch(e){}
+window.avisarInternal=me||navigator.webdriver===true||/[?&](v|gtm_latency)=/.test(q);if(window.avisarInternal)window['ga-disable-G-2RRXL0EFGK']=true;})();
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
 // Meta pixel: page views and leads for Facebook and Instagram ads.
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','2255076168779518');fbq('track','PageView');
+if(!window.avisarInternal){fbq('init','2255076168779518');fbq('track','PageView');}
 // Count every WhatsApp and phone click as a lead, and say whether it came from a seller or a buyer.
 function leadType(t){t=t||'';
   if(/הערכת שווי|למכור|להשכיר/.test(t))return 'seller';
