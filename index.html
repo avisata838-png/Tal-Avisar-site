@@ -174,6 +174,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .hvb button{min-height:48px;border:0;cursor:pointer;font:700 17px Heebo,sans-serif}
 .hvb .snd{flex:1;background:#E9CF93;color:var(--ink)}
 .hvb .pse{padding:0 20px;background:var(--ink);color:#fff}
+.hvb .fsb{padding:0 16px;background:var(--ink);color:#E9CF93;display:flex;align-items:center;justify-content:center}
 .hvb button:focus-visible{outline:3px solid #fff;outline-offset:-5px}
 .hv .btn{width:100%;padding:0 10px;text-align:center;justify-content:center;margin-top:16px;min-height:56px;font-size:18px}
 .side .pic{margin-top:20px}
@@ -203,7 +204,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   </div>
   <div class="side">
   <div class="hv">
-    <div class="hvb"><div class="hvc"><button type="button" class="snd" id="hvs">הפעילו עם קול</button><button type="button" class="pse" id="hvp" aria-label="עצירת הסרטון">עצירה</button></div><video id="hv" muted loop playsinline preload="metadata" poster="img/360.jpg" src="vid/360-v11.mp4" aria-label="סרטון של דקה: חשיפה 360°, כל פעולות השיווק של טל אבישר"></video>
+    <div class="hvb"><div class="hvc"><button type="button" class="snd" id="hvs">הפעילו עם קול</button><button type="button" class="pse" id="hvp" aria-label="עצירת הסרטון">עצירה</button><button type="button" class="fsb" id="hvf" aria-label="מסך מלא" title="מסך מלא"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><video id="hv" muted loop playsinline preload="metadata" poster="img/360.jpg" src="vid/360-v11.mp4" aria-label="סרטון של דקה: חשיפה 360°, כל פעולות השיווק של טל אבישר"></video>
     </div>
     <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי ללא עלות וללא התחייבות</a>
   </div>
@@ -595,6 +596,13 @@ function lab(){p.textContent=v.paused?'ניגון':'עצירה';p.setAttribute('
 var held=false;
 s.onclick=function(){if(v.muted){v.muted=false;v.loop=false;v.currentTime=0;held=false;v.play()}else{v.muted=true}lab()};
 p.onclick=function(){if(v.paused){held=false;v.play()}else{held=true;v.pause()}};
+// Full screen: the video plays from the start with sound and with the usual video controls.
+var f=document.getElementById('hvf');
+function full(){return document.fullscreenElement||document.webkitFullscreenElement}
+if(f)f.onclick=function(){if(v.muted){v.muted=false;v.loop=false;v.currentTime=0}held=false;v.controls=true;var q=v.play();if(q)q.catch(function(){});
+ if(v.requestFullscreen&&!/iPhone|iPod/.test(navigator.userAgent)){var r=v.requestFullscreen();if(r)r.catch(function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()})}else if(v.webkitRequestFullscreen)v.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+function out(){if(!full())v.controls=false}
+document.addEventListener('fullscreenchange',out);document.addEventListener('webkitfullscreenchange',out);v.addEventListener('webkitendfullscreen',function(){v.controls=false});
 ['play','pause','volumechange'].forEach(function(e){v.addEventListener(e,lab)});
 var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
 if('IntersectionObserver' in window)new IntersectionObserver(function(x){if(x[0].isIntersecting){if(!held&&!still&&!save&&v.paused&&!v.ended){var q=v.play();if(q)q.catch(function(){})}}else if(!v.paused)v.pause()},{threshold:.25}).observe(v);
