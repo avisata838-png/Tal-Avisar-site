@@ -15,6 +15,7 @@
     'why.mp4':'למה לבחור בי כמתווך',
     'why-v2.mp4':'למה לקחת מתווך (גרסה חדשה)',
     'clients.mp4':'לקוחות ממליצים',
+    'clients-v2.mp4':'לקוחות ממליצים (גרסה חדשה)',
     'v4.mp4':'סרטון בגלריית שלטי החוצות'
   };
   function fileOf(v){var s=v.currentSrc||v.getAttribute('src')||'';var q=v.querySelector('source');if(!s&&q)s=q.getAttribute('src')||'';return s.split('?')[0].split('/').pop();}
