@@ -64,6 +64,9 @@ h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-t
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;scrollbar-width:thin}
 .gal img{flex:0 0 min(100%,640px);height:clamp(260px,52vw,460px);object-fit:cover;scroll-snap-align:start;background:var(--sand);display:block}
 .hint{font-size:14px;color:var(--mut);margin-top:6px}
+.film{margin-top:30px}.film h2{font-size:28px;margin-bottom:12px}
+.film video{display:block;width:min(100%,380px);aspect-ratio:9/16;background:var(--ink);border:1px solid var(--gold)}
+@media(max-width:600px){.film video{width:100%;max-height:82vh;margin:0 auto}}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .specs li{background:var(--paper);border:1px solid var(--line);padding:6px 14px}
 .price{font:700 24px 'Frank Ruhl Libre',serif;margin-top:20px}.about{max-width:62ch;color:var(--mut)}
@@ -93,6 +96,7 @@ h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-t
 <div class="loc">רחוב הגיטרה, שכונת תלמים, באר יעקב</div>
 <div class="gal"><img src="/img/a4-1.jpg" alt="דירת 4 חדרים חדשה: סלון"><img src="/img/a4-2.jpg" alt="דירת 4 חדרים חדשה: יציאה למרפסת השמש"><img src="/img/a4-3.jpg" alt="דירת 4 חדרים חדשה: מטבח"><img src="/img/a4-4.jpg" alt="דירת 4 חדרים חדשה: פינת כניסה מעוצבת"></div>
 <div class="hint">החליקו לתמונות נוספות (4 תמונות)</div>
+<section class="film"><h2>סיור בדירה בסרטון</h2><video controls playsinline preload="none" poster="/img/talmim-4-video.jpg" src="/vid/talmim-4.mp4" data-name="סרטון נכס: דירת 4 חדרים חדשה, תלמים, באר יעקב" aria-label="סרטון: דירת 4 חדרים חדשה, תלמים, באר יעקב"></video></section>
 <ul class="specs"><li>108 מ״ר בנוי</li><li>מרפסת שמש 12 מ״ר</li><li>3 כיווני אוויר</li><li>2 חניות נפרדות</li><li>מול הפארק</li><li>בניין בן שנה</li></ul>
 <div class="price">מחיר: 2,650,000 ₪</div>
 <p class="about">דירה מרווחת עם 3 כיווני אוויר ומרפסת שמש, בבניין בן שנה מול הפארק. שתי חניות נפרדות ומקום לכל המשפחה.</p>
@@ -147,6 +151,6 @@ document.getElementById('wp').onclick=async()=>{
     }else{say('הדפדפן הזה לא שולח תמונות. שולח קישור עם תצוגה מקדימה במקום.');location.href='https://wa.me/?text='+encodeURIComponent(T)}
   }catch(e){if(e.name!=='AbortError')say('משהו לא עבד. נסו "שלח קישור בוואטסאפ".');else say('')}
 };
-</script>
+</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "דירת 4 חדרים חדשה למכירה, תלמים, באר יעקב", "description": "סיור בסרטון: דירת 4 חדרים חדשה למכירה ברחוב הגיטרה, שכונת תלמים, באר יעקב. 108 מ״ר בנוי, מרפסת שמש 12 מ״ר, 3 כיווני אוויר, 2 חניות נפרדות.", "thumbnailUrl": "https://talavisar.co.il/img/talmim-4-video.jpg", "contentUrl": "https://talavisar.co.il/vid/talmim-4.mp4", "uploadDate": "2026-12-27T09:00:00+02:00", "duration": "PT30S"}</script>
 </body>
 </html>

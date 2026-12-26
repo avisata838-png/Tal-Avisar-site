@@ -22,6 +22,9 @@ h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-t
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;scrollbar-width:thin}
 .gal img{flex:0 0 min(100%,640px);height:clamp(260px,52vw,460px);object-fit:cover;scroll-snap-align:start;background:var(--sand);display:block}
 .hint{font-size:14px;color:var(--mut);margin-top:6px}
+.film{margin-top:30px}.film h2{font-size:28px;margin-bottom:12px}
+.film video{display:block;width:min(100%,380px);aspect-ratio:9/16;background:var(--ink);border:1px solid var(--gold)}
+@media(max-width:600px){.film video{width:100%;max-height:82vh;margin:0 auto}}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .specs li{background:var(--paper);border:1px solid var(--line);padding:6px 14px}
 .price{font:700 24px 'Frank Ruhl Libre',serif;margin-top:20px}.about{max-width:62ch;color:var(--mut)}
@@ -45,6 +48,7 @@ h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-t
 <div class="loc">תלמים, באר יעקב</div>
 <div class="gal"><img src="/img/a3-1.jpg" alt="סלון עם יציאה למרפסת"><img src="/img/a3-2.jpg" alt="מרפסת השמש והנוף"><img src="/img/a3-3.jpg" alt="לובי הבניין"></div>
 <div class="hint">החליקו לתמונות נוספות (3 תמונות)</div>
+<section class="film"><h2>סיור בדירה בסרטון</h2><video controls playsinline preload="none" poster="/img/talmim-3-video.jpg" src="/vid/talmim-3-m.mp4" data-name="סרטון נכס: דירת 3 חדרים חדשה, תלמים, באר יעקב" aria-label="סרטון: דירת 3 חדרים חדשה, תלמים, באר יעקב"></video></section>
 <ul class="specs"><li>79 מ״ר בנוי</li><li>מרפסת שמש 12 מ״ר</li><li>קומה 6 מתוך 12</li><li>חניה אחת</li><li>מול הפארק</li><li>בניין בן שנה</li></ul>
 <div class="price">מחיר: 2,290,000 ₪</div>
 <section class="share">

@@ -29,7 +29,10 @@
         "a3-3",
         "לובי הבניין"
       ]
-    ]
+    ],
+    "video": "talmim-3",
+    "video_date": "2026-12-27",
+    "video_seconds": 29
   },
   {
     "slug": "talmim-4",
@@ -65,6 +68,9 @@
         "a4-4",
         "פינת כניסה מעוצבת"
       ]
-    ]
+    ],
+    "video": "talmim-4",
+    "video_date": "2026-12-27",
+    "video_seconds": 30
   }
 ]

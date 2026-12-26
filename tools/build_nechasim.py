@@ -6,6 +6,10 @@ the photos and text to a client in WhatsApp.
 
 New property: add its photos to img/, add an entry to nechasim/nechasim.json,
 then run: python3 tools/build_nechasim.py
+
+Video (optional): add "video", "video_date" (YYYY-MM-DD) and "video_seconds" to the entry.
+Files for "video": "x" are vid/x.mp4 (Tal's details at the end, for the public page),
+vid/x-m.mp4 (no details of Tal, for the agents' page) and img/x-video.jpg (cover picture).
 """
 import datetime, html, json, re, urllib.parse
 from pathlib import Path
@@ -48,6 +52,30 @@ def wa_text(p):
     return "\n".join(lines)
 
 
+def video_block(p, agents=False):
+    """The property's film. The agents' page gets the copy without Tal's details."""
+    if not p.get("video"):
+        return ""
+    v = p["video"]
+    name = f"{p['title']}, {p['area']}"
+    src = f"/vid/{v}-m.mp4" if agents else f"/vid/{v}.mp4"
+    return (f'<section class="film"><h2>סיור בדירה בסרטון</h2>'
+            f'<video controls playsinline preload="none" poster="/img/{v}-video.jpg" src="{src}" '
+            f'data-name="{esc("סרטון נכס: " + name)}" aria-label="{esc("סרטון: " + name)}"></video></section>')
+
+
+def video_schema(p):
+    if not p.get("video"):
+        return ""
+    v = p["video"]
+    d = {"@context": "https://schema.org", "@type": "VideoObject",
+         "name": f"{p['title']} {p['status']}, {p['area']}",
+         "description": f"סיור בסרטון: {p['title']} {p['status']} ב{p['place']}. " + ", ".join(p["specs"][:4]) + ".",
+         "thumbnailUrl": f"{SITE}/img/{v}-video.jpg", "contentUrl": f"{SITE}/vid/{v}.mp4",
+         "uploadDate": p["video_date"] + "T09:00:00+02:00", "duration": f"PT{p['video_seconds']}S"}
+    return f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>'
+
+
 CSS = """
 :root{--bg:#F7F7F4;--paper:#FFFFFF;--ink:#1B3358;--mut:#4A5568;--gold:#B08A3E;--goldt:#80621F;--terra:#8A6A2A;--sand:#EEF0F4;--line:#E3E6EC}
 *{box-sizing:border-box;min-width:0}
@@ -63,6 +91,9 @@ h1{font-size:clamp(32px,5vw,48px);margin-top:10px}.loc{color:var(--mut);margin-t
 .gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;scrollbar-width:thin}
 .gal img{flex:0 0 min(100%,640px);height:clamp(260px,52vw,460px);object-fit:cover;scroll-snap-align:start;background:var(--sand);display:block}
 .hint{font-size:14px;color:var(--mut);margin-top:6px}
+.film{margin-top:30px}.film h2{font-size:28px;margin-bottom:12px}
+.film video{display:block;width:min(100%,380px);aspect-ratio:9/16;background:var(--ink);border:1px solid var(--gold)}
+@media(max-width:600px){.film video{width:100%;max-height:82vh;margin:0 auto}}
 .specs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
 .specs li{background:var(--paper);border:1px solid var(--line);padding:6px 14px}
 .price{font:700 24px 'Frank Ruhl Libre',serif;margin-top:20px}.about{max-width:62ch;color:var(--mut)}
@@ -147,6 +178,7 @@ def prop_page(p):
 <div class="loc">{esc(p['place'])}</div>
 <div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(p["title"])}: {esc(a)}">' for f, a in p['images'])}</div>
 <div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
+{video_block(p)}
 <ul class="specs">{''.join(f'<li>{esc(s)}</li>' for s in p['specs'])}</ul>
 <div class="price">{esc(price_line(p))}</div>
 <p class="about">{esc(p['about'])}</p>
@@ -162,7 +194,7 @@ def prop_page(p):
 <pre id="t">{esc(wa_text(p))}</pre>
 </section>"""
     desc = f"{p['title']} {p['status']} ב{p['area']}. " + ", ".join(p["specs"][:4]) + "."
-    js = f"<script>const IMGS={json.dumps(imgs)};{SHARE_JS}</script>"
+    js = f"<script>const IMGS={json.dumps(imgs)};{SHARE_JS}</script>" + video_schema(p)
     return page(f"{p['title']} {p['status']}, {p['area']} | אבישר נכסים", desc, imgs[0], url_of(p), body, js)
 
 
@@ -186,6 +218,7 @@ def broker_page(p):
 <div class="loc">{esc(p['area'])}</div>
 <div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(a)}">' for f, a in p['images'])}</div>
 <div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
+{video_block(p, agents=True)}
 <ul class="specs">{''.join(f'<li>{esc(x)}</li>' for x in p['specs'])}</ul>
 <div class="price">{esc(price_line(p))}</div>
 <section class="share">
