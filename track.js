@@ -11,10 +11,12 @@
 
   // ---------- Videos ----------
   var NAMES={
+    '360-v17.mp4':'סרטון ראשי 360 (מתנגן לבד בלי קול)',
     '360-v11.mp4':'סרטון ראשי 360 (מתנגן לבד בלי קול)',
     'why.mp4':'למה לבחור בי כמתווך',
     'why-v2.mp4':'למה לקחת מתווך (גרסה חדשה)',
     'clients.mp4':'לקוחות ממליצים',
+    'clients-v3.mp4':'לקוחות ממליצים (גרסה חדשה)',
     'clients-v2.mp4':'לקוחות ממליצים (גרסה חדשה)',
     'v4.mp4':'סרטון בגלריית שלטי החוצות'
   };
@@ -44,7 +46,7 @@
     // A silent video that the visitor turns the sound on for counts as a new, real viewing.
     v.addEventListener('volumechange',function(){
       if(v.muted||v.__sound)return;v.__sound=true;
-      if(fileOf(v)==='360-v11.mp4')v.__label='סרטון ראשי 360 (צפייה עם קול)';else v.__label=titleOf(v)+' (עם קול)';
+      if(/^360-/.test(fileOf(v)))v.__label='סרטון ראשי 360 (צפייה עם קול)';else v.__label=titleOf(v)+' (עם קול)';
       started=true;done={};completed=false;var p=base();p.video_percent=0;send('video_start',p);
     });
     v.addEventListener('ended',function(){if(!completed){completed=true;var p=base();p.video_percent=100;send('video_complete',p);}});
