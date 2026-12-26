@@ -143,6 +143,26 @@ details p{margin:10px 0 0;color:var(--mut)}
   <div class="ph"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן בבאר יעקב, אבישר נכסים"></div>
 </div></section>
 
+<style>
+.cv{background:var(--ink);color:var(--paper)}
+.cv p{color:#E3E6EC;margin:10px 0 0;max-width:60ch}
+.cvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px);margin-top:32px;max-width:1020px}
+.cvg figure{margin:0}
+.cvg video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#0A1529;border:1px solid var(--gold);border-radius:14px}
+.cvg figcaption{margin-top:12px;font:400 24px/1.25 Bellefair,'Frank Ruhl Libre',serif}
+.cvg figcaption span{display:block;margin-top:4px;font:400 15px/1.5 Heebo,sans-serif;color:#E3E6EC}
+@media(max-width:760px){.cvg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px}.cvg figure{flex:0 0 min(76%,320px);scroll-snap-align:start}}
+</style>
+<section class="band cv" id="videos"><div class="in">
+  <h2>מוכרים דירה בבאר יעקב? תראו איך אני עובד</h2>
+  <p>כל פעולות השיווק על חשבוני, למה כדאי מתווך, ומה הלקוחות שלי מספרים.</p>
+  <div class="cvg">
+    <figure><video controls playsinline preload="none" poster="img/360.jpg" src="vid/360-v17.mp4" data-name="חשיפה 360 (עמוד באר יעקב)" aria-label="חשיפה 360°"></video><figcaption>חשיפה 360°<span>כל מה שאני עושה כדי למכור את הדירה שלכם</span></figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/why-v2.jpg" src="vid/why-v2.mp4" aria-label="למה לבחור בי כמתווך"></video><figcaption>למה לבחור בי כמתווך<span>הסיבות, ממני אליכם</span></figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/clients-v2.jpg" src="vid/clients-v3.mp4" aria-label="לקוחות ממליצים"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
+  </div>
+</div></section>
+
 <section class="band"><div class="in">
   <h2>נכסים בבאר יעקב עכשיו</h2>
   <p style="color:var(--mut);margin:10px 0 0">שתי דירות חדשות בבניין בן שנה מול הפארק, שכונת תלמים.</p>
