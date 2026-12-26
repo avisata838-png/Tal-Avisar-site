@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2RRXL0EFGK"></script>
+<script>
+// Tal's own visits and our checks are not counted. Open the site once with ?me=1 on each of Tal's devices (?me=0 undoes it).
+(function(){var q=location.search,me=false;try{if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('avisar_me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('avisar_me');me=localStorage.getItem('avisar_me')==='1';}catch(e){}
+window.avisarInternal=me||navigator.webdriver===true||/[?&](v|gtm_latency)=/.test(q);if(window.avisarInternal)window['ga-disable-G-2RRXL0EFGK']=true;})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
+// Meta pixel: page views and leads for Facebook and Instagram ads.
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(!window.avisarInternal){fbq('init','2255076168779518');fbq('track','PageView');}
+// Count every WhatsApp and phone click as a lead, and say whether it came from a seller or a buyer.
+function leadType(t){t=t||'';
+  if(/הערכת שווי|למכור|להשכיר/.test(t))return 'seller';
+  if(/מחפש נכס|לפרטים על דירת|לקנות|לשכור/.test(t))return 'buyer';
+  return 'general';}
+function sendLead(method,type){
+  gtag('event','generate_lead',{method:method,lead_type:type,page_path:location.pathname});
+  gtag('event','lead_'+type,{method:method,page_path:location.pathname});
+  fbq('trackCustom',type==='seller'?'SellerLead':type==='buyer'?'BuyerLead':'GeneralLead',{method:method});}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+  var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
+  if(!kind)return;
+  var txt='';try{txt=decodeURIComponent((h.split('text=')[1]||'').split('&')[0]);}catch(x){}
+  sendLead(kind,a.getAttribute('data-lead')||leadType(txt));
+  fbq('track','Contact',{method:kind});
+},true);
+// The contact form also opens WhatsApp: count its submit too. Without a "what interests you" field (the valuation page) it is a seller.
+document.addEventListener('submit',function(e){
+  if(e.target&&e.target.id==='f'){var k=e.target.querySelector('#k');sendLead('form',k?leadType(k.value):'seller');fbq('track','Lead');}
+},true);
+</script>
+<script src="/track.js" defer></script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>כמה עולה למכור דירה בראשון לציון? מיסים ועלויות 2026 | אבישר נכסים</title>
+<meta name="description" content="דירה ישנה, דירה בירושה או בניין בפינוי בינוי? המיסים והעלויות במכירת דירה בראשון לציון, עם דוגמה במספרים ומה לבדוק לפני שחותמים.">
+<link rel="canonical" href="https://talavisar.co.il/kama-ole-limkor-dira-rishon-lezion.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="אבישר נכסים">
+<meta property="og:url" content="https://talavisar.co.il/kama-ole-limkor-dira-rishon-lezion.html">
+<meta property="og:title" content="כמה עולה למכור דירה בראשון לציון?">
+<meta property="og:description" content="דירה ישנה, דירה בירושה או בניין בפינוי בינוי? המיסים והעלויות במכירת דירה בראשון לציון, עם דוגמה במספרים ומה לבדוק לפני שחותמים.">
+<meta property="og:image" content="https://talavisar.co.il/tal.jpg">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "כמה עולה למכור דירה בראשון לציון?", "description": "דירה ישנה, דירה בירושה או בניין בפינוי בינוי? המיסים והעלויות במכירת דירה בראשון לציון, עם דוגמה במספרים ומה לבדוק לפני שחותמים.", "inLanguage": "he", "datePublished": "2026-12-27", "dateModified": "2026-12-27", "mainEntityOfPage": "https://talavisar.co.il/kama-ole-limkor-dira-rishon-lezion.html", "image": "https://talavisar.co.il/tal.jpg", "author": {"@type": "Person", "name": "טל אבישר", "jobTitle": "מתווך נדל״ן", "url": "https://talavisar.co.il/"}, "publisher": {"@id": "https://talavisar.co.il/#agent"}}, {"@type": "RealEstateAgent", "@id": "https://talavisar.co.il/#agent", "name": "אבישר נכסים", "url": "https://talavisar.co.il/", "image": "https://talavisar.co.il/tal.jpg", "telephone": "+972-50-2299882", "areaServed": [{"@type": "City", "name": "ראשון לציון"}, {"@type": "City", "name": "באר יעקב"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "אבישר נכסים", "item": "https://talavisar.co.il/"}, {"@type": "ListItem", "position": 2, "name": "ראשון לציון", "item": "https://talavisar.co.il/rishon-lezion.html"}, {"@type": "ListItem", "position": 3, "name": "כמה עולה למכור דירה", "item": "https://talavisar.co.il/kama-ole-limkor-dira-rishon-lezion.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "הבניין שלי בפינוי בינוי. מי משלם את היטל ההשבחה אם אני מוכר עכשיו?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בשלב. אם התוכנית כבר אושרה ועוד אין היתר בנייה, החיוב יכול ליפול עליכם ולא על היזם. לפני אישור התוכנית אין עדיין היטל בגללה, ואחרי ההיתר בדרך כלל היזם כבר שילם. בררו מול העירייה ועורך דין לפני שחותמים."}}, {"@type": "Question", "name": "יש לי שתי דירות, ואני מוכר אחת שקניתי לפני שנים. אשלם מס על כל הרווח?", "acceptedAnswer": {"@type": "Answer", "text": "לא בהכרח. בדירת מגורים שנקנתה לפני 2014, החלק של הרווח שמיוחס לתקופה שעד תחילת 2014 פטור ממס בדרך כלל, גם אם יש לכם עוד דירות. על שאר הרווח הריאלי המס הוא עד 25%."}}, {"@type": "Question", "name": "ירשתי דירה מההורים ויש לי דירה משלי. אפשר למכור בלי מס שבח?", "acceptedAnswer": {"@type": "Answer", "text": "אפשר, אם עומדים בתנאים. הבדיקה היא על ההורה ולא עליכם: שהייתה לו רק דירה אחת, ושהוא היה זכאי לפטור אם היה מוכר אותה בחייו. הפטור מיועד לבן או בת זוג, לילדים ולנכדים, עד תקרת שווי של 5,008,000 ₪."}}, {"@type": "Question", "name": "אני גר בחו״ל. איך מוכרים דירה בראשון לציון מרחוק?", "acceptedAnswer": {"@type": "Answer", "text": "חותמים על ייפוי כוח בקונסוליה של ישראל או אצל נוטריון מקומי עם אפוסטיל, ועורך דין בישראל מטפל בחוזה ובמיסים. כדי לקבל פטור ממס שבח, תושב חוץ צריך להוכיח שאין לו דירת מגורים במדינה שבה הוא גר."}}, {"@type": "Question", "name": "סגרנו מרפסת לפני שנים בלי היתר. זה מפריע למכירה?", "acceptedAnswer": {"@type": "Answer", "text": "זה יכול לעכב. הקונה, השמאי של הבנק ועורכי הדין בודקים את תיק הבניין. עדיף לברר מראש ולגלות לקונה, ולא לתת לזה לצוץ באמצע העסקה."}}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F7F4;--paper:#FFFFFF;--ink:#1B3358;--mut:#4A5568;--gold:#B08A3E;--goldt:#80621F;--terra:#8A6A2A;--sand:#EEF0F4;--line:#E3E6EC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bellefair,'Frank Ruhl Libre',serif;font-weight:400;letter-spacing:.01em;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+.in{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.r{background:var(--terra);color:var(--paper)}.btn.r:hover{background:#6F5420}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bsd{padding:6px max(5vw,16px) 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo b{display:block;font:400 27px/1 Bellefair,'Frank Ruhl Libre',serif;letter-spacing:.06em}
+.logo small{display:block;font:400 13px/1 Heebo,sans-serif;color:var(--goldt);margin-top:6px}
+.bar .btn{margin-inline-start:auto;min-height:42px;padding:0 18px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:14px}.crumb a{text-decoration:none;color:var(--goldt)}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.05}
+.hero p{color:var(--mut);max-width:52ch;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ph{aspect-ratio:4/5;border-radius:0;overflow:hidden;background:var(--sand);box-shadow:0 0 0 10px var(--paper),0 0 0 11px var(--gold);max-width:340px;justify-self:center}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.lic{font-size:14px;color:var(--goldt);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:30px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.card .t{padding:18px 20px 22px}.card h3{font-size:24px}.card p{margin:8px 0 0;color:var(--mut)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;margin-top:30px;padding:0;list-style:none}
+.steps li{background:var(--paper);border-top:2px solid var(--gold);padding:20px}
+.steps li::before{counter-increment:s;content:counter(s);display:block;font:700 30px 'Frank Ruhl Libre',serif;color:var(--goldt)}
+.steps b{display:block;font:500 20px 'Frank Ruhl Libre',serif;margin:4px 0}
+.steps span{color:var(--mut)}
+.val{background:var(--ink);color:var(--paper);text-align:center}
+.val p{color:#E3E6EC;max-width:56ch;margin:14px auto 0}.val .cta{justify-content:center}
+.val .btn.o{color:var(--paper)}
+details{background:var(--paper);border:1px solid var(--line);padding:16px 20px;margin-top:12px}
+summary{cursor:pointer;font:500 19px 'Frank Ruhl Libre',serif}
+details p{margin:10px 0 0;color:var(--mut)}
+.ft{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+.ft .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr}.ph{max-width:240px}}
+.mark{flex:none;height:42px;width:auto;display:block}
+.brandlogo{display:block;width:min(100%,380px);height:auto}
+</style>
+<link rel="icon" type="image/png" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+</head>
+<body>
+<div class="bsd"><div class="in">בס״ד</div></div>
+<style>
+/* Phone menu */
+.mm{display:none}
+@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}.bar .in>.btn{display:none}
+.bar .mm{display:block;margin:0;margin-inline-start:auto;padding:0;border:0;background:none}
+.mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;font:500 16px Heebo,sans-serif;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);border-radius:2px}
+.mm summary::-webkit-details-marker{display:none}
+.mm summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mm nav{position:absolute;inset-inline:0;top:100%;background:var(--paper);border-bottom:1px solid var(--gold);box-shadow:0 14px 28px rgba(27,51,88,.14);padding:6px max(5vw,16px) 14px}
+.mm nav a{display:block;padding:13px 0;font:500 18px Heebo,sans-serif;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.mm nav a:last-child{border:0}}
+</style>
+<header class="bar"><div class="in">
+  <a class="logo" href="/" aria-label="אבישר נכסים, לעמוד הבית">
+    <img class="mark" src="img/logo-mark.png" width="66" height="42" alt="">
+    <span><b>אבישר נכסים</b><small>בהובלת טל אבישר</small></span>
+  </a>
+  <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
+  <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
+</div></header>
+
+<style>
+.art{max-width:820px}.art h2{margin-top:clamp(44px,6vw,72px)}.art h2:first-child{margin-top:0}
+.art p,.art li{max-width:66ch}.art p{margin:14px 0 0}.art ul{margin:14px 0 0;padding-inline-start:22px}.art li{margin:9px 0}
+.lead{font-size:20px}#abroad{scroll-margin-top:90px}.upd{font-size:14px;color:var(--goldt);margin-top:16px}
+.costs{width:100%;border-collapse:collapse;margin-top:22px;background:var(--paper);border:1px solid var(--line)}
+.costs caption{text-align:start;font-size:14px;color:var(--mut);padding-bottom:8px}
+.costs th,.costs td{text-align:start;vertical-align:top;padding:14px 16px;border-top:1px solid var(--line)}
+.costs thead th{background:var(--ink);color:var(--paper);font-weight:500;border:0}
+.costs tbody th{font:700 19px/1.35 'Frank Ruhl Libre',serif;white-space:nowrap}
+.costs .sum th,.costs .sum td{background:var(--sand);font-weight:700}
+.costs small{display:block;color:var(--mut);font-size:15px;margin-top:3px}
+.costs bdi{white-space:nowrap}
+.key{margin-top:24px;padding:24px;background:var(--ink);color:var(--paper);border-inline-start:5px solid var(--gold)}
+.key h3{font-size:27px;color:#F3DCA4}.key p{color:#E3E6EC;margin-top:10px}
+@media(max-width:600px){.costs.a thead{display:none}.costs.a tr{display:block;border-top:1px solid var(--line);padding:14px 16px}.costs.a th,.costs.a td{display:block;border:0;padding:0}.costs.a td{margin-top:4px}.costs tbody th{white-space:normal}}
+</style>
+<main>
+<section class="hero band"><div class="in" style="display:block;max-width:820px">
+    <div class="crumb"><a href="/">אבישר נכסים</a> › <a href="/rishon-lezion.html">ראשון לציון</a> › כמה עולה למכור דירה</div>
+    <h1>כמה עולה למכור דירה בראשון לציון?</h1>
+    <p class="lead">בקצרה: מי שמוכר דירה יחידה ועומד בתנאים יכול לקבל פטור ממס שבח. בראשון יש עוד כמה מקרים שמשנים את החשבון: דירה ישנה, ירושה, בניין בהליך התחדשות ומוכרים שגרים בחו״ל. כאן תמצאו מה לבדוק בכל אחד מהם.</p>
+    <div class="upd">כתב: טל אבישר, רישיון תיווך 3185016 · מעודכן לדצמבר 2026</div>
+</div></section>
+
+<section class="band"><div class="in art">
+  <h2>המיסים והעלויות בטבלה אחת</h2>
+  <table class="costs a"><thead><tr><th>סעיף</th><th>כמה</th><th>מתי זה חל</th></tr></thead><tbody>
+  <tr><th>מס שבח</th><td>0 ₪ למי שזכאי לפטור. אחרת עד 25% מהרווח הריאלי</td><td>תלוי אם זו דירה יחידה, מתי קניתם ואיך קיבלתם אותה<small>דירה יחידה: לפחות 18 חודשי בעלות, ושווי של עד 5,008,000 ₪</small></td></tr>
+  <tr><th>היטל השבחה</th><td>בדרך כלל מחצית מעליית השווי שיצרה תוכנית בנייה</td><td>אם אושרה תוכנית שהשביחה את הנכס<small>בהתחדשות עירונית השיעור יכול להיות שונה</small></td></tr>
+  <tr><th>עורך דין</th><td>נהוג 0.5% עד 1% ממחיר הדירה, בתוספת מע״מ</td><td>בכל מכירה<small>בניין בהתחדשות או ירושה יכולים לדרוש יותר עבודה</small></td></tr>
+  <tr><th>סילוק משכנתא</th><td>מ־60 ₪ ועד עשרות אלפי שקלים</td><td>אם נשארה משכנתא<small>תלוי במסלולים ובריבית</small></td></tr>
+  <tr><th>דמי תיווך</th><td>כ־2% בתוספת מע״מ</td><td>אם מוכרים עם מתווך<small>משלמים רק כשהדירה נמכרת</small></td></tr>
+  </tbody></table>
+
+  <h2>הבניין בהליך התחדשות? קודם בודקים את השלב</h2>
+  <p>בראשון לציון יש הרבה פרויקטים של פינוי בינוי, בין השאר ברמת אליהו, בנחלת יהודה, ברחוב ירושלים, ברוטשילד ובדגניה. כל אחד מהם בשלב אחר, והשלב קובע מי ישלם את היטל ההשבחה:</p>
+  <table class="costs"><thead><tr><th>השלב</th><th>מה זה אומר למוכר</th></tr></thead><tbody>
+  <tr><td>התוכנית עוד לא אושרה</td><td>אין עדיין היטל בגלל התוכנית הזאת</td></tr>
+  <tr><td><b>התוכנית אושרה, ועוד אין היתר בנייה</b></td><td><b>כאן צריך להיזהר.</b> החיוב יכול ליפול על המוכר, ולהגיע למאות אלפי שקלים</td></tr>
+  <tr><td>יש היתר בנייה</td><td>בדרך כלל היזם כבר שילם</td></tr>
+  </tbody></table>
+  <div class="key"><h3>לפני שחותמים עם קונה</h3>
+  <p>בקשו מהעירייה תשובה בכתב אם צפוי היטל השבחה, וכמה. אם חתמתם עם יזם, תנו לעורך הדין לקרוא את ההסכם ולבדוק מה קורה כשמוכרים באמצע הדרך. זה לא אומר שאסור למכור. זה אומר שצריך לדעת את המספר לפני שקובעים מחיר.</p></div>
+
+  <h2>קניתם לפני שנים? חלק מהרווח יכול להיות פטור</h2>
+  <p>גם מי שלא זכאי לפטור של דירה יחידה, למשל כי יש לו עוד דירה, לא תמיד משלם על כל הרווח. בדירת מגורים שנקנתה לפני 2014 מחלקים את הרווח לפי הזמן. החלק שעד תחילת 2014 פטור, והמס חל רק על מה שאחרי.</p>
+  <table class="costs"><caption>דוגמה פשוטה: דירה שנקנתה בתחילת 2001 ונמכרת בתחילת 2027, עם רווח ריאלי של 1,000,000 ₪</caption><tbody>
+  <tr><th>13 השנים עד 2014</th><td><bdi>500,000 ₪</bdi> פטורים</td></tr>
+  <tr><th>13 השנים שאחרי</th><td><bdi>500,000 ₪</bdi> חייבים ב־25%</td></tr>
+  <tr class="sum"><th>המס</th><td><bdi>125,000 ₪</bdi> במקום <bdi>250,000 ₪</bdi></td></tr>
+  </tbody></table>
+  <p>ככל שקניתם מוקדם יותר, החלק הפטור גדול יותר. אם המחיר כולל ערך של זכויות בנייה, החישוב יכול להשתנות, ולכן חשוב לתת ליועץ מס או לעורך דין לחשב. חפשו גם קבלות על שיפוצים, גם מלפני הרבה שנים, כי חלק מההוצאות מקטינות את הרווח.</p>
+
+  <h2>קיבלתם את הדירה בירושה?</h2>
+  <p>יש פטור מיוחד ממס שבח לדירה שהתקבלה בירושה, גם אם יש לכם דירה משלכם בישראל. התנאים העיקריים:</p>
+  <ul><li>אתם בן או בת הזוג של מי שנפטר, הילדים או הנכדים שלו, או בני הזוג שלהם.</li><li>למי שנפטר הייתה רק דירת מגורים אחת.</li><li>הוא היה זכאי לפטור אילו מכר אותה בעצמו.</li></ul>
+  <p>גם כאן יש תקרת שווי של 5,008,000 ₪. אחים והורים שירשו לא נכללים בפטור הזה. לפני שמפרסמים, ודאו שיש צו ירושה או צו קיום צוואה, ושכל היורשים מסכימים למכור.</p>
+
+  <h2 id="abroad">גרים בחו״ל ויש לכם דירה בראשון?</h2>
+  <p>יש דירות ותיקות ששייכות לאנשים שעזבו את הארץ, או ליורשים שגרים בחו״ל. גם אזרח זר יכול למכור כאן דירה. לצורכי מס, מה שקובע הוא איפה אתם תושבים ולא איזה דרכון יש לכם. אלה האפשרויות:</p>
+  <ul><li><b>פטור ממס שבח:</b> אפשרי גם לתושב חוץ, אם הוא עומד בתנאים ומוכיח שאין לו דירת מגורים במדינה שבה הוא גר. בדרך כלל עם אישור מרשות המס שם.</li>
+  <li><b>אין פטור? חישוב לפי תקופות:</b> גם תושב חוץ יכול ליהנות מהחלק הפטור שעד 2014, אם הדירה נקנתה לפני כן.</li>
+  <li><b>ירושה:</b> לתושב חוץ שירש יש דרישות נוספות לפטור, ולכן מי שיש לו בית בחו״ל צריך לבדוק עם עורך דין לפני שהוא חותם.</li>
+  <li><b>מוכרים בלי לטוס:</b> חותמים על ייפוי כוח בקונסוליה של ישראל, או אצל נוטריון מקומי עם חותמת אפוסטיל. את הנוסח מכין עורך הדין בישראל.</li>
+  <li><b>מספר מזהה וכסף:</b> מי שאין לו תעודת זהות ישראלית צריך מספר מזהה מרשות המסים. בררו מראש עם הבנק אילו מסמכים הוא ידרוש כדי להעביר את הכסף לחו״ל.</li></ul>
+  <p>בדקו גם אם צריך לדווח על המכירה במדינה שבה אתם גרים. את הדירה אני יכול להראות לקונים גם כשאתם לא בארץ, ולעדכן אתכם בטלפון ובוואטסאפ. כבר עשיתי את זה עם ניר, שמכר איתי את הבית כשהוא בחו״ל. <a href="/#reviews">להמלצות של הלקוחות</a>.</p>
+
+  <h2>בניין ותיק: שלושה דברים שמעכבים עסקאות</h2>
+  <ul><li><b>תוספות בלי היתר:</b> מרפסת סגורה, מחסן או הרחבה. משווים בין הדירה לתיק הבניין בעירייה.</li><li><b>רישום לא מעודכן:</b> שם ישן, משכנתא שכבר שולמה ועדיין רשומה, או הצמדות שלא מופיעות בנסח.</li><li><b>אישור העירייה להעברה בטאבו:</b> לפני שהוא ניתן בודקים חובות ארנונה והיטלים. כדאי לברר מוקדם.</li></ul>
+
+  <h2>קונים דירה אחרת במקום?</h2>
+  <p>מי שקונה היום דירה לפני שמכר את הדירה היחידה שלו צריך למכור את הישנה בתוך 24 חודשים. אחרת הוא ישלים מס רכישה לפי דירה נוספת, 8% מהשקל הראשון. את כל המדרגות והתאריכים ריכזתי <a href="/kama-ole-limkor-dira-baer-yaakov.html">במדריך על מס רכישה ומכירה</a>, והם זהים בכל הארץ.</p>
+
+  <h2>איך אני עובד</h2>
+  <p>את השיווק אני מממן: צלם, שלט, פלאיירים ופרסום ממומן. אתם משלמים רק כשהדירה נמכרת במחיר שמקובל עליכם. בבניין ותיק אני מתחיל מבדיקת השלב של הבניין, כי זו אחת השאלות הראשונות של הקונים.</p>
+</div></section>
+
+<section class="band val"><div class="in">
+  <h2>רוצים לדעת כמה הדירה שלכם שווה היום?</h2>
+  <p>בראשון, שני בניינים באותו רחוב יכולים להיות שווים מחיר אחר לגמרי. אבדוק איתכם עסקאות באזור ואת מצב הבניין. ללא עלות וללא התחייבות.</p>
+  <div class="cta"><a class="btn r" href="/valuation.html">הערכת שווי ללא עלות</a><a class="btn o" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%A8%D7%95%D7%A6%D7%94%20%D7%9C%D7%9E%D7%9B%D7%95%D7%A8%20%D7%93%D7%99%D7%A8%D7%94%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99">וואטסאפ לטל</a></div>
+</div></section>
+
+<section class="band"><div class="in" style="max-width:820px">
+  <h2>שאלות נפוצות</h2>
+  <details open><summary>הבניין שלי בפינוי בינוי. מי משלם את היטל ההשבחה אם אני מוכר עכשיו?</summary><p>זה תלוי בשלב. אם התוכנית כבר אושרה ועוד אין היתר בנייה, החיוב יכול ליפול עליכם ולא על היזם. לפני אישור התוכנית אין עדיין היטל בגללה, ואחרי ההיתר בדרך כלל היזם כבר שילם. בררו מול העירייה ועורך דין לפני שחותמים.</p></details>
+  <details><summary>יש לי שתי דירות, ואני מוכר אחת שקניתי לפני שנים. אשלם מס על כל הרווח?</summary><p>לא בהכרח. בדירת מגורים שנקנתה לפני 2014, החלק של הרווח שמיוחס לתקופה שעד תחילת 2014 פטור ממס בדרך כלל, גם אם יש לכם עוד דירות. על שאר הרווח הריאלי המס הוא עד 25%.</p></details>
+  <details><summary>ירשתי דירה מההורים ויש לי דירה משלי. אפשר למכור בלי מס שבח?</summary><p>אפשר, אם עומדים בתנאים. הבדיקה היא על ההורה ולא עליכם: שהייתה לו רק דירה אחת, ושהוא היה זכאי לפטור אם היה מוכר אותה בחייו. הפטור מיועד לבן או בת זוג, לילדים ולנכדים, עד תקרת שווי של 5,008,000 ₪.</p></details>
+  <details><summary>אני גר בחו״ל. איך מוכרים דירה בראשון לציון מרחוק?</summary><p>חותמים על ייפוי כוח בקונסוליה של ישראל או אצל נוטריון מקומי עם אפוסטיל, ועורך דין בישראל מטפל בחוזה ובמיסים. כדי לקבל פטור ממס שבח, תושב חוץ צריך להוכיח שאין לו דירת מגורים במדינה שבה הוא גר.</p></details>
+  <details><summary>סגרנו מרפסת לפני שנים בלי היתר. זה מפריע למכירה?</summary><p>זה יכול לעכב. הקונה, השמאי של הבנק ועורכי הדין בודקים את תיק הבניין. עדיף לברר מראש ולגלות לקונה, ולא לתת לזה לצוץ באמצע העסקה.</p></details>
+  <p style="margin-top:28px">עוד על מכירה בעיר: <a href="/rishon-lezion.html">מתווך בראשון לציון</a> · <a href="/nechasim/">הנכסים שלי</a></p>
+  <p style="font-size:14px;color:var(--mut);margin-top:22px">המידע כללי, נכון לדצמבר 2026, ואינו תחליף לייעוץ של עו״ד או יועץ מס. אני מתווך נדל״ן ולא יועץ מס. מקורות: <a href="https://www.gov.il/BlobFolder/generalpage/guide-for-seller-right-in-land/he/Guides_knowrightinland_2026.pdf" rel="noopener">מדריך רשות המסים 2026</a>, <a href="https://www.kolzchut.org.il/he/%D7%A4%D7%98%D7%95%D7%A8_%D7%9E%D7%9E%D7%A1_%D7%A9%D7%91%D7%97_%D7%91%D7%9E%D7%9B%D7%99%D7%A8%D7%AA_%D7%93%D7%99%D7%A8%D7%94_%D7%A9%D7%94%D7%AA%D7%A7%D7%91%D7%9C%D7%94_%D7%91%D7%99%D7%A8%D7%95%D7%A9%D7%94" rel="noopener">כל זכות, דירה בירושה</a>, <a href="https://www.nadlancenter.co.il/article/5578" rel="noopener">מרכז הנדל״ן, פינוי בינוי בראשון לציון</a>, <a href="https://www.bizportal.co.il/realestates/news/article/20022454" rel="noopener">ביזפורטל, היטל השבחה בפינוי בינוי</a>, <a href="https://www.gov.il/he/service/notary_authorization" rel="noopener">משרד החוץ, אישורים נוטריוניים בחו״ל</a>, <a href="https://www.melnik.org.il/%D7%9E%D7%9B%D7%99%D7%A8%D7%94-%D7%95%D7%A8%D7%9B%D7%99%D7%A9%D7%AA-%D7%93%D7%99%D7%A8%D7%94-%D7%A2%D7%9C-%D7%99%D7%93%D7%99-%D7%AA%D7%95%D7%A9%D7%91-%D7%97%D7%95%D7%A5/" rel="noopener">עו״ד מלניק, מכירה ורכישה על ידי תושב חוץ</a>.</p>
+</div></section>
+</main>
+
+<section style="text-align:center;padding:36px 16px;background:var(--bg)"><p style="margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)">בעזרת השם נעשה ונצליח</p></section>
+<footer class="ft"><div class="in">
+  <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
+  <span>נדל״ן. אנשים. תוצאות.</span>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
+</div></footer>
+<style>
+.mbar{display:none}
+@media(max-width:860px){body{padding-bottom:68px}
+.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
+.mbar a.w{background:#1E8E4E}}
+</style>
+<nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
+<script>
+{const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+</script>
+</body>
+</html>
