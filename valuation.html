@@ -12,27 +12,26 @@ gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
 // Meta pixel: page views and leads for Facebook and Instagram ads.
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 if(!window.avisarInternal){fbq('init','2255076168779518');fbq('track','PageView');}
-// Count every WhatsApp and phone click as a lead, and say whether it came from a seller or a buyer.
+// A lead is a sent form only. WhatsApp and phone clicks are counted separately, once per visit, and are not leads.
 function leadType(t){t=t||'';
   if(/הערכת שווי|למכור|להשכיר/.test(t))return 'seller';
   if(/מחפש נכס|לפרטים על דירת|לקנות|לשכור/.test(t))return 'buyer';
   return 'general';}
 function sendLead(method,type){
   gtag('event','generate_lead',{method:method,lead_type:type,page_path:location.pathname});
-  gtag('event','lead_'+type,{method:method,page_path:location.pathname});
   fbq('trackCustom',type==='seller'?'SellerLead':type==='buyer'?'BuyerLead':'GeneralLead',{method:method});}
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
   if(!kind)return;
   var txt='';try{txt=decodeURIComponent((h.split('text=')[1]||'').split('&')[0]);}catch(x){}
-  sendLead(kind,a.getAttribute('data-lead')||leadType(txt));
-  fbq('track','Contact',{method:kind});
+  var ty=a.getAttribute('data-lead')||leadType(txt),key='avisar_'+kind;
+  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(x){}
+  gtag('event',kind+'_click',{lead_type:ty,page_path:location.pathname});
+  fbq('trackCustom',kind==='whatsapp'?'WhatsAppClick':'PhoneClick',{type:ty});
 },true);
-// The contact form also opens WhatsApp: count its submit too. Without a "what interests you" field (the valuation page) it is a seller.
-document.addEventListener('submit',function(e){
-  if(e.target&&e.target.id==='f'){var k=e.target.querySelector('#k');sendLead('form',k?leadType(k.value):'seller');fbq('track','Lead');}
-},true);
+// Called by the form code only after the details were sent.
+window.avisarLead=function(type){sendLead('form',type);fbq('track','Lead');};
 </script>
 <script src="/track.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
@@ -96,13 +95,13 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .logo small{display:block;font:400 13px/1 Heebo,sans-serif;color:var(--goldt);margin-top:6px}
 .nav{display:flex;gap:4px 22px;flex-wrap:wrap;margin-inline-start:auto;font-weight:500;font-size:15px}
 .nav a{text-decoration:none;padding:6px 0}.nav a:hover{color:var(--terra)}
-.bar .btn{min-height:42px;padding:0 18px;font-size:15px}
+.bar .btn{margin-inline-start:auto;min-height:42px;padding:0 18px;font-size:15px}
 @media(max-width:860px){.nav{display:none}.bar .btn{margin-inline-start:auto}}
 </style>
 <style>
 /* Phone menu */
 .mm{display:none}
-@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}.bar .in>.btn{display:none}
+@media(max-width:860px){.bar .in{flex-wrap:nowrap}.logo b{white-space:nowrap}
 .mm{display:block;margin-inline-start:auto}
 .mm summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;font:500 16px Heebo,sans-serif;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold);border-radius:2px}
 .mm summary::-webkit-details-marker{display:none}
@@ -116,9 +115,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <img class="mark" src="img/logo-mark.png" width="66" height="42" alt="">
     <span><b>אבישר נכסים</b><small>בהובלת טל אבישר</small></span>
   </a>
-  <nav class="nav"><a href="index.html#sold">נמכר</a><a href="index.html#reviews">המלצות</a><a href="index.html#listings">נכסים</a><a href="index.html#marketing">למוכרים</a><a href="#valuation" aria-current="page">הערכת שווי</a><a href="index.html#about">עליי</a><a href="index.html#contact">צור קשר</a></nav>
   <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
-  <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
 </div></header>
 
 <style>
@@ -149,21 +146,40 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .scale .arrow{display:flex;justify-content:center;color:var(--goldt);font-size:14px}
 @media(max-width:780px){.val .top{grid-template-columns:1fr}.val .ph{display:none}.lvl{grid-template-columns:1fr}}
 </style>
-<main><section class="band val" id="valuation"><div class="in">
+<style>
+.lp .top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(22px,5vw,72px);align-items:start}
+.lp h1{font-size:clamp(33px,5vw,58px);line-height:1.1}
+.lp .pitch{margin:14px 0 0;font-size:clamp(18px,2vw,21px);line-height:1.55;max-width:44ch}
+.lp .me{display:flex;align-items:center;gap:14px;margin-top:18px}
+.lp .me img{width:76px;height:76px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold);flex:none}
+.lp .me b{display:block;font-weight:500}.lp .me small{display:block;font-size:14px;color:var(--mut)}
+.lp form{border:1px solid var(--line);border-top:3px solid var(--gold);padding:22px}
+.lp form h2{font-size:28px}.lp form .btn{width:100%;justify-content:center;min-height:56px;font-size:18px}
+.lp .rate{margin-top:2px}
+header.bar .in>.btn{margin-inline-start:auto;white-space:nowrap}
+@media(max-width:860px){header.bar .in>.btn{display:none}}
+@media(max-width:780px){.lp.band{padding-top:14px}.lp h1{font-size:30px}.lp .pitch{font-size:17px;margin-top:10px}.lp .me{margin-top:10px}.lp .top{gap:14px}.lp form{padding:16px;gap:10px}.lp form h2{font-size:24px}.lp .top{grid-template-columns:1fr}.lp .me img{width:64px;height:64px}}
+.rate{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-size:16px;color:inherit}.rate b{font-weight:700}.rate .st{color:var(--gold);letter-spacing:1px}.rate span:last-child{text-decoration:underline;text-underline-offset:3px}
+.done{background:var(--paper);color:var(--ink);padding:28px;border-top:3px solid var(--gold)}.done:focus{outline:none}
+.done b{display:block;font:400 32px/1.2 Bellefair,'Frank Ruhl Libre',serif}.done p{margin:10px 0 0;color:var(--mut)}.done .btn{margin-top:18px}
+</style>
+<main><section class="band val lp" id="valuation"><div class="in">
   <div class="top">
-    <div class="ph"><img src="tal.jpg" alt="טל אבישר, מתווך נדל״ן, אבישר נכסים"></div>
     <div>
-      <h1 class="vh">הערכת שווי דירה ללא עלות בראשון לציון ובבאר יעקב</h1>
-      <h2>הטעות הנפוצה ביותר של מוכרים: מחיר לא נכון
-        <small>מחיר לא נכון פוגע בסופו של דבר גם במחיר שתקבלו על הדירה וגם בזמן שייקח למכור אותה.</small></h2>
-      <div class="offer"><b>הערכת שווי לנכס ללא עלות. התקשרו עוד היום.</b>
-        <span>או השאירו פרטים בטופס למטה, או בוואטסאפ <a href="https://wa.me/972502299882" dir="ltr">050-2299882</a></span></div>
-      <div class="cta">
-        <a class="btn r" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">הערכת שווי בוואטסאפ</a>
-        <a class="btn o" href="tel:+972502299882" dir="ltr">050-2299882</a>
-        <a class="btn o" href="#form">השאירו פרטים באתר</a>
-      </div>
+      <h1>כמה שווה הדירה שלכם בראשון לציון או בבאר יעקב?</h1>
+      <p class="pitch">הערכת שווי ללא עלות וללא התחייבות. תחליטו למכור איתי? <b>אני משלם על השיווק, ואתם משלמים רק כשהדירה נמכרת.</b></p>
+      <div class="me"><img src="img/tal-face.jpg" width="76" height="76" alt="טל אבישר, מתווך נדל״ן"><div><b>טל אבישר, אבישר נכסים</b><small>רישיון תיווך 3185016</small><a class="rate" href="https://maps.google.com/maps?cid=1804322238035136087" target="_blank" rel="noopener"><b dir="ltr">5.0</b> <span class="st" aria-hidden="true">★★★★★</span> <span>4 ביקורות בגוגל</span></a></div></div>
     </div>
+    <form id="f">
+      <h2>לאן לחזור אליכם?</h2>
+      <label>שם<input id="n" required autocomplete="name"></label>
+      <label>טלפון<input id="p" type="tel" inputmode="tel" required autocomplete="tel" dir="ltr"></label>
+      <label>כתובת הדירה (לא חובה)<input id="a" autocomplete="street-address" placeholder="רחוב, עיר ומספר חדרים"></label>
+      <input id="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);min-height:0">
+      <button class="btn r" type="submit">קבלו הערכת שווי</button>
+      <p class="note" id="msg" role="status">הערכת מחיר שוק של מתווך. אינה שומת שמאי מקרקעין.</p>
+      <p class="note">הפרטים נשמרים אצלי כדי שאוכל לחזור אליכם. המסירה היא מרצונכם. <a href="/privacy.html">מדיניות פרטיות</a></p>
+    </form>
   </div>
   <div class="scale" role="group" aria-label="מה קורה כשהמחיר גבוה מדי, נכון או נמוך מדי">
     <h3>מה המחיר עושה למכירה שלכם</h3>
@@ -171,11 +187,11 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
       <div class="say"><b>מחכים לטלפון שלא מגיע</b><p>הקונים משווים ומדלגים. הנכס נשאר בשוק חודשים, ובסוף מורידים מחיר בכל מקרה.</p></div></div>
     <div class="arrow" aria-hidden="true">▼</div>
     <div class="lvl ok"><div class="tag">המחיר הנכון<small>בדיוק במחיר השוק</small></div>
-      <div class="say"><b>קונים מתקשרים, והנכס נמכר במחיר שהשוק נותן</b><p>הנכס מושך קונים רציניים, נוצרת תחרות, והעסקה נסגרת בזמן קצר.</p></div></div>
+      <div class="say"><b>יותר קונים מתעניינים</b><p>הנכס מושך קונים רציניים, ויש לכם בסיס טוב יותר למשא ומתן.</p></div></div>
     <div class="arrow" aria-hidden="true">▼</div>
     <div class="lvl lo"><div class="tag">100 אלף ₪<small>מתחת למחיר השוק</small></div>
       <div class="say"><b>הפסד של כסף</b><p>הדירה נמכרת מהר, אבל 100 אלף שקל נשארים על השולחן.</p></div></div>
-    <p class="lead" style="text-align:center;margin-inline:auto">התקשרו אליי, נבדוק יחד את המחיר הנכון לנכס שלכם, נשווק אותו נכון ונמכור כמה שיותר מהר.</p>
+    <p class="lead" style="text-align:center;margin-inline:auto">התקשרו אליי, נבדוק יחד את המחיר הנכון לנכס שלכם, נשווק אותו נכון ונביא קונים רציניים.</p>
     <p class="disc">הערכת השווי היא הערכת מחיר שוק של מתווך, על סמך עסקאות שנסגרו באזור. היא אינה שומת שמאי מקרקעין.</p>
   </div>
 </div></section>
@@ -199,32 +215,17 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
   <span class="kick">מוכרים שעבדו איתי</span>
   <h2>מה אומרים מוכרים</h2>
   <div class="qs">
-    <div class="q"><p>״בשוק שלא היה פשוט היית נעים, סבלני ומקצועי, ועדכנת אותנו בכל שבוע. בזכות ההתמדה והמקצועיות שלך מכרנו את הדירה.״</p><div class="who">שיר ויונתן · ראשון לציון</div></div>
+    <div class="q"><p>״בשוק שלא היה פשוט היית נעים, סבלני ומקצועי, ועדכנת אותנו בכל שבוע. בזכות ההתמדה והמקצועיות שלך מכרנו את הדירה.״</p><div class="who">שיר ויונתן · מכרו דירה</div></div>
     <div class="q"><p>״מהרגע הראשון ידענו שבורכנו בסוכן נדל״ן מהמעלה הראשונה. ידעת מה להגיד ומה לעשות בכל רגע נתון, ודאגת לאינטרסים שלנו.״</p><div class="who">ניר · מכר את הבית כשהוא בחו״ל</div></div>
   </div>
   <a class="more" href="index.html#reviews">לכל ההמלצות וסרטוני הלקוחות</a>
 </div></section>
 
-<section class="band vf" id="form"><div class="in">
-  <div>
-    <span class="kick">בקשת הערכת שווי</span>
-    <h2>כמה שווה הדירה שלכם?</h2>
-    <p class="lead">השאירו פרטים ואחזור אליכם עם הערכת מחיר שוק, על סמך עסקאות שנסגרו לאחרונה באזור. בלי עלות ובלי התחייבות.</p>
-    <p class="lead">מעדיפים לדבר? <a href="tel:+972502299882" dir="ltr" style="color:#D9BC72">050-2299882</a></p>
-    <p class="lead">עוד באתר: <a href="rishon-lezion.html" style="color:#D9BC72">מתווך בראשון לציון</a> · <a href="baer-yaakov.html" style="color:#D9BC72">מתווך בבאר יעקב</a> · <a href="/kama-ole-limkor-dira-rishon-lezion.html" style="color:#D9BC72">עלויות מכירה בראשון לציון</a> · <a href="/kama-ole-limkor-dira-baer-yaakov.html" style="color:#D9BC72">עלויות מכירה בבאר יעקב</a></p>
-  </div>
-  <form id="f">
-    <label>שם מלא<input id="n" required autocomplete="name"></label>
-    <label>טלפון<input id="p" type="tel" required autocomplete="tel" dir="ltr"></label>
-    <label>עיר<select id="c"><option>ראשון לציון</option><option>באר יעקב</option><option>אחר</option></select></label>
-    <label>מתי זה רלוונטי?<select id="w"><option>בחודשים הקרובים</option><option>עכשיו, בהקדם</option><option>בעוד חצי שנה ויותר</option><option>רק בודק/ת כמה שווה</option></select></label>
-    <input id="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);min-height:0">
-    <label>כתובת הנכס ומספר חדרים<input id="a" autocomplete="street-address" placeholder="לדוגמה: רחוב הרצל 10, 4 חדרים"></label>
-    <label>הערות (לא חובה)<textarea id="m" rows="3" placeholder="קומה, מרפסת, חניה, מתי תרצו למכור"></textarea></label>
-    <button class="btn r" type="submit">קבלו הערכת שווי בוואטסאפ</button>
-    <p class="note" id="msg">הלחיצה פותחת וואטסאפ עם ההודעה מוכנה. רק לשלוח.</p>
-    <p class="note">בלחיצה על הכפתור הפרטים נשמרים אצלי, גם אם לא תשלחו את ההודעה, כדי שאוכל לחזור אליכם. מסירת הפרטים היא מרצונכם. <a href="/privacy.html">מדיניות פרטיות</a></p>
-  </form>
+<section class="band vf" id="more"><div class="in" style="display:block">
+  <h2>מוכנים לדעת כמה הדירה שווה?</h2>
+  <p class="lead">שם, טלפון וכתובת. את השאר נסגור בשיחה.</p>
+  <p style="margin:22px 0 0"><a class="btn r" href="#valuation">קבלו הערכת שווי</a></p>
+  <p class="lead" style="margin-top:28px">עוד באתר: <a href="/rishon-lezion.html" style="color:#D9BC72">מתווך בראשון לציון</a> · <a href="/baer-yaakov.html" style="color:#D9BC72">מתווך בבאר יעקב</a> · <a href="/kama-ole-limkor-dira-rishon-lezion.html" style="color:#D9BC72">עלויות מכירה בראשון לציון</a> · <a href="/kama-ole-limkor-dira-baer-yaakov.html" style="color:#D9BC72">עלויות מכירה בבאר יעקב</a></p>
 </div></section>
 </main>
 
@@ -257,21 +258,11 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 </div></footer>
 <a class="fab" href="https://wa.me/972502299882" aria-label="וואטסאפ לטל"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
+<script src="/form.js" defer></script>
 <script>
-const LEADS_URL='https://docs.google.com/forms/d/e/1FAIpQLScRyXW500G_6GjJDhBwVTP3kiYHvWU3eXidZYCEzr905GJTrA/formResponse';
-document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
- const txt=`היי טל, אני ${v('n')} (${v('p')}). אשמח להערכת שווי לנכס ב${v('c')}.${v('a')?' הנכס: '+v('a')+'.':''}${v('w')?' מתי: '+v('w')+'.':''}${v('m')?' '+v('m'):''}`;
- document.getElementById('msg').textContent='פותח וואטסאפ… אם לא נפתח, התקשרו: 050-2299882';
- // Save the lead in Tal's Google Sheet too, so it is kept even if WhatsApp is never sent
- if(!v('hp'))try{navigator.sendBeacon(LEADS_URL,new URLSearchParams({'entry.1071591761':v('n'),'entry.242102257':v('p'),'entry.1426262611':['מעניין: '+'הערכת שווי','עיר: '+v('c'),'נכס: '+v('a'),'מתי: '+v('w'),'הערות: '+v('m'),'עמוד: '+location.pathname].join(' | ')}))}catch(_){}
- location.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);
-});
-</script>
-<script>
-{const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
-document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+// The bottom bar steps aside while the form is on screen, so it never covers the send button.
+(function(){var f=document.getElementById('valuation').querySelector('form'),b=document.querySelector('.mbar');if(!f||!b||!('IntersectionObserver' in window))return;
+new IntersectionObserver(function(x){b.style.display=x[0].isIntersecting?'none':'';},{threshold:.3}).observe(f);})();
 </script>
 </body>
 </html>

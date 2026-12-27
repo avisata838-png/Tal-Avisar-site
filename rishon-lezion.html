@@ -12,27 +12,26 @@ gtag('js',new Date());gtag('config','G-2RRXL0EFGK');
 // Meta pixel: page views and leads for Facebook and Instagram ads.
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 if(!window.avisarInternal){fbq('init','2255076168779518');fbq('track','PageView');}
-// Count every WhatsApp and phone click as a lead, and say whether it came from a seller or a buyer.
+// A lead is a sent form only. WhatsApp and phone clicks are counted separately, once per visit, and are not leads.
 function leadType(t){t=t||'';
   if(/הערכת שווי|למכור|להשכיר/.test(t))return 'seller';
   if(/מחפש נכס|לפרטים על דירת|לקנות|לשכור/.test(t))return 'buyer';
   return 'general';}
 function sendLead(method,type){
   gtag('event','generate_lead',{method:method,lead_type:type,page_path:location.pathname});
-  gtag('event','lead_'+type,{method:method,page_path:location.pathname});
   fbq('trackCustom',type==='seller'?'SellerLead':type==='buyer'?'BuyerLead':'GeneralLead',{method:method});}
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var h=a.getAttribute('href')||'',kind=h.indexOf('wa.me')>-1?'whatsapp':(h.indexOf('tel:')===0?'phone':null);
   if(!kind)return;
   var txt='';try{txt=decodeURIComponent((h.split('text=')[1]||'').split('&')[0]);}catch(x){}
-  sendLead(kind,a.getAttribute('data-lead')||leadType(txt));
-  fbq('track','Contact',{method:kind});
+  var ty=a.getAttribute('data-lead')||leadType(txt),key='avisar_'+kind;
+  try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(x){}
+  gtag('event',kind+'_click',{lead_type:ty,page_path:location.pathname});
+  fbq('trackCustom',kind==='whatsapp'?'WhatsAppClick':'PhoneClick',{type:ty});
 },true);
-// The contact form also opens WhatsApp: count its submit too. Without a "what interests you" field (the valuation page) it is a seller.
-document.addEventListener('submit',function(e){
-  if(e.target&&e.target.id==='f'){var k=e.target.querySelector('#k');sendLead('form',k?leadType(k.value):'seller');fbq('track','Lead');}
-},true);
+// Called by the form code only after the details were sent.
+window.avisarLead=function(type){sendLead('form',type);fbq('track','Lead');};
 </script>
 <script src="/track.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
@@ -48,7 +47,7 @@ document.addEventListener('submit',function(e){
 <meta property="og:description" content="מכירה, קנייה והשכרה בראשון לציון, עם טל אבישר.">
 <meta property="og:image" content="https://talavisar.co.il/tal.jpg">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://talavisar.co.il/#agent", "name": "אבישר נכסים", "url": "https://talavisar.co.il/", "image": "https://talavisar.co.il/tal.jpg", "telephone": "+972-50-2299882", "areaServed": [{"@type": "City", "name": "ראשון לציון"}, {"@type": "City", "name": "באר יעקב"}], "founder": {"@type": "Person", "name": "טל אבישר"}}, {"@type": "WebPage", "name": "מתווך נדל״ן בראשון לציון", "url": "https://talavisar.co.il/rishon-lezion.html", "about": {"@id": "https://talavisar.co.il/#agent"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "אבישר נכסים", "item": "https://talavisar.co.il/"}, {"@type": "ListItem", "position": 2, "name": "ראשון לציון", "item": "https://talavisar.co.il/rishon-lezion.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "ב־12 החודשים האחרונים, עד 27.12.2026, המחיר החציוני בראשון לציון היה 2,017,500 ₪ לדירת 3 חדרים, 2,500,000 ₪ לדירת 4 חדרים ו־3,350,000 ₪ לדירת 5 חדרים. המחיר של דירה מסוימת תלוי בבניין, בקומה, בחניה ובמצב הדירה."}}, {"@type": "Question", "name": "איך בוחרים בין המתווכים בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "כדאי לבדוק ארבעה דברים: שיש למתווך רישיון בתוקף, מה הוא מתחייב לעשות כדי לשווק את הדירה, מי משלם על הפרסום, ומי עונה לכם בטלפון לאורך הדרך. אצלי הכול ברור מראש: רישיון תיווך 3185016, תוכנית שיווק מסודרת, השיווק על חשבוני, ואתם מדברים ישירות איתי."}}, {"@type": "Question", "name": "איך קובעים מחיר נכון לדירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "בודקים יחד עסקאות שנסגרו באזור ובבניינים דומים, ואת הנכסים שמתחרים בכם עכשיו. מחיר נכון מושך קונים כבר בשבועות הראשונים, ומחיר גבוה מדי משאיר את הנכס על המדף."}}, {"@type": "Question", "name": "איך אתם משווקים דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "קמפיין ממומן ברשתות החברתיות, בגוגל ובבינה מלאכותית, לקהל שמחפש באזור, שלט חוצות לנכסים בבלעדיות, פלאיירים, ושיתוף עם המתווכים באזור, כדי שכמה שיותר קונים רלוונטיים יראו את הנכס."}}, {"@type": "Question", "name": "הערכת השווי עולה כסף?", "acceptedAnswer": {"@type": "Answer", "text": "לא. הערכת שווי לנכס היא ללא עלות וללא התחייבות."}}, {"@type": "Question", "name": "עם מי אני מדבר לאורך הדרך?", "acceptedAnswer": {"@type": "Answer", "text": "איתי ישירות, טל אבישר. לא מוקד ולא נציג. שואלים, מקבלים תשובה."}}, {"@type": "Question", "name": "אילו מסמכים צריך כדי למכור דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל מתחילים מנסח טאבו עדכני או אישור זכויות, תעודות זהות של הבעלים, חשבון ארנונה, ופרטי המשכנתא אם יש. עורך הדין שלכם יגיד מה עוד נדרש במקרה שלכם."}}, {"@type": "Question", "name": "באילו אזורים בראשון לציון אתה עובד?", "acceptedAnswer": {"@type": "Answer", "text": "בכל העיר: מזרח, מרכז ומערב, מדירות יד שנייה ועד דירות בבניינים חדשים."}}, {"@type": "Question", "name": "כדאי לחכות לפינוי בינוי או למכור עכשיו?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בשלב של הבניין שלכם ובצרכים שלכם. נבדוק יחד מה חתום, מה רק מתוכנן, ומה הדירה שווה היום. את הצד המשפטי בודקים עם עו״ד."}}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "RealEstateAgent", "@id": "https://talavisar.co.il/#agent", "name": "אבישר נכסים", "url": "https://talavisar.co.il/", "image": "https://talavisar.co.il/tal.jpg", "telephone": "+972-50-2299882", "areaServed": [{"@type": "City", "name": "ראשון לציון"}, {"@type": "City", "name": "באר יעקב"}], "founder": {"@type": "Person", "name": "טל אבישר"}}, {"@type": "WebPage", "name": "מתווך נדל״ן בראשון לציון", "url": "https://talavisar.co.il/rishon-lezion.html", "about": {"@id": "https://talavisar.co.il/#agent"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "אבישר נכסים", "item": "https://talavisar.co.il/"}, {"@type": "ListItem", "position": 2, "name": "ראשון לציון", "item": "https://talavisar.co.il/rishon-lezion.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "כמה עולה דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "ב־12 החודשים האחרונים, עד 27.12.2026, המחיר החציוני בראשון לציון היה 2,017,500 ₪ לדירת 3 חדרים, 2,500,000 ₪ לדירת 4 חדרים ו־3,350,000 ₪ לדירת 5 חדרים. המחיר של דירה מסוימת תלוי בבניין, בקומה, בחניה ובמצב הדירה."}}, {"@type": "Question", "name": "איך בוחרים בין המתווכים בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "כדאי לבדוק ארבעה דברים: שיש למתווך רישיון בתוקף, מה הוא מתחייב לעשות כדי לשווק את הדירה, מי משלם על הפרסום, ומי עונה לכם בטלפון לאורך הדרך. אצלי הכול ברור מראש: רישיון תיווך 3185016, תוכנית שיווק מסודרת, השיווק על חשבוני, ואתם מדברים ישירות איתי."}}, {"@type": "Question", "name": "איך קובעים מחיר נכון לדירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "בודקים יחד עסקאות שנסגרו באזור ובבניינים דומים, ואת הנכסים שמתחרים בכם עכשיו. מחיר נכון מושך קונים כבר בשבועות הראשונים, ומחיר גבוה מדי משאיר את הנכס על המדף."}}, {"@type": "Question", "name": "איך אתם משווקים דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "קמפיין ממומן ברשתות החברתיות, בגוגל ובבינה מלאכותית, לקהל שמחפש באזור, שלטי חוצות לנכסים נבחרים, פליירים, ושיתוף עם המתווכים באזור, כדי שכמה שיותר קונים רלוונטיים יראו את הנכס."}}, {"@type": "Question", "name": "הערכת השווי עולה כסף?", "acceptedAnswer": {"@type": "Answer", "text": "לא. הערכת שווי לנכס היא ללא עלות וללא התחייבות."}}, {"@type": "Question", "name": "עם מי אני מדבר לאורך הדרך?", "acceptedAnswer": {"@type": "Answer", "text": "איתי ישירות, טל אבישר. לא מוקד ולא נציג. שואלים, מקבלים תשובה."}}, {"@type": "Question", "name": "אילו מסמכים צריך כדי למכור דירה בראשון לציון?", "acceptedAnswer": {"@type": "Answer", "text": "בדרך כלל מתחילים מנסח טאבו עדכני או אישור זכויות, תעודות זהות של הבעלים, חשבון ארנונה, ופרטי המשכנתא אם יש. עורך הדין שלכם יגיד מה עוד נדרש במקרה שלכם."}}, {"@type": "Question", "name": "באילו אזורים בראשון לציון אתה עובד?", "acceptedAnswer": {"@type": "Answer", "text": "בכל העיר: מזרח, מרכז ומערב, מדירות יד שנייה ועד דירות בבניינים חדשים."}}, {"@type": "Question", "name": "כדאי לחכות לפינוי בינוי או למכור עכשיו?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בשלב של הבניין שלכם ובצרכים שלכם. נבדוק יחד מה חתום, מה רק מתוכנן, ומה הדירה שווה היום. את הצד המשפטי בודקים עם עו״ד."}}]}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -133,7 +132,7 @@ details p{margin:10px 0 0;color:var(--mut)}
   <div>
     <div class="crumb"><a href="/">אבישר נכסים</a> › ראשון לציון</div>
     <h1>מתווך נדל״ן בראשון לציון</h1>
-    <p>מחפשים מתווכים בראשון לציון למכירה, לקנייה או להשכרה של דירה? אני טל אבישר, ואני עובד בבאר יעקב ובראשון לציון כבר כמעט שש שנים. אני מתמחה בכל האזורים בראשון לציון. אצלי הנכס מקבל חשיפה רחבה לקונים שמחפשים באזור, ואתם מדברים ישירות איתי בכל שלב.</p>
+    <p>מחפשים מתווכים בראשון לציון למכירה, לקנייה או להשכרה של דירה? אני טל אבישר, ואני עובד בבאר יעקב ובראשון לציון כבר כמעט שש שנים. אני משלם על שיווק הדירה, ואתם משלמים רק כשהיא נמכרת. אצלי הנכס מקבל חשיפה רחבה לקונים שמחפשים באזור, ואתם מדברים ישירות איתי בכל שלב.</p>
     <div class="cta">
       <a class="btn r" href="/valuation.html">הערכת שווי ללא עלות</a>
       <a class="btn o" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%93%D7%91%D7%A8%20%D7%A2%D7%9C%20%D7%A0%D7%9B%D7%A1%20%D7%91%D7%A8%D7%90%D7%A9%D7%95%D7%9F%20%D7%9C%D7%A6%D7%99%D7%95%D7%9F">וואטסאפ לטל</a>
@@ -157,7 +156,7 @@ details p{margin:10px 0 0;color:var(--mut)}
   <h2>מוכרים דירה בראשון לציון? תראו איך אני עובד</h2>
   <p>כל פעולות השיווק על חשבוני, למה כדאי מתווך, ומה הלקוחות שלי מספרים.</p>
   <div class="cvg">
-    <figure><video controls playsinline preload="none" poster="img/360.jpg" src="vid/360-v17.mp4" data-name="חשיפה 360 (עמוד ראשון לציון)" aria-label="חשיפה 360°"></video><figcaption>חשיפה 360°<span>כל מה שאני עושה כדי למכור את הדירה שלכם</span></figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/360.jpg" src="vid/360-v17.mp4" data-name="חשיפה 360 (עמוד ראשון לציון)" aria-label="חשיפה 360°"></video><figcaption>חשיפה 360°<span>כל מה שאני עושה כדי למכור את הדירה שלכם. שלטי חוצות לנכסים נבחרים</span></figcaption></figure>
     <figure><video controls playsinline preload="none" poster="img/why-v2.jpg" src="vid/why-v2.mp4" aria-label="למה לבחור בי כמתווך"></video><figcaption>למה לבחור בי כמתווך<span>הסיבות, ממני אליכם</span></figcaption></figure>
     <figure><video controls playsinline preload="none" poster="img/clients-v2.jpg" src="vid/clients-v3.mp4" aria-label="לקוחות ממליצים"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
   </div>
@@ -166,7 +165,7 @@ details p{margin:10px 0 0;color:var(--mut)}
 <section class="band"><div class="in">
   <h2>מה אני עושה בשבילכם בראשון לציון</h2>
   <ol class="steps" style="list-style:none">
-    <li><b>מכירת דירה</b><span>הערכת מחיר מבוססת עסקאות באזור, צילום, מודעות ממומנות ושלטי חוצות, סינון קונים רציניים וניהול משא ומתן.</span></li>
+    <li><b>מכירת דירה</b><span>הערכת מחיר מבוססת עסקאות באזור, צילום, מודעות ממומנות, פליירים, ושלטי חוצות לנכסים נבחרים, סינון קונים רציניים וניהול משא ומתן.</span></li>
     <li><b>קניית דירה</b><span>מאתר עבורכם דירות שמתאימות לתקציב ולצרכים, כולל נכסים שעוד לא פורסמו, ומלווה אתכם עד קבלת המפתח.</span></li>
     <li><b>השכרת דירה</b><span>מוצא שוכרים מתאימים לבעלי דירות, ודירות להשכרה לשוכרים, עם חוזה מסודר ובדיקת רקע לשוכר.</span></li>
   </ol>
@@ -177,14 +176,14 @@ details p{margin:10px 0 0;color:var(--mut)}
   <ol class="steps">
     <li><b>הערכת מחיר</b><span>בודקים יחד עסקאות שנסגרו באזור וקובעים מחיר שמושך קונים.</span></li>
     <li><b>מודעות ממומנות</b><span>קמפיין ברשתות החברתיות, בגוגל ובבינה מלאכותית, לקהל שמחפש בראשון לציון ובסביבה.</span></li>
-    <li><b>שלטי חוצות</b><span>נכסים בבלעדיות מקבלים שלט בולט שמביא גם את מי שלא גולל בפייסבוק.</span></li>
+    <li><b>שלטי חוצות</b><span>לנכסים נבחרים: שלט בולט שמביא גם את מי שלא גולל בפייסבוק.</span></li>
     <li><b>סגירת עסקה</b><span>סינון קונים, ניהול משא ומתן וליווי עד החתימה.</span></li>
   </ol>
 </div></section>
 
 <section class="band"><div class="in">
   <h2>השלטים שלי בראשון לציון</h2>
-  <p style="color:var(--mut);margin:10px 0 0">נכסים בבלעדיות מקבלים שלט חוצות בולט, ביום ובלילה.</p>
+  <p style="color:var(--mut);margin:10px 0 0">שלטי חוצות לנכסים נבחרים, ביום ובלילה.</p>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="img/bb1.jpg" alt="שלט חוצות: פנטהאוז דופלקס 6 חדרים בראשון לציון" loading="lazy"><figcaption class="t">פנטהאוז בראשון לציון</figcaption></figure>
   </div>
@@ -230,7 +229,7 @@ details p{margin:10px 0 0;color:var(--mut)}
   <details open><summary>איך בוחרים בין המתווכים בראשון לציון?</summary><p>כדאי לבדוק ארבעה דברים: שיש למתווך רישיון בתוקף, מה הוא מתחייב לעשות כדי לשווק את הדירה, מי משלם על הפרסום, ומי עונה לכם בטלפון לאורך הדרך. אצלי הכול ברור מראש: רישיון תיווך 3185016, תוכנית שיווק מסודרת, השיווק על חשבוני, ואתם מדברים ישירות איתי.</p></details>
   <details><summary>כמה עולה דירה בראשון לציון?</summary><p>ב־12 החודשים האחרונים, עד 27.12.2026, המחיר החציוני בראשון לציון היה 2,017,500 ₪ לדירת 3 חדרים, 2,500,000 ₪ לדירת 4 חדרים ו־3,350,000 ₪ לדירת 5 חדרים. המחיר של דירה מסוימת תלוי בבניין, בקומה, בחניה ובמצב הדירה.</p></details>
   <details><summary>איך קובעים מחיר נכון לדירה בראשון לציון?</summary><p>בודקים יחד עסקאות שנסגרו באזור ובבניינים דומים, ואת הנכסים שמתחרים בכם עכשיו. מחיר נכון מושך קונים כבר בשבועות הראשונים, ומחיר גבוה מדי משאיר את הנכס על המדף.</p></details>
-  <details><summary>איך אתם משווקים דירה בראשון לציון?</summary><p>קמפיין ממומן ברשתות החברתיות, בגוגל ובבינה מלאכותית, לקהל שמחפש באזור, שלט חוצות לנכסים בבלעדיות, פלאיירים, ושיתוף עם המתווכים באזור, כדי שכמה שיותר קונים רלוונטיים יראו את הנכס.</p></details>
+  <details><summary>איך אתם משווקים דירה בראשון לציון?</summary><p>קמפיין ממומן ברשתות החברתיות, בגוגל ובבינה מלאכותית, לקהל שמחפש באזור, שלטי חוצות לנכסים נבחרים, פליירים, ושיתוף עם המתווכים באזור, כדי שכמה שיותר קונים רלוונטיים יראו את הנכס.</p></details>
   <details><summary>הערכת השווי עולה כסף?</summary><p>לא. הערכת שווי לנכס היא ללא עלות וללא התחייבות.</p></details>
   <details><summary>עם מי אני מדבר לאורך הדרך?</summary><p>איתי ישירות, טל אבישר. לא מוקד ולא נציג. שואלים, מקבלים תשובה.</p></details>
   <details><summary>אילו מסמכים צריך כדי למכור דירה בראשון לציון?</summary><p>בדרך כלל מתחילים מנסח טאבו עדכני או אישור זכויות, תעודות זהות של הבעלים, חשבון ארנונה, ופרטי המשכנתא אם יש. עורך הדין שלכם יגיד מה עוד נדרש במקרה שלכם.</p></details>
