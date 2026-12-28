@@ -28,8 +28,8 @@
       if(!v('hp')&&window.avisarLead)window.avisarLead(type);
       var txt='היי טל, אני '+v('n')+' ('+v('p')+'). השארתי פרטים באתר: '+want+(v('a')?'. הנכס: '+v('a'):'');
       var d=document.createElement('div');d.className='done';d.setAttribute('role','status');d.tabIndex=-1;
-      d.innerHTML='<b>הפרטים נשלחו. תודה!</b><p>אחזור אליכם בהקדם, אישית.</p><p>רוצים להתחיל כבר עכשיו?</p>';
-      var a=document.createElement('a');a.className='btn r';a.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);a.textContent='המשיכו איתי בוואטסאפ';
+      d.innerHTML='<b>תודה! עוד צעד קטן</b><p>הפרטים בדרך אליי, ואחזור אליכם אישית. כדי לוודא שהגיעו, שלחו לי אותם גם בוואטסאפ. ההודעה כבר כתובה.</p><p>לא שמעתם ממני? התקשרו: <a href="tel:+972502299882" dir="ltr">050-2299882</a></p>';
+      var a=document.createElement('a');a.className='btn r';a.href='https://wa.me/972502299882?text='+encodeURIComponent(txt);a.textContent='שליחה גם בוואטסאפ';
       d.appendChild(a);f.replaceWith(d);d.focus({preventScroll:true});d.scrollIntoView({block:'center'});
     }).catch(function(){
       clearTimeout(t);busy=false;btn.disabled=false;
