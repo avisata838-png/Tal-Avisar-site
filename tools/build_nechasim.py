@@ -36,10 +36,10 @@ def price_line(p):
 
 
 def broker_text(p):
-    """For other agents to forward to their clients: price, no details of Tal and no link."""
+    """For other agents to forward to their clients: price and the licence number the broker rules require, no contact details of Tal and no link."""
     lines = ["בס״ד", "", f"🏡 *{p['title']} {p['status']}*", f"📍 {p['area']}", p["hook"], ""]
     lines += [f"✅ {s}" for s in p["specs"]]
-    lines += ["", f"💰 {price_line(p)}"]
+    lines += ["", f"💰 {price_line(p)}", "", f"רישיון תיווך {LICENSE}"]
     return "\n".join(lines)
 
 
