@@ -37,7 +37,7 @@ def price_line(p):
 
 def broker_text(p):
     """For other agents to forward to their clients: price and the licence number the broker rules require, no contact details of Tal and no link."""
-    lines = ["בס״ד", "", f"🏡 *{p['title']} {p['status']}*", f"📍 {p['area']}", p["hook"], ""]
+    lines = ["בס״ד", "", f"🏡 *{p['title']} {p['status']}*", f"📍 {p['place']}", p["hook"], ""]
     lines += [f"✅ {s}" for s in p["specs"]]
     lines += ["", f"💰 {price_line(p)}", "", f"רישיון תיווך {LICENSE}"]
     return "\n".join(lines)
@@ -214,7 +214,7 @@ def broker_page(p):
 <div class="share" style="margin-top:14px;border-top-color:var(--terra)"><b>גרסה למתווכים:</b> מחיר, תמונות ופרטי הנכס, בלי פרטי קשר. אפשר להעביר ללקוחות כמו שזה.</div>
 <span class="st">{esc(p['status'])}</span>
 <h1>{esc(p['title'])}</h1>
-<div class="loc">{esc(p['area'])}</div>
+<div class="loc">{esc(p['place'])}</div>
 <div class="gal">{''.join(f'<img src="/img/{f}.jpg" alt="{esc(a)}">' for f, a in p['images'])}</div>
 <div class="hint">החליקו לתמונות נוספות ({len(p['images'])} תמונות)</div>
 {video_block(p, agents=True)}
