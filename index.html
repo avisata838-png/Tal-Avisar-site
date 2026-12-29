@@ -68,7 +68,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.r{background:var(--terra);color:var(--paper)}.btn.r:hover{background:#6F5420}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.arr button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.arr button:focus-visible{outline:2px solid #80621F;outline-offset:3px}a:focus-visible{outline:2px solid #80621F;outline-offset:2px}.ct :focus-visible,.nums :focus-visible,.vf :focus-visible,.mbar :focus-visible{outline-color:#D9BC72}
 .lead{color:var(--mut);max-width:62ch;margin:14px 0 0}
 .kick{display:block;font:500 15px Heebo,sans-serif;color:var(--goldt);margin-bottom:12px}
 .rule{width:56px;height:1px;background:var(--gold);margin:22px 0}
@@ -79,6 +79,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 </style>
 </head>
 <body>
+<style>.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:100;background:#1B3358;color:#fff;padding:12px 18px;font:500 16px Heebo,Arial,sans-serif;text-decoration:none;border-radius:2px}.skip:focus{top:8px;outline:3px solid #D9BC72;outline-offset:2px}#main:focus,#top:focus{outline:none}</style><a class="skip" href="#top">דלג לתוכן הראשי</a>
 
 <style>
 .bsd{padding:6px max(5vw,16px) 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
@@ -178,7 +179,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .txt{padding-bottom:0}.arch{width:min(100%,340px)}.hero .brand,.hero .rule,.hero .sub.buy,.hero .slog{display:none}.hero .cta{margin-top:22px}}
 .cities{margin:14px 0 0;font-size:15px}.cities a{color:var(--goldt);text-underline-offset:3px}
 </style>
-<section class="band hero" id="top"><div class="in">
+<section class="band hero" id="top" tabindex="-1"><div class="in">
   <div class="txt">
    <div class="t1">
     <span class="kick">תיווך נדל״ן בראשון לציון ובבאר יעקב</span>
@@ -245,14 +246,14 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
   <h2>למה למכור איתי, ומה הלקוחות אומרים</h2>
   <p class="lead">קודם תשמעו ממני איך אני מביא לנכס שלכם קונים רציניים ומחיר נכון. אחר כך תשמעו את זה מהלקוחות, במילים שלהם.</p>
   <div class="vd2">
-    <figure><video controls playsinline preload="none" poster="img/why-v2.jpg" src="vid/why-v2.mp4"></video><figcaption>למה לבחור בי כמתווך<span>איך אני מוכר את הנכס שלכם שלב אחרי שלב. רוצים לשמוע עוד לקוחות? צפו ב״לקוחות ממליצים״</span></figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/clients-v2.jpg" src="vid/clients-v3.mp4"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/why-v2.jpg" src="vid/why-v2.mp4" aria-label="סרטון: למה לבחור בי כמתווך"></video><figcaption>למה לבחור בי כמתווך<span>איך אני מוכר את הנכס שלכם שלב אחרי שלב. רוצים לשמוע עוד לקוחות? צפו ב״לקוחות ממליצים״</span></figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/clients-v2.jpg" src="vid/clients-v3.mp4" aria-label="סרטון: לקוחות ממליצים"></video><figcaption>לקוחות ממליצים<span>שמעו אותם במילים שלהם</span></figcaption></figure>
   </div>
   <div class="vids">
-    <figure><video controls playsinline preload="none" poster="img/p5.jpg" src="vid/v5.mp4" style="object-fit:contain"></video><figcaption>״עברנו כמה וכמה מתווכים... אתה מצוין אפילו!״</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/p1.jpg" src="vid/v1.mp4"></video><figcaption>לקוחה שעברה כמה מתווכים</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/p7.jpg" src="vid/v7.mp4"></video><figcaption>״היה לי אפס אמון במתווכים... הבנתי שאתה בן אדם טוב״</figcaption></figure>
-    <figure><video controls playsinline preload="none" poster="img/p3.jpg" src="vid/v3.mp4"></video><figcaption>לקוח שלא האמין שהדירה תימכר</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/p5.jpg" src="vid/v5.mp4" aria-label="סרטון: ״עברנו כמה וכמה מתווכים... אתה מצוין אפילו!״" style="object-fit:contain"></video><figcaption>״עברנו כמה וכמה מתווכים... אתה מצוין אפילו!״</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/p1.jpg" src="vid/v1.mp4" aria-label="סרטון: לקוחה שעברה כמה מתווכים"></video><figcaption>לקוחה שעברה כמה מתווכים</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/p7.jpg" src="vid/v7.mp4" aria-label="סרטון: ״היה לי אפס אמון במתווכים... הבנתי שאתה בן אדם טוב״"></video><figcaption>״היה לי אפס אמון במתווכים... הבנתי שאתה בן אדם טוב״</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/p3.jpg" src="vid/v3.mp4" aria-label="סרטון: לקוח שלא האמין שהדירה תימכר"></video><figcaption>לקוח שלא האמין שהדירה תימכר</figcaption></figure>
   </div>
   <div class="qs2">
     <div class="q"><p>״מהרגע הראשון ידענו שבורכנו בסוכן נדל״ן מהמעלה הראשונה. ידעת מה להגיד ומה לעשות בכל רגע נתון, ודאגת לאינטרסים שלנו.״</p><div class="who">ניר · מכר את הבית כשהוא בחו״ל</div></div>
@@ -329,7 +330,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 
 <style>
 .nums{background:var(--esp);color:var(--paper)}
-.nums h2{color:var(--paper)}.nums .kick{color:var(--gold)}
+.nums h2{color:var(--paper)}.nums .kick{color:#D9BC72}
 .nums .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:36px}
 .num{border-top:1px solid var(--gold);padding-top:18px}
 .num b{display:block;font:500 clamp(30px,3.6vw,44px)/1.05 'Frank Ruhl Libre',serif;color:#D9BC72;white-space:nowrap}
@@ -405,7 +406,7 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
     <figure><img src="img/bb9.jpg" alt="שלט חוצות: 5 חדרים, קומה 15, בניין חדש" loading="lazy"><figcaption>דירת 5 חדרים</figcaption></figure>
     <figure><img src="img/bb10.jpg" alt="שלט חוצות מואר בלילה: 3 חדרים" loading="lazy"><figcaption>3 חדרים, מואר בלילה</figcaption></figure>
     <figure><img src="img/bb11.jpg?v=2" alt="שלט חוצות מואר בלילה: 3.5 חדרים ברמת אליהו, ראשון לציון" loading="lazy"><figcaption>רמת אליהו, ראשון לציון</figcaption></figure>
-    <figure style="cursor:auto"><video controls playsinline preload="none" poster="img/p4.jpg" src="vid/v4.mp4" style="height:clamp(300px,42vw,440px);display:block;background:#000"></video></figure>
+    <figure style="cursor:auto"><video controls playsinline preload="none" poster="img/p4.jpg" src="vid/v4.mp4" aria-label="סרטון: שיווק נכס ברשתות החברתיות" style="height:clamp(300px,42vw,440px);display:block;background:#000"></video></figure>
   </div>
   <div class="sub2">כמה אנשים ראו את המודעות שלי</div>
   <div class="grid">
@@ -512,11 +513,11 @@ a{color:inherit}html{scroll-padding-top:80px;scroll-behavior:smooth}
 <style>
 .ct{background:var(--esp);color:var(--paper)}
 .ct .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
-.ct .lead{color:var(--soft)}.ct .kick{color:var(--gold)}
+.ct .lead{color:var(--soft)}.ct .kick{color:#D9BC72}
 .lines{margin-top:24px;display:grid;gap:12px;font-size:18px}.lines a{text-decoration:none;font-weight:500;color:#D9BC72}
 form{background:var(--paper);color:var(--ink);padding:28px;display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:500;font-size:15px}
-input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid var(--line);border-radius:2px;min-height:48px;background:#fff;color:var(--ink)}
+input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid #7D879B;border-radius:2px;min-height:48px;background:#fff;color:var(--ink)}
 .note{font-size:14px;color:var(--mut);margin:0}
 @media(max-width:780px){.ct .in{grid-template-columns:1fr}}
 </style>
@@ -557,18 +558,18 @@ input,select,textarea{font:16px Heebo,sans-serif;padding:12px;border:1px solid v
 <style>
 .ft{padding:28px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .ft .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.fab{position:fixed;bottom:18px;inset-inline-start:18px;z-index:6;width:58px;height:58px;border-radius:50%;background:#167A3F;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .mbar{display:none}
 @media(max-width:860px){.fab{display:none}body{padding-bottom:68px}
 .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--esp);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
 .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
-.mbar a.w{background:#1E8E4E}}
+.mbar a.w{background:#167A3F}}
 </style>
 <footer class="ft"><div class="in">
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
   <span>נדל״ן. אנשים. תוצאות.</span>
   <a href="valuation.html">הערכת שווי לנכס ללא עלות</a><a href="rishon-lezion.html">מתווך בראשון לציון</a><a href="baer-yaakov.html">מתווך בבאר יעקב</a><a href="/mechirat-dira-rishon-lezion.html">מכירת דירה בראשון לציון</a><a href="/mechirat-dira-baer-yaakov.html">מכירת דירה בבאר יעקב</a><a href="/kama-ole-limkor-dira-rishon-lezion.html">כמה עולה למכור דירה בראשון לציון</a><a href="/kama-ole-limkor-dira-baer-yaakov.html">כמה עולה למכור דירה בבאר יעקב</a><a href="/mechirei-dirot-rishon-lezion.html">מחירי דירות בראשון לציון</a><a href="/mechirei-dirot-baer-yaakov.html">מחירי דירות בבאר יעקב</a>
-  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/terms.html">תנאי שימוש</a><a href="/accessibility.html">הצהרת נגישות</a>
 </div></footer>
 <a class="fab" href="https://wa.me/972502299882" aria-label="וואטסאפ לטל"><svg viewBox="0 0 32 32" width="30" height="30"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.8 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg></a>
 
@@ -586,7 +587,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
 <script>
 {const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
 document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
 </script>
 <script>
 (function(){var v=document.getElementById('hv'),s=document.getElementById('hvs'),p=document.getElementById('hvp');if(!v)return;

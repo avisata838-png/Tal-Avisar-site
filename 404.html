@@ -60,7 +60,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.r{background:var(--terra);color:var(--paper)}.btn.r:hover{background:#6F5420}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #80621F;outline-offset:3px}.ct :focus-visible,.nums :focus-visible,.vf :focus-visible,.mbar :focus-visible,.esp :focus-visible{outline-color:#D9BC72}
 .bsd{padding:6px max(5vw,16px) 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
@@ -102,6 +102,7 @@ details p{margin:10px 0 0;color:var(--mut)}
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
+<style>.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:100;background:#1B3358;color:#fff;padding:12px 18px;font:500 16px Heebo,Arial,sans-serif;text-decoration:none;border-radius:2px}.skip:focus{top:8px;outline:3px solid #D9BC72;outline-offset:2px}#main:focus,#top:focus{outline:none}</style><a class="skip" href="#main">דלג לתוכן הראשי</a>
 <div class="bsd"><div class="in">בס״ד</div></div>
 <style>
 /* Phone menu */
@@ -124,7 +125,7 @@ details p{margin:10px 0 0;color:var(--mut)}
   <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
 </div></header>
 <style>.doc{max-width:760px;margin:0 auto}.doc h1{font-size:clamp(34px,5vw,52px)}.doc h2{font-size:27px;margin:34px 0 8px}.doc p,.doc li{color:var(--mut)}.doc p{margin:10px 0}</style>
-<main class="band"><div class="doc"><h1>הדף לא נמצא</h1><div class="rule"></div>
+<main id="main" tabindex="-1" class="band"><div class="doc"><h1>הדף לא נמצא</h1><div class="rule"></div>
 
 <p>ייתכן שהקישור השתנה או שהנכס כבר לא מפורסם. מכאן אפשר להמשיך:</p>
 <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px"><a class="btn r" href="/nechasim/">נכסים למכירה</a><a class="btn o" style="color:var(--ink)" href="/valuation.html">הערכת שווי ללא עלות</a><a class="btn o" style="color:var(--ink)" href="/">לדף הבית</a></p>
@@ -133,20 +134,20 @@ details p{margin:10px 0 0;color:var(--mut)}
 <footer class="ft"><div class="in">
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
   <span>נדל״ן. אנשים. תוצאות.</span>
-  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/terms.html">תנאי שימוש</a><a href="/accessibility.html">הצהרת נגישות</a>
 </div></footer>
 <style>
 .mbar{display:none}
 @media(max-width:860px){body{padding-bottom:68px}
 .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
 .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
-.mbar a.w{background:#1E8E4E}}
+.mbar a.w{background:#167A3F}}
 </style>
 <nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
 <script>
 {const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
 document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
 </script>
 </body>
 </html>

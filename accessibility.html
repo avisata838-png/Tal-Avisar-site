@@ -36,15 +36,15 @@ window.avisarLead=function(type){sendLead('form',type);fbq('track','Lead');};
 <script src="/track.js" defer></script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2255076168779518&ev=PageView&noscript=1"></noscript>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>נגישות האתר | אבישר נכסים</title>
-<meta name="description" content="מידע על נגישות האתר של אבישר נכסים ודרכי פנייה בנושא נגישות.">
+<title>הצהרת נגישות | אבישר נכסים</title>
+<meta name="description" content="הצהרת הנגישות של אתר אבישר נכסים: רמת הנגישות, מה הותאם, ואיך פונים בנושא נגישות.">
 <link rel="canonical" href="https://talavisar.co.il/accessibility.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="אבישר נכסים">
 <meta property="og:url" content="https://talavisar.co.il/accessibility.html">
-<meta property="og:title" content="נגישות האתר | אבישר נכסים">
-<meta property="og:description" content="מידע על נגישות האתר של אבישר נכסים ודרכי פנייה בנושא נגישות.">
+<meta property="og:title" content="הצהרת נגישות | אבישר נכסים">
+<meta property="og:description" content="הצהרת הנגישות של אתר אבישר נכסים: רמת הנגישות, מה הותאם, ואיך פונים בנושא נגישות.">
 <meta property="og:image" content="https://talavisar.co.il/tal.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
@@ -60,7 +60,7 @@ a{color:inherit}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 26px;border-radius:2px;font:500 16px Heebo,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn.r{background:var(--terra);color:var(--paper)}.btn.r:hover{background:#6F5420}
 .btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
-.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #80621F;outline-offset:3px}.ct :focus-visible,.nums :focus-visible,.vf :focus-visible,.mbar :focus-visible,.esp :focus-visible{outline-color:#D9BC72}
 .bsd{padding:6px max(5vw,16px) 0;font:500 13px Heebo,sans-serif;color:var(--goldt)}
 .bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar .in{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px)}
@@ -102,6 +102,7 @@ details p{margin:10px 0 0;color:var(--mut)}
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 </head>
 <body>
+<style>.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:100;background:#1B3358;color:#fff;padding:12px 18px;font:500 16px Heebo,Arial,sans-serif;text-decoration:none;border-radius:2px}.skip:focus{top:8px;outline:3px solid #D9BC72;outline-offset:2px}#main:focus,#top:focus{outline:none}</style><a class="skip" href="#main">דלג לתוכן הראשי</a>
 <div class="bsd"><div class="in">בס״ד</div></div>
 <style>
 /* Phone menu */
@@ -123,35 +124,64 @@ details p{margin:10px 0 0;color:var(--mut)}
   <a class="btn r" href="tel:+972502299882" dir="ltr">050-2299882</a>
   <details class="mm"><summary>תפריט</summary><nav aria-label="תפריט ראשי"><a href="/#reviews">המלצות</a><a href="/valuation.html">הערכת שווי</a><a href="/#marketing">איך אני מוכר</a><a href="/#sold">נמכר</a><a href="/nechasim/">נכסים למכירה</a><a href="/rishon-lezion.html">מתווך בראשון לציון</a><a href="/baer-yaakov.html">מתווך בבאר יעקב</a><a href="/#about">עליי</a><a href="/#contact">צור קשר</a></nav></details>
 </div></header>
-<style>.doc{max-width:760px;margin:0 auto}.doc h1{font-size:clamp(34px,5vw,52px)}.doc h2{font-size:27px;margin:34px 0 8px}.doc p,.doc li{color:var(--mut)}.doc p{margin:10px 0}</style>
-<main class="band"><div class="doc"><h1>נגישות האתר</h1><div class="rule"></div>
+<style>.doc ul{padding-inline-start:22px}.doc li{margin:6px 0}.doc{max-width:760px;margin:0 auto}.doc h1{font-size:clamp(34px,5vw,52px)}.doc h2{font-size:27px;margin:34px 0 8px}.doc p,.doc li{color:var(--mut)}.doc p{margin:10px 0}</style>
+<main class="band" id="main" tabindex="-1"><div class="doc"><h1>הצהרת נגישות</h1><div class="rule"></div>
 
-<p>חשוב לי שכל אחד ואחת יוכלו להשתמש באתר ולקבל ממני שירות.</p>
-<h2>מה יש באתר</h2>
-<p>האתר מותאם לטלפון ולמחשב, יש תיאורי טקסט לתמונות, אפשר לעבור בין קישורים, כפתורים ושדות בעזרת המקלדת, ותנועות מצטמצמות למי שהגדיר זאת במכשיר.</p>
-<h2>נתקלתם בבעיה?</h2>
-<p>ייתכן שחלקים באתר עדיין לא נגישים במלואם. אם משהו לא נגיש לכם, כולל סרטון, תמונה או פרטים על נכס, פנו אליי ואמסור לכם את המידע בטלפון או בכתב.</p>
-<p>טל אבישר: <a href="tel:+972502299882" dir="ltr">050-2299882</a> · <a href="mailto:talavisarealestate@gmail.com">talavisarealestate@gmail.com</a></p>
-<p>עודכן: 22 בדצמבר 2026</p>
+<p>חשוב לי שכל אחד ואחת, כולל אנשים עם מוגבלות, יוכלו להשתמש באתר ולקבל ממני שירות בקלות ובכבוד. השקעתי בהנגשת האתר בהתאם לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013.</p>
+
+<h2>רמת הנגישות באתר</h2>
+<p>פעלתי להתאים את האתר לדרישות התקן הישראלי ת״י 5568 ברמה AA. האתר מותאם לטלפון ולמחשב ולדפדפנים הנפוצים בגרסאותיהם העדכניות. ייתכן שחלקים מסוימים עדיין אינם נגישים במלואם, ואשמח שתעדכנו אותי.</p>
+
+<h2>מה הותאם באתר</h2>
+<ul>
+<li>מבנה עמודים ברור עם כותרות לפי סדר, ותפריט ניווט אחיד בכל העמודים.</li>
+<li>קישור ״דלג לתוכן הראשי״ בתחילת כל עמוד, לגולשים במקלדת ובקורא מסך.</li>
+<li>ניווט במקלדת: מקש Tab לקישורים, לכפתורים ולשדות, וסימון ברור של המקום שבו נמצאים.</li>
+<li>תיאור כתוב (טקסט חלופי) לתמונות שמוסרות מידע.</li>
+<li>ניגודיות צבעים בין הטקסט לרקע, לקריאה נוחה.</li>
+<li>טפסים עם תוויות ברורות לכל שדה והודעות שגיאה כתובות.</li>
+<li>התאמה לגדלי מסך שונים, ואפשרות להגדיל את התצוגה בדפדפן.</li>
+<li>הפחתת תנועה ואנימציות למי שהגדיר זאת במכשיר.</li>
+<li>שפת האתר מוגדרת כעברית וכיוון הכתיבה מימין לשמאל, לטובת קוראי מסך.</li>
+</ul>
+
+<h2>חלקים שעדיין אינם נגישים במלואם</h2>
+<ul>
+<li>סרטוני הנכסים וההמלצות אינם כוללים כתוביות. פרטי הנכסים מופיעים גם בכתב בעמוד, ואשמח לתאר כל סרטון בטלפון או בכתב.</li>
+<li>תמונות של שלטים ומכתבי תודה עשויות לכלול טקסט שמופיע רק בתמונה. התיאור החלופי מסכם את עיקר התוכן.</li>
+<li>תכנים של צדדים שלישיים, כמו וואטסאפ, Google ופייסבוק, מופעלים על ידי החברות האלה, ואין לי שליטה על הנגישות שלהם.</li>
+</ul>
+
+<h2>הסדרי נגישות בשירות</h2>
+<p>אני נפגש עם לקוחות בנכס עצמו, בבית הלקוח או בכל מקום אחר שנוח לכם (אין לי משרד פתוח לקבלת קהל). אם אתם צריכים התאמה כלשהי לפגישה או לסיור בנכס, ספרו לי מראש ואדאג לה ככל האפשר. אפשר לקבל ממני את כל המידע גם בטלפון, בוואטסאפ, במייל או בהודעה כתובה.</p>
+
+<h2>נתקלתם בבעיית נגישות?</h2>
+<p>אם משהו באתר לא נגיש לכם, או שאתם צריכים מידע בדרך אחרת, אשמח לשמוע ולתקן. כדי שאוכל לטפל מהר, ספרו לי באיזה עמוד הבעיה, מה ניסיתם לעשות ובאיזה מכשיר ודפדפן השתמשתם. אחזור אליכם בהקדם, ואמסור לכם בינתיים את המידע בדרך שנוחה לכם.</p>
+<p>אפשר לפנות אליי גם בדרישה בכתב לתיקון ליקוי נגישות, בטלפון או במייל, ואתקן אותו בתוך זמן סביר ולא יאוחר מ־60 יום.</p>
+<p><strong>איש הקשר לנגישות:</strong> טל אבישר<br>
+טלפון: <a href="tel:+972502299882" dir="ltr">050-2299882</a><br>
+מייל: <a href="mailto:talavisarealestate@gmail.com">talavisarealestate@gmail.com</a></p>
+
+<p>תאריך עדכון ההצהרה: 29 בדצמבר 2026</p>
 </div></main>
 <section style="text-align:center;padding:36px 16px;background:var(--bg)"><p style="margin:0;font:700 clamp(26px,4vw,38px)/1.1 'Frank Ruhl Libre',serif;color:var(--ink)">בעזרת השם נעשה ונצליח</p></section>
 <footer class="ft"><div class="in">
   <span>© אבישר נכסים · טל אבישר, מתווך נדל״ן · רישיון תיווך 3185016</span>
   <span>נדל״ן. אנשים. תוצאות.</span>
-  <a href="/privacy.html">מדיניות פרטיות</a><a href="/accessibility.html">נגישות</a>
+  <a href="/privacy.html">מדיניות פרטיות</a><a href="/terms.html">תנאי שימוש</a><a href="/accessibility.html">הצהרת נגישות</a>
 </div></footer>
 <style>
 .mbar{display:none}
 @media(max-width:860px){body{padding-bottom:68px}
 .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset-inline:0;bottom:0;z-index:6;background:var(--ink);box-shadow:0 -6px 18px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom)}
 .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:60px;font:500 17px Heebo,sans-serif;text-decoration:none;color:var(--paper)}
-.mbar a.w{background:#1E8E4E}}
+.mbar a.w{background:#167A3F}}
 </style>
 <nav class="mbar" aria-label="יצירת קשר מהירה"><a class="w" href="https://wa.me/972502299882?text=%D7%94%D7%99%D7%99%20%D7%98%D7%9C%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%A9%D7%95%D7%95%D7%99%20%D7%9C%D7%A0%D7%9B%D7%A1%20%D7%A9%D7%9C%D7%99">וואטסאפ לטל</a><a href="tel:+972502299882">התקשרו: <span dir="ltr">050-2299882</span></a></nav>
 <script>
 {const d=document.querySelector('.mm');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
 document.addEventListener('click',e=>{if(!d.contains(e.target))d.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')d.open=false});}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});}
 </script>
 </body>
 </html>

@@ -18,7 +18,7 @@ main{width:100%;max-width:440px;background:var(--cream);min-height:100vh;display
 .top{background:var(--dark);color:var(--cream);text-align:center;padding:30px 20px 0;position:relative}.top::before{content:"";position:absolute;inset:12px 12px 0;border:1px solid rgba(201,164,92,.55);border-bottom:0;pointer-events:none}
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;text-align:right}
 .brand b{display:block;font:400 26px/1 Bellefair,'Frank Ruhl Libre',serif;letter-spacing:.06em}
-.brand small{display:block;font-size:13px;color:var(--gold);margin-top:5px;letter-spacing:.04em}.bsd{position:absolute;top:18px;right:22px;font-size:12px;color:var(--gold);margin:0}.latin{margin:12px 0 0;font:500 11px Heebo,sans-serif;letter-spacing:.42em;color:var(--gold)}
+.brand small{display:block;font-size:13px;color:#D9BC72;margin-top:5px;letter-spacing:.04em}.bsd{position:absolute;top:18px;right:22px;font-size:12px;color:#D9BC72;margin:0}.latin{margin:12px 0 0;font:500 11px Heebo,sans-serif;letter-spacing:.42em;color:#D9BC72}
 .arch{width:206px;height:256px;margin:22px auto -60px;padding:3px 3px 0;border-radius:103px 103px 0 0;background:linear-gradient(160deg,#D9BC72,#B08A3E 45%,#8a6a2e);position:relative;z-index:1}.arch div{width:100%;height:100%;border-radius:100px 100px 0 0;overflow:hidden;background:var(--cream)}
 .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .who{text-align:center;padding:80px 20px 4px}
@@ -39,7 +39,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .qr{text-align:center;padding:22px 20px 10px}
 .qr svg{width:132px;height:132px}
 .qr p{margin:6px 0 0;font-size:14px;color:var(--goldt)}
-footer{margin-top:auto;background:var(--dark);color:var(--gold);border-top:1px solid var(--gold);letter-spacing:.03em;text-align:center;font-size:13px;padding:14px 16px}
+footer{margin-top:auto;background:var(--dark);color:#D9BC72;border-top:1px solid var(--gold);letter-spacing:.03em;text-align:center;font-size:13px;padding:14px 16px}
 .end{display:inline-block;margin-top:6px;font:500 16px 'Frank Ruhl Libre',serif;color:var(--cream)}footer small{display:inline-block;margin-top:4px;font-size:12px;opacity:.85}#msg{min-height:20px;text-align:center;font-size:14px;color:var(--goldt);margin:0 20px}
 .mark{flex:none;height:42px;width:auto;display:block}
 .brandlogo{display:block;width:min(100%,380px);height:auto}
@@ -48,7 +48,8 @@ footer{margin-top:auto;background:var(--dark);color:var(--gold);border-top:1px s
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 </head>
 <body>
-<main>
+<style>.skip{position:absolute;inset-inline-start:8px;top:-80px;z-index:100;background:#1B3358;color:#fff;padding:12px 18px;font:500 16px Heebo,Arial,sans-serif;text-decoration:none;border-radius:2px}.skip:focus{top:8px;outline:3px solid #D9BC72;outline-offset:2px}#main:focus,#top:focus{outline:none}</style><a class="skip" href="#main">דלג לתוכן הראשי</a>
+<main id="main" tabindex="-1">
   <div class="top">
     <p class="bsd">בס״ד</p>
     <div class="brand">
